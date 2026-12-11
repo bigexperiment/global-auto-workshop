@@ -1,0 +1,8 @@
+.env*
+!.env.example
+.vercel/
+node_modules/
+vercel/public/index.html
+vercel/public/register.js
+vercel/public/register.css
+vercel/public/sw.js

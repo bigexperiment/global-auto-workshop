@@ -1,0 +1,1 @@
+{"name":"global-auto-workshop","private":true,"type":"module","dependencies":{"@vercel/blob":"2.6.1","@vercel/functions":"3.12.1","web-push":"3.6.7"}}
