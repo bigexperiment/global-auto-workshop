@@ -1,0 +1,147 @@
+/* ==========================================================================
+   GLOBAL AUTO WORKSHOP · "GARAGE" THEME
+   Loaded after premium.css. White work surface, charcoal rail and a
+   safety-orange accent. JCNs look like job tags and vehicles like plates.
+   ========================================================================== */
+
+:root {
+  --ink: #1c1917;
+  --ink-secondary: #44403c;
+  --muted: #78716c;
+  --edge: #e7e5e4;
+  --edge-strong: #d6d3d1;
+  --surface: #fafaf9;
+  --paper: #ffffff;
+  --navy: #1c1917;
+  --nav-ink: #fafaf9;
+  --accent: #ea580c;
+  --accent-hover: #c2410c;
+  --accent-soft: #fff7ed;
+  --accent-border: #fed7aa;
+  --gold: #ea580c;
+  --highlight: #fff7ed;
+  --green: #15803d;
+  --green-soft: #f0fdf4;
+  --rose: #dc2626;
+  --rose-soft: #fef2f2;
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
+  --stripe: repeating-linear-gradient(-45deg, #ea580c 0 10px, #1c1917 10px 20px);
+}
+
+html, body { background: var(--surface); color: var(--ink); }
+
+/* ---- Side rail: dark garage wall with a hazard strip on top ---- */
+.rail {
+  background: #1c1917 !important;
+  color: var(--nav-ink);
+  position: relative;
+}
+.rail::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--stripe);
+}
+.logo, .rail .logo {
+  background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important;
+  box-shadow: 0 6px 18px -6px rgba(234, 88, 12, .7);
+}
+.rail .brand small { color: #a8a29e !important; }
+.rail .nav button, .rail .activity-button { color: #d6d3d1 !important; border-radius: 10px !important; }
+.rail .nav button:hover { background: #292524 !important; color: #fff !important; }
+.rail .nav button[aria-selected="true"] {
+  background: #292524 !important; color: #fff !important;
+  box-shadow: inset 3px 0 0 var(--accent) !important;
+  border-color: transparent !important; outline: none !important;
+}
+.rail .staff-identity, .rail-end .staff-identity { background: #292524 !important; color: #fff !important; border-color: #44403c !important; }
+.rail .source, .rail-end .readonly { color: #a8a29e !important; }
+
+/* ---- Top bar ---- */
+.top { background: rgba(255,255,255,.85) !important; backdrop-filter: blur(8px); border-bottom: 1px solid var(--edge) !important; }
+
+/* ---- Hero: white card with a tyre-tread texture and orange ribbon ---- */
+.content > .hero {
+  background:
+    radial-gradient(circle at 92% 20%, rgba(234,88,12,.10), transparent 40%),
+    repeating-linear-gradient(115deg, transparent 0 22px, rgba(28,25,23,.025) 22px 30px),
+    #fff !important;
+  border: 1px solid var(--edge) !important;
+  border-left: 5px solid var(--accent) !important;
+  padding: 22px 24px !important;
+}
+.hero h1 { color: var(--ink) !important; letter-spacing: -.03em; }
+.hero .hero-artwork, .hero-art { color: var(--accent) !important; opacity: .18; }
+
+/* ---- Buttons ---- */
+.primary, .editor .primary, .hero .primary {
+  background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important;
+  box-shadow: 0 4px 12px -4px rgba(234,88,12,.55);
+}
+.primary:hover, .editor .primary:hover { background: var(--accent-hover) !important; border-color: var(--accent-hover) !important; }
+.secondary:hover, .pager button:not(:disabled):hover { border-color: var(--accent) !important; color: var(--accent-hover) !important; background: var(--accent-soft) !important; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent) !important; outline-offset: 1px; }
+
+/* ---- Stats & finance cards: gauge-like accent bar on top ---- */
+.stats .stat, .finance-card { background: #fff !important; border: 1px solid var(--edge) !important; position: relative; overflow: hidden; }
+.finance-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--edge-strong); }
+.finance-card.due::before { background: var(--rose); }
+.finance-card.charged::before { background: var(--ink); }
+.finance-card.received::before { background: var(--green); }
+.finance-card.review::before { background: var(--amber); }
+.finance-card strong, .stat strong { font-family: var(--font-display); letter-spacing: -.02em; }
+.finance-card.kpi-active { box-shadow: 0 0 0 2px var(--accent) !important; }
+.stat-icon, .finance-icon { background: var(--accent-soft) !important; color: var(--accent) !important; }
+.finance-card.due .finance-icon { background: var(--rose-soft) !important; color: var(--rose) !important; }
+.finance-card.received .finance-icon { background: var(--green-soft) !important; color: var(--green) !important; }
+.finance-card.review .finance-icon { background: var(--amber-soft) !important; color: var(--amber) !important; }
+
+/* ---- Quick tabs / filter chips ---- */
+.quick-tab[aria-pressed="true"] { background: var(--ink) !important; color: #fff !important; border-color: var(--ink) !important; }
+.quick-tab:hover { border-color: var(--accent) !important; }
+
+/* ---- Register table ---- */
+.workspace th { background: var(--surface) !important; color: var(--muted) !important; text-transform: uppercase; font-size: 11px !important; letter-spacing: .08em; }
+.workspace tbody tr:hover { background: var(--accent-soft) !important; }
+.workspace .jcn {
+  font-family: var(--font-mono); font-weight: 600; color: var(--ink) !important;
+  background: #fff !important; border: 1px solid var(--edge-strong) !important; border-left: 3px solid var(--accent) !important;
+  border-radius: 6px !important;
+}
+.workspace .jcn:hover { background: var(--accent-soft) !important; }
+
+/* ---- Customer cards ---- */
+.customer { background: #fff !important; border: 1px solid var(--edge) !important; }
+.customer:hover { border-color: var(--accent-border) !important; box-shadow: 0 8px 20px -12px rgba(234,88,12,.45) !important; }
+.customer .avatar { background: var(--ink) !important; color: #fff !important; }
+.customer:hover strong { color: var(--accent-hover) !important; }
+.customer-vehicle {
+  font-family: var(--font-mono); font-weight: 600; letter-spacing: .03em;
+  background: #fff !important; color: var(--ink) !important; border: 1.5px solid var(--ink) !important; border-radius: 4px !important;
+}
+
+/* ---- Drawer ---- */
+.drawer-head { border-top: 5px solid var(--accent); }
+.drawer-head .sub { color: var(--accent) !important; }
+
+/* ---- Sign-in ---- */
+.cloud-intro {
+  background:
+    linear-gradient(160deg, rgba(28,25,23,.0), rgba(28,25,23,.6)),
+    repeating-linear-gradient(115deg, transparent 0 22px, rgba(255,255,255,.035) 22px 30px),
+    #1c1917 !important;
+  color: #fff; position: relative; overflow: hidden;
+}
+.cloud-intro::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--stripe); }
+.cloud-mark { background: var(--accent) !important; color: #fff !important; }
+.cloud-intro p:last-child { color: #d6d3d1 !important; }
+.cloud-signin input[type="checkbox"] { accent-color: var(--accent); }
+
+/* ---- Loader ---- */
+.loader-badge { background: var(--accent) !important; color: #fff !important; }
+
+/* ---- Staff activity / audit trail is not used in this workshop ---- */
+.activity-button { display: none !important; }
+
+@media (max-width: 700px) {
+  .rail::before { height: 4px; }
+  .content > .hero { border-left-width: 4px !important; }
+}

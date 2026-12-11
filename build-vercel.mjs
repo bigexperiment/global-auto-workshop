@@ -34,7 +34,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 const iconPaths=['/icons/app-180.png','/icons/app-192.png','/icons/app-512.png','/icons/global-auto-logo.png'];
 const paymentPaths=['/payment/fonepay-qr.png'];
 const workerTemplate=await readFile(new URL('./pwa-worker.template.js',import.meta.url),'utf8');
-const premium=await readFile(new URL('./premium.css',import.meta.url),'utf8');
+const premium=await readFile(new URL('./premium.css',import.meta.url),'utf8')+'\n'+await readFile(new URL('./theme.css',import.meta.url),'utf8');
 const hash=createHash('sha256').update(template).update(calendarSource).update(polish).update(premium).update(workerTemplate);
 for(const path of ['/cloud.js','/pwa.js','/manifest.webmanifest',...iconPaths,...paymentPaths]){
   hash.update(await readFile(new URL(path.slice(1),dest)));

@@ -6,3 +6,7 @@ vercel/public/index.html
 vercel/public/register.js
 vercel/public/register.css
 vercel/public/sw.js
+.local-data.json
+cloudflare/.wrangler/
+cloudflare/.dev.vars
+cloudflare/public/

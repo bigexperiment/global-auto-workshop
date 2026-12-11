@@ -1,0 +1,73 @@
+// Local development server. Serves vercel/public and emulates /api/workshop
+// with a JSON file on disk instead of Vercel Blob. Not used in production.
+//   node build-vercel.mjs && node dev-server.mjs
+// Sign in with any name and password: workshop  (override with WORKSHOP_PASSWORD)
+import {createServer} from 'node:http';
+import {readFile,writeFile,stat} from 'node:fs/promises';
+import {createHash,randomUUID} from 'node:crypto';
+import {extname} from 'node:path';
+
+const port=Number(process.env.PORT||5173);
+const password=process.env.WORKSHOP_PASSWORD||'workshop';
+const root=new URL('./vercel/public/',import.meta.url);
+const store=new URL('./.local-data.json',import.meta.url);
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.svg':'image/svg+xml'};
+
+function seed(){
+  const people=[['c1','Hari Thapa','9851022334'],['c2','Gita Rai','9841277881'],['c3','Ram KC','9803312009'],['c4','Sunita Shah','9860044512'],['c5','Dipak Rana','9813099001'],['c6','Anil Joshi','9849011223']];
+  const jobs=[
+    ['c1','BA 2 PA 4521 Toyota Hilux','Engine oil + filter, front brake pads, AC gas',22000,1000,12000,'Cash','2026-12-10'],
+    ['c2','BA 14 CHA 889 Suzuki Swift','Clutch plate replacement',18500,0,0,'','2026-12-10'],
+    ['c3','BA 5 KHA 3321 Mahindra Scorpio','Front suspension overhaul',26400,400,26000,'Fonepay / QR','2026-12-09'],
+    ['c4','BA 9 PA 1180 Hyundai Creta','Full service + wheel alignment',14200,0,10000,'Cash','2026-12-08'],
+    ['c5','BA 1 JA 4410 Ford EcoSport','Gearbox repair',35000,0,0,'','2026-12-06'],
+    ['c6','GA 1 PA 552 Tata Nexon EV','Diagnostics + software update',4500,0,4500,'Bank transfer','2026-12-05'],
+    ['c1','BA 2 PA 4521 Toyota Hilux','Battery replacement',9800,0,9800,'Cash','2026-11-20'],
+    ['c4','BA 9 PA 1180 Hyundai Creta','Denting and paint, rear bumper',28000,2000,26000,'Fonepay / QR','2026-11-12']];
+  const rows=jobs.map(([cid,vehicle,work,gross,discount,paid,method,date],i)=>{
+    const p=people.find(x=>x[0]===cid);const total=(gross-discount)*100,received=paid*100;
+    return {i:i+1,customerId:cid,v:[String(1042-i),p[1],p[2],vehicle,work,String(gross-discount),method||null,date],
+      amounts:{gross:gross*100,discount:discount*100,total,received,status:received===total?'paid':received?'partial':'unpaid'},
+      payments:received?[{amount:received,method,at:date+'T10:00:00.000Z',note:'',receiver:'Ramesh'}]:[]};
+  });
+  return {rows,customers:people.map(([id,name,phone])=>({id,name,phone}))};
+}
+async function load(){try{return JSON.parse(await readFile(store,'utf8'));}catch{const s=seed();await save(s);return s;}}
+const save=s=>writeFile(store,JSON.stringify(s,null,1));
+const rev=s=>createHash('sha1').update(JSON.stringify(s)).digest('hex');
+const sessions=new Map();
+const json=(res,status,body,extra={})=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store',...extra});res.end(body===undefined?'':JSON.stringify(body));};
+const body=req=>new Promise(r=>{let d='';req.on('data',c=>d+=c);req.on('end',()=>{try{r(JSON.parse(d));}catch{r(null);}});});
+
+async function api(req,res,url){
+  if(req.method==='POST'&&!url.searchParams.has('activity')&&!url.searchParams.has('notification')){
+    const b=await body(req);
+    if(b?.password!==password)return json(res,401,{error:'Invalid password'});
+    const staff=String(b.staff||'').trim();if(!staff)return json(res,400,{error:'Enter a staff name'});
+    const token=Date.now()+30*864e5+'.'+randomUUID()+'.'+Buffer.from(staff).toString('base64url')+'.local';
+    sessions.set(token,staff);return json(res,200,{token});
+  }
+  const token=req.headers.authorization?.replace(/^Bearer /,'');
+  const staff=sessions.get(token)||(token?.endsWith('.local')&&Buffer.from(token.split('.')[2]||'','base64url').toString());
+  if(!staff)return json(res,401,{error:'Sign-in required'});
+  if(url.searchParams.has('notification'))return json(res,503,{error:'Notifications are not available locally'});
+  if(url.searchParams.has('activity'))return req.method==='GET'?json(res,200,{items:[],cursor:null}):json(res,204);
+  const state=await load();
+  if(req.method==='GET')return json(res,200,{...state,staff},{'X-Workshop-Revision':rev(state)});
+  if(req.method==='PUT'){
+    if(req.headers['x-workshop-revision']!==rev(state))return json(res,412,{error:'The register changed'});
+    const b=await body(req);if(!b||!Array.isArray(b.rows)||!Array.isArray(b.customers))return json(res,400,{error:'Invalid workshop data'});
+    const next={rows:b.rows,customers:b.customers};await save(next);
+    return json(res,204,undefined,{'X-Workshop-Revision':rev(next)});
+  }
+  json(res,405,{error:'Method not allowed'});
+}
+
+createServer(async(req,res)=>{
+  const url=new URL(req.url,'http://localhost');
+  if(url.pathname==='/api/workshop')return api(req,res,url).catch(e=>{console.error(e);json(res,503,{error:'Local storage error'});});
+  let path=decodeURIComponent(url.pathname);if(path.endsWith('/'))path+='index.html';
+  const file=new URL('.'+path,root);
+  try{await stat(file);res.writeHead(200,{'Content-Type':types[extname(path)]||'application/octet-stream','Cache-Control':'no-cache'});res.end(await readFile(file));}
+  catch{res.writeHead(404);res.end('Not found');}
+}).listen(port,()=>console.log(`Global Auto Workshop (local) → http://localhost:${port}  ·  password: ${password}`));
