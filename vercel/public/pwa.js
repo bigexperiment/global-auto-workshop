@@ -206,4 +206,47 @@
       }finally{send.disabled=false;}
     }
   };
+
+  // Collapsible mobile menu & reporting period drawer
+  const rail=document.querySelector('.rail');
+  const brand=rail?.querySelector('.brand');
+  if(rail&&brand){
+    const toggle=document.createElement('button');
+    toggle.type='button';
+    toggle.className='mobile-menu-toggle';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-label','Toggle menu');
+    toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span>';
+    brand.after(toggle);
+    const backdrop=document.createElement('div');
+    backdrop.className='mobile-menu-backdrop';
+    document.body.append(backdrop);
+    const setOpen=open=>{
+      document.body.classList.toggle('mobile-menu-open',open);
+      toggle.setAttribute('aria-expanded',String(open));
+      toggle.querySelector('span').textContent=open?'Close':'Menu';
+    };
+    toggle.addEventListener('click',()=>setOpen(!document.body.classList.contains('mobile-menu-open')));
+    backdrop.addEventListener('click',()=>setOpen(false));
+    rail.addEventListener('click',e=>{
+      if(e.target.closest('.nav button, .rail-end button'))setOpen(false);
+    });
+    window.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});
+  }
+  const period=document.getElementById('period-toolbar');
+  if(period){
+    period.classList.add('period-collapsed');
+    const pToggle=document.createElement('button');
+    pToggle.type='button';
+    pToggle.className='secondary period-collapse-toggle';
+    pToggle.setAttribute('aria-expanded','false');
+    pToggle.textContent='Filter dates';
+    const resetBtn=document.getElementById('period-reset');
+    if(resetBtn)resetBtn.before(pToggle);else period.append(pToggle);
+    pToggle.addEventListener('click',()=>{
+      const open=period.classList.toggle('period-collapsed')===false;
+      pToggle.setAttribute('aria-expanded',String(open));
+      pToggle.textContent=open?'Hide dates':'Filter dates';
+    });
+  }
 })();
