@@ -1744,5 +1744,102 @@ if(cloud){
 updateDirectory();
 const statusFilter=$('status');
 for(const [label,value] of [['Balance due','due'],['Paid in full','paid'],['Unpaid','unpaid'],['Partially paid','partial'],['Payment unverified','unverified']])statusFilter.add(new Option(label,value));
+
+/* === UX Flow Redesign: Unified Header, Quick Filter Tabs, Clickable KPIs, Compact Filters === */
+(function initRedesignedFlow(){
+  // 1. Move staff/status controls into the unified top navigation bar on desktop
+  const rail=document.querySelector('.rail');
+  const readonly=document.querySelector('.readonly');
+  if(rail&&readonly){
+    const railEnd=make('div',undefined,'rail-end');
+    railEnd.append(readonly);
+    rail.append(railEnd);
+  }
+  // 2. Move compact stats strip into the hero header left column so Work Orders sit above the fold
+  const heroMain=document.querySelector('.hero>div:first-child');
+  const statsEl=document.querySelector('.stats');
+  if(heroMain&&statsEl){
+    statsEl.classList.add('inline-stats');
+    heroMain.append(statsEl);
+  }
+  // 3. Add one-click status filter tabs in the workspace toolbar
+  const toolbar=document.querySelector('.toolbar');
+  const searchline=document.querySelector('.searchline');
+  const quickTabs=make('div',undefined,'quick-tabs');
+  quickTabs.setAttribute('role','group');
+  quickTabs.setAttribute('aria-label','Quick status filter');
+  const tabDefs=[['All',''],['Balance due','due'],['Paid','paid'],['Unverified','unverified'],['Cancelled','cancelled']];
+  const tabButtons=tabDefs.map(([label,val])=>{
+    const btn=make('button',label,'quick-tab');
+    btn.type='button';
+    btn.dataset.status=val;
+    btn.setAttribute('aria-pressed',statusFilter.value===val?'true':'false');
+    btn.onclick=()=>{
+      if(view!=='jobs')switchView('jobs');
+      statusFilter.value=val;
+      syncQuickState();
+      refresh();
+    };
+    quickTabs.append(btn);
+    return btn;
+  });
+  if(toolbar&&searchline)toolbar.insertBefore(quickTabs,searchline);
+
+  // 4. Add a desktop-friendly "More filters" toggle so the dropdown row stays tucked away until needed
+  const filtersEl=$('filters');
+  const advToggle=make('button','Filters','secondary adv-filter-toggle');
+  advToggle.type='button';
+  advToggle.setAttribute('aria-expanded','false');
+  if(filtersEl){
+    filtersEl.classList.add('filters-collapsed');
+    advToggle.onclick=()=>{
+      const open=filtersEl.classList.toggle('filters-collapsed')===false;
+      advToggle.setAttribute('aria-expanded',String(open));
+      advToggle.classList.toggle('active',open);
+    };
+    if(searchline)searchline.insertBefore(advToggle,$('reset'));
+  }
+
+  // 5. Make Finance KPI cards interactive filters
+  const kpiActions=[
+    ['.finance-card.due','due','Filter by balance due'],
+    ['.finance-card.charged','','Show all work orders'],
+    ['.finance-card.received','paid','Filter by paid in full'],
+    ['.finance-card.review','unverified','Filter by unverified payments']
+  ];
+  const kpiCards=[];
+  for(const [sel,val,tip] of kpiActions){
+    const card=document.querySelector(sel);
+    if(!card)continue;
+    card.classList.add('kpi-interactive');
+    card.setAttribute('role','button');
+    card.setAttribute('tabindex','0');
+    card.title=tip;
+    const activate=()=>{
+      if(view!=='jobs')switchView('jobs');
+      statusFilter.value=(statusFilter.value===val&&val!=='')?'':val;
+      syncQuickState();
+      refresh();
+      document.querySelector('.workspace')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+    };
+    card.onclick=activate;
+    card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}};
+    kpiCards.push([card,val]);
+  }
+
+  function syncQuickState(){
+    const isPeople=view==='people';
+    quickTabs.hidden=isPeople;
+    advToggle.hidden=isPeople;
+    const cur=statusFilter.value;
+    for(const btn of tabButtons)btn.setAttribute('aria-pressed',String(btn.dataset.status===cur));
+    for(const [card,val] of kpiCards)card.classList.toggle('kpi-active',!isPeople&&val!==''&&cur===val);
+  }
+  statusFilter.addEventListener('change',syncQuickState);
+  $('reset').addEventListener('click',()=>setTimeout(syncQuickState,0));
+  $('jobs').addEventListener('click',()=>setTimeout(syncQuickState,0));
+  $('people').addEventListener('click',()=>setTimeout(syncQuickState,0));
+  syncQuickState();
+})();
 render();
 </script></html>

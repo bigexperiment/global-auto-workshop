@@ -1040,3 +1040,246 @@ button, input, select, textarea {
     border-radius: 0 0 16px 16px;
   }
 }
+
+
+/* ==========================================================================
+   REDESIGNED FLOW & INFORMATION ARCHITECTURE
+   ========================================================================== */
+
+/* 1. Single Unified Top Bar (reclaims ~50px vertical space) */
+.top {
+  display: none !important;
+}
+
+.rail {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rail-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.rail-end .readonly {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+/* 2. Compact, Action-First Page Header (replaces bloated hero + separate stats) */
+.content {
+  padding-top: 18px;
+}
+
+.content > .hero {
+  min-height: 0;
+  padding: 18px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  box-shadow: var(--shadow-xs);
+}
+
+.hero .hero-artwork {
+  display: none !important;
+}
+
+.hero h1 {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  margin: 0 0 4px;
+}
+
+.hero p {
+  font-size: 13.5px;
+  margin: 0;
+}
+
+.stats.inline-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.stats.inline-stats .stat {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  box-shadow: none;
+  gap: 7px;
+  flex-direction: row;
+  align-items: center;
+}
+
+.stats.inline-stats .stat-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--accent-soft);
+}
+
+.stats.inline-stats .stat-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.stats.inline-stats .stat > div {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.stats.inline-stats .stat strong {
+  font-size: 13.5px;
+  line-height: 1;
+}
+
+.stats.inline-stats .stat span:last-child {
+  font-size: 12.5px;
+}
+
+/* 3. Light, Compact Reporting Period Bar + Interactive Finance KPI Cards */
+.work-overview {
+  margin: 14px 0 16px;
+  gap: 10px;
+}
+
+.period-toolbar {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  box-shadow: var(--shadow-xs);
+}
+
+.period-toolbar strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.period-toolbar .sub {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.period-toolbar .filters label {
+  color: var(--muted);
+}
+
+.period-toolbar .filters input,
+.period-toolbar .secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--edge);
+}
+
+.period-toolbar .secondary:hover {
+  background: #f1f5f9;
+  color: var(--ink);
+  border-color: var(--edge-strong);
+}
+
+.finance-card {
+  padding: 14px 16px;
+  gap: 6px 10px;
+}
+
+.finance-card.kpi-interactive {
+  cursor: pointer;
+  user-select: none;
+}
+
+.finance-card.kpi-interactive:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.finance-card.kpi-active {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14), var(--shadow-sm) !important;
+}
+
+/* 4. Quick Status Filter Tabs & Collapsible Advanced Filters */
+.search-title {
+  display: none;
+}
+
+.toolbar {
+  padding: 14px 16px;
+  gap: 10px;
+}
+
+.quick-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 11px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.quick-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  min-height: 34px;
+}
+
+.quick-tab:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.quick-tab[aria-pressed="true"] {
+  background: var(--paper);
+  color: var(--accent);
+  border-color: var(--edge);
+  box-shadow: var(--shadow-xs);
+}
+
+.filters.filters-collapsed {
+  display: none !important;
+}
+
+.adv-filter-toggle.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .rail {
+    flex-wrap: wrap;
+  }
+  .rail-end {
+    width: 100%;
+    margin-left: 0;
+    padding-top: 6px;
+    border-top: 1px solid var(--edge);
+  }
+  .rail-end .readonly {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .quick-tabs {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .quick-tab {
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,1981 @@
+// Bikram Sambat month data from nepali-date-converter 3.4.0 (MIT).
+const calendar=(()=>{
+  const lengths=[[30,32,31,32,31,30,30,30,29,30,29,31],[31,31,32,31,31,31,30,29,30,29,30,30],[31,31,32,32,31,30,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,31],[30,32,31,32,31,30,30,30,29,30,29,31],[31,31,32,31,31,31,30,29,30,29,30,30],[31,31,32,32,31,30,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,31],[31,31,31,32,31,31,29,30,30,29,29,31],[31,31,32,31,31,31,30,29,30,29,30,30],[31,31,32,32,31,30,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,31],[31,31,31,32,31,31,29,30,30,29,30,30],[31,31,32,31,31,31,30,29,30,29,30,30],[31,31,32,32,31,30,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,31],[31,31,31,32,31,31,29,30,30,29,30,30],[31,31,32,31,31,31,30,29,30,29,30,30],[31,32,31,32,31,30,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,30,29,31],[31,31,31,32,31,31,30,29,30,29,30,30],[31,31,32,31,31,31,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,30],[31,32,31,32,31,30,30,30,29,30,29,31],[31,31,31,32,31,31,30,29,30,29,30,30],[31,31,32,31,31,31,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,31],[30,32,31,32,31,30,30,30,29,30,29,31],[31,31,32,31,31,31,30,29,30,29,30,30],[31,31,32,31,32,30,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,31],[30,32,31,32,31,30,30,30,29,30,29,31],[31,31,32,31,31,31,30,29,30,29,30,30],[31,31,32,32,31,30,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,31],[30,32,31,32,31,31,29,30,30,29,29,31],[31,31,32,31,31,31,30,29,30,29,30,30],[31,31,32,32,31,30,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,31],[31,31,31,32,31,31,29,30,30,29,30,30],[31,31,32,31,31,31,30,29,30,29,30,30],[31,31,32,32,31,30,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,31],[31,31,31,32,31,31,29,30,30,29,30,30],[31,31,32,31,31,31,30,29,30,29,30,30],[31,32,31,32,31,30,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,31],[31,31,31,32,31,31,30,29,30,29,30,30],[31,31,32,31,31,31,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,30],[31,32,31,32,31,30,30,30,29,30,29,31],[31,31,31,32,31,31,30,29,30,29,30,30],[31,31,32,31,31,31,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,30],[31,32,31,32,31,30,30,30,29,30,29,31],[31,31,32,31,31,31,30,29,30,29,30,30],[31,31,32,31,32,30,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,31],[30,32,31,32,31,30,30,30,29,30,29,31],[31,31,32,31,31,31,30,29,30,29,30,30],[31,31,32,32,31,30,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,31],[30,32,31,32,31,31,29,30,29,30,29,31],[31,31,32,31,31,31,30,29,30,29,30,30],[31,31,32,32,31,30,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,31],[31,31,31,32,31,31,29,30,30,29,29,31],[31,31,32,31,31,31,30,29,30,29,30,30],[31,31,32,32,31,30,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,31],[31,31,31,32,31,31,29,30,30,29,30,30],[31,31,32,31,31,31,30,29,30,29,30,30],[31,32,31,32,31,30,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,31],[31,31,31,32,31,31,30,29,30,29,30,30],[31,31,32,31,31,31,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,30],[31,32,31,32,31,30,30,30,29,30,29,31],[31,31,31,32,31,31,30,29,30,29,30,30],[31,31,32,31,31,31,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,30],[31,32,31,32,31,30,30,30,29,30,29,31],[31,31,32,31,31,31,30,29,30,29,30,30],[31,31,32,31,31,31,30,29,30,29,30,30],[31,32,31,32,31,30,30,30,29,29,30,31],[30,32,31,32,31,30,30,30,29,30,29,31],[31,31,32,31,31,31,30,29,30,29,30,30],[31,31,32,31,31,31,30,30,29,30,30,30],[30,31,32,32,30,31,30,30,29,30,30,30],[30,32,31,32,31,30,30,30,29,30,30,30],[30,32,31,32,31,30,30,30,29,30,30,30]];
+  const firstYear=2000;
+  const dayMs=86400000;
+  const firstDay=Date.UTC(1943,3,14);
+  const months=['Baisakh','Jestha','Asar','Shrawan','Bhadra','Ashwin','Kartik','Mangsir','Poush','Magh','Falgun','Chaitra'];
+  const toNepali=value=>String(value);
+  const digits='०१२३४५६७८९';
+  const fromNepali=value=>String(value??'').replace(/[०-९]/g,digit=>String(digits.indexOf(digit)));
+  const pad=value=>String(value).padStart(2,'0');
+  const parts=value=>{
+    const input=fromNepali(value).trim();
+    const numeric=input.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+    if(numeric)return numeric.slice(1).map(Number);
+    const readable=input.match(/^(\d{1,2})\s+([a-z]+),?\s+(\d{4})$/i);
+    if(!readable)return null;
+    const month=months.findIndex(name=>name.toLowerCase()===readable[2].toLowerCase());
+    return month<0?null:[Number(readable[3]),month+1,Number(readable[1])];
+  };
+  const format=(year,month,date)=>year+'-'+pad(month)+'-'+pad(date);
+  const offsets=[0];
+  for(const year of lengths)for(const count of year)offsets.push(offsets.at(-1)+count);
+  function monthLength(year,month){return month>0&&month<=12?lengths[year-firstYear]?.[month-1]:undefined;}
+  function toAD(value){
+    const parsed=parts(value);
+    if(!parsed)return '';
+    const [year,month,date]=parsed;
+    const count=monthLength(year,month);
+    if(!count||date<1||date>count)return '';
+    const index=(year-firstYear)*12+month-1;
+    return new Date(firstDay+(offsets[index]+date-1)*dayMs).toISOString().slice(0,10);
+  }
+  function fromAD(value){
+    const parsed=parts(value);
+    if(!parsed)return '';
+    const [year,month,date]=parsed;
+    const normalized=format(year,month,date);
+    const instant=new Date(normalized+'T00:00:00Z');
+    if(!Number.isFinite(+instant)||instant.toISOString().slice(0,10)!==normalized)return '';
+    const index=(+instant-firstDay)/dayMs;
+    if(index<0||index>=offsets.at(-1))return '';
+    let low=0,high=offsets.length-1;
+    while(low+1<high){
+      const middle=Math.floor((low+high)/2);
+      if(offsets[middle]<=index)low=middle;
+      else high=middle;
+    }
+    return format(firstYear+Math.floor(low/12),low%12+1,index-offsets[low]+1);
+  }
+  function display(value){
+    const parsed=parts(fromAD(value));
+    if(!parsed)return 'Date unavailable';
+    const [year,month,date]=parsed;
+    return date+' '+months[month-1]+', '+year;
+  }
+  function recordDate(value){
+    const parsed=parts(value);
+    if(!parsed)return '';
+    const [year,month,date]=parsed;
+    const iso=format(year,month,date);
+    // Older workbook imports stored their B.S. service dates as ISO-shaped text.
+    if(year>=2070)return toAD(iso);
+    return fromAD(iso)?iso:'';
+  }
+  return {firstYear,lastYear:firstYear+lengths.length-1,months,toNepali,fromNepali,parts,format,monthLength,toAD,fromAD,toADRecord:recordDate,display};
+})();
+let openNepaliPicker;
+let nepaliFieldCount=0;
+function nepaliDateField(container,labelText,name,{value='',required=false,id}={}){
+  const root=make('div',undefined,'date-field');
+  const input=make('input');
+  input.type='text';input.autocomplete='off';input.required=required;input.maxLength=24;
+  input.id='bs-date-'+(++nepaliFieldCount);
+  input.placeholder='e.g. 4 Mangsir, 2083';
+  const label=make('label',labelText);
+  label.htmlFor=input.id;
+  const hidden=make('input');
+  hidden.type='hidden';
+  if(name)hidden.name=name;
+  if(id)hidden.id=id;
+  const control=make('div',undefined,'bs-control');
+  const toggle=button(undefined,'secondary bs-toggle',()=>panel.hidden?open():close());
+  toggle.setAttribute('aria-label',labelText+' open calendar');
+  toggle.setAttribute('aria-expanded','false');
+  toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg>';
+  control.append(input,toggle);
+  const panel=make('div',undefined,'bs-panel');
+  panel.hidden=true;
+  panel.id=input.id+'-calendar';
+  panel.setAttribute('role','group');
+  panel.setAttribute('aria-label',labelText+' calendar');
+  toggle.setAttribute('aria-controls',panel.id);
+  const head=make('div',undefined,'bs-head');
+  const year=make('select'),month=make('select');
+  year.setAttribute('aria-label','Year');month.setAttribute('aria-label','Month');
+  const today=()=>calendar.fromAD(nepalInput(new Date()).slice(0,10));
+  const current=calendar.parts(today());
+  const supportedYears=Array.from({length:calendar.lastYear-calendar.firstYear+1},(_,index)=>calendar.lastYear-index);
+  for(const item of supportedYears)year.add(new Option(calendar.toNepali(item),item));
+  calendar.months.forEach((item,index)=>month.add(new Option(item,index+1)));
+  head.append(month,year);
+  const grid=make('div',undefined,'bs-grid');
+  const actions=make('div',undefined,'bs-actions');
+  actions.append(action('Today',()=>{set(calendar.toAD(today()),true);close(true);}));
+  const clear=action('Clear date',()=>{set('',true);close(true);});
+  clear.hidden=required;
+  actions.append(clear);
+  const error=make('p',undefined,'bs-error');
+  error.id=input.id+'-error';
+  error.hidden=true;
+  error.setAttribute('role','status');
+  input.setAttribute('aria-describedby',error.id);
+  panel.append(head,grid,actions);
+  root.append(label,control,hidden,error,panel);
+  container.append(root);
+  function check(notify){
+    const raw=input.value.trim();
+    const ad=raw?calendar.toAD(raw):'';
+    const message=raw&&!ad?'Enter a valid Nepali date.':'';
+    input.setCustomValidity(message);
+    input.setAttribute('aria-invalid',String(Boolean(message)));
+    error.hidden=!message;
+    error.textContent=message;
+    if(hidden.value!==ad){
+      hidden.value=ad;
+      if(notify)hidden.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    return ad;
+  }
+  function set(ad,notify=false){
+    const bs=calendar.fromAD(ad);
+    input.value=bs?calendar.display(ad):'';
+    check(notify);
+  }
+  function renderDays(){
+    const y=Number(year.value),m=Number(month.value);
+    const start=calendar.toAD(calendar.format(y,m,1));
+    const day=new Date(start+'T00:00:00Z').getUTCDay();
+    grid.replaceChildren();
+    for(const name of ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'])grid.append(make('span',name,'bs-weekday'));
+    for(let i=0;i<day;i++)grid.append(make('span'));
+    for(let date=1;date<=calendar.monthLength(y,m);date++){
+      const bs=calendar.format(y,m,date);
+      const ad=calendar.toAD(bs);
+      const choice=button(calendar.toNepali(date),'bs-day',()=>{set(ad,true);close(true);});
+      choice.setAttribute('aria-label',calendar.display(ad));
+      choice.setAttribute('aria-pressed',String(hidden.value===ad));
+      if(bs===today())choice.setAttribute('aria-current','date');
+      grid.append(choice);
+    }
+  }
+  function open(){
+    openNepaliPicker?.();
+    const [y,m]=calendar.parts(calendar.fromAD(hidden.value))||current||[calendar.lastYear,1];
+    year.value=y;month.value=m;
+    panel.hidden=false;toggle.setAttribute('aria-expanded','true');
+    openNepaliPicker=close;
+    renderDays();
+    month.focus();
+  }
+  function close(focus=false){
+    panel.hidden=true;toggle.setAttribute('aria-expanded','false');
+    if(openNepaliPicker===close)openNepaliPicker=undefined;
+    if(focus)toggle.focus();
+  }
+  input.addEventListener('input',()=>check(true));
+  input.addEventListener('blur',()=>{const ad=check(true);if(ad)set(ad);});
+  for(const select of [year,month])select.addEventListener('change',renderDays);
+  root.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&!panel.hidden){event.preventDefault();event.stopPropagation();close(true);}
+  });
+  root.addEventListener('focusout',event=>{
+    if(event.relatedTarget&&!root.contains(event.relatedTarget))close();
+  });
+  set(value);
+  return {root,hidden,input,set};
+}
+
+const icons={list:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-15a3 3 0 0 1 0 6m4 9v-2a4 4 0 0 0-3-4"/>',wrench:'<path d="M21 7a5 5 0 0 1-6.5 4.8L7 19.3a2 2 0 0 1-2.8-2.8l7.5-7.5A5 5 0 0 1 18 3l-3 3 3 3z"/>',car:'<path d="m5 11 2-5h10l2 5m-15 0h16l1 2v4H3v-4zm2 6v2m12-2v2M6 14h2m8 0h2"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>',reset:'<path d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>'};
+document.querySelectorAll('[data-icon]').forEach(node=>{node.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[node.dataset.icon]+'</svg>';});
+const $=id=>document.getElementById(id);
+const business='GLOBAL AUTO ENGINEERING WORKS PVT LTD';
+const fonepayQR='/payment/fonepay-qr.png?v=1f2d88ffa0a7';
+const fonepayMatrix=["11111110110010000010000100010110000101011101100001001001001111111","10000010110001101010011001010001110011111010110101011100101000001","10111010100111010111110000001001111000100111110011010010101011101","10111010001011100000100100100011100100000010110111000011001011101","10111010011011101011010111101111111001111101110101011100101011101","10000010110010001100010110000110001011111001001100101110001000001","11111110101010101010101010101010101010101010101010101010101111111","00000000100111101101011011110110001000101010001100010011000000000","00111010111101010001011100010111111001000001111011000110111100111","00101000100001101000000000010010011010010100110000000010000111011","10111110110100111011011101101000101110100001101011111111000111010","00110000001111001001100011110001110100010101100101101010000110000","01001010011011110100100010111010000110101000011010110000001111111","11000000000111010000010011100100010110011100010111110011010001001","10011010010100101011100010111000111101010111001110010101111100010","10001101101100000010110111011000010101000001110100001011010100011","11011111000001001110010110011101001000000000000010010010100011110","00100100011001110001101111111001000101111101010000001010000110000","00110111111010111000010000100110111001100110000011110101101110011","11110001100000111011100101001011111110001110110001001011110100010","01000110010000100001000001111101010111001011011110110011110011110","10101000000011011010011100001010000111111000010001000010010010001","11000111110101110000100111010011011001010010001100110101001010010","11011100010001010010011011100100001001100011000101011111011001001","10101011110111111100101000110101011011010110000010100001100110010","01111000100110111111100000111101101011111101000010000010010100101","11110110010010011100100101111001011110100100001011110100010011010","01101100100000100111001001001110111110000111110011001110110101010","00000110111011110000101111111011101110011110011100110111110010010","10100001011110010000110100011111010101100100010000000010010100111","01001111100101001001100111110111111110101000001101110101111111100","00101000101011100010100110100110001010101111100100000000100011001","01011010110001111111010100010010101000001100000011110111101010101","01001000111101000101010101001110001010100100110010000010100010010","00011111101101000110100101110111111101111100001011110101111110000","11110000101111111100011000110111001101100101000001001011001010011","01001011100010111001101100101110101001101111010111110010100101110","00011100111111100000001001101111111010001111110011010110100011011","00100110001001100000110101111000000000111010001000010011110011010","10100101001001001101010001111111110101111001010101011101001010010","11010110100010111010001101000001011101110111011011100100001101101","11000100111101001111110001100010100111010001000001010110001010001","10010111000100111110101101010001101011100011010110001110100000010","11011100010011001011000111001000011011011100000010010011011110010","01010111111010101000110110110101010000011111000111100010010101111","11110001011101110010011101100001011101011001000110011110010011001","10111011100111101111101001001100011010110000010001110010010100110","01000001011101100011011111100101011111111101110010110110101110010","00111011100000111110010011010100011101010100000111100101010001110","11001100010100011100001011011101010101110101010011000011101111101","11011011100011110010001100100110110000010001001100100101110010110","11001001111010010001000010000000111100101001100101001101001001010","00110010010111011100011011101011101110011110011010110000010010110","01010001000110001000000100101000101110111010110110011101110110001","00110110011110101001000111110111101011001000001111110010010000000","10010001111010100101000110111011001100011011110100001011101100000","01101010001111111011011110010111111000111100001011010010111111110","00000000100110110010111100000110001110110100110000001010100011001","11111110001001000111010010010110101011000010001011010101101011110","10000010000101111010100011100010001001111010101100001010100010000","10111010100111001001001010011011111100010111011011010110111111110","10111010100100101110110000100011010110101100001000010011000110010","10111010110011000110101001000110011010101100010011100101010110110","10000010001111100010110001001101000101010001110001101110000111010","11111110011100111001011100011001100010110110000111110100010010000"];
+const companyLogo=window.workshopCloud?'/icons/global-auto-logo.png':'';
+const brandMark='<path d="M12 2.7 20.1 7.4v9.2L12 21.3l-8.1-4.7V7.4z"/><path d="M7.5 15.5v-4l4.5-2.6 4.5 2.6v4l-2-1.2v-1.8L12 11l-2.5 1.5v1.8z"/><path d="M12 3v3m-8 1.5 2.5 1.4m13.5-1.4-2.5 1.4M4 16.6l2.5-1.4m13.5 1.4-2.5-1.4M12 21v-3"/>';
+document.querySelector('.logo').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+brandMark+'</svg>';
+if(companyLogo){
+  const mark=document.querySelector('.logo');
+  mark.classList.add('brand-logo');
+  mark.innerHTML='<img src="'+companyLogo+'" alt="">';
+}
+document.title=business+' · Workshop';
+document.querySelector('.brand div').firstChild.textContent=business;
+if(!window.workshopCloud)document.querySelector('.readonly').lastChild.textContent=' Session preview';
+const heroActions=document.createElement('div');
+heroActions.className='hero-actions';
+document.querySelector('.hero-art').replaceWith(heroActions);
+const searchTitle=document.createElement('span');
+searchTitle.id='search-title';
+searchTitle.className='search-title';
+searchTitle.textContent='Search work orders';
+document.querySelector('.searchline').before(searchTitle);
+$('query').setAttribute('aria-label','Search work orders');
+$('query').placeholder='JCN, customer, vehicle or work';
+const artwork=document.createElement('span');
+artwork.className='hero-artwork';
+artwork.innerHTML='<svg viewBox="0 0 290 148" aria-hidden="true"><g transform="translate(75 81) rotate(-23)"><ellipse rx="35" ry="48"/><ellipse cx="8" rx="35" ry="48"/><ellipse cx="8" rx="29" ry="42"/><ellipse cx="8" rx="15" ry="23"/><ellipse cx="8" rx="7" ry="12"/><path d="M8-36v-4m0 76v4m-23-40h-4m54 0h4M-8-24l-3-4m34 52 3 4M-8 24l-3 4m34-52 3-4"/></g><path stroke-dasharray="4 6" d="m30 102 224-67"/><path d="M141 49q22-12 30 9l8 24q4 16-14 21l-8-24q-5-18-16-30zM161 43q22-12 30 9l8 24q4 16-14 21l-8-24q-5-18-16-30zM203 32q18-17 40-5l19 23 2 22-19 9-18-8-7-24-12-5zM219 31l18 5 13 18 3 18m-49-40-46-18m106 59 17 10"/><circle cx="158" cy="14" r="2"/><circle cx="281" cy="83" r="2"/></svg>';
+heroActions.before(artwork);
+document.querySelector('.work-overview').after(document.querySelector('.stats'));
+const normalized=value=>String(value??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim();
+const compact=value=>normalized(value).replace(/[^\p{L}\p{N}]/gu,'');
+const key=value=>normalized(value).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const isDate=value=>/^\d{4}-\d{2}-\d{2}$/.test(value??'');
+const isCancelled=value=>/^cancel(?:l?ed|l?ation)?$|^cancle$/i.test(value??'');
+const vals=values=>[...new Map(values.filter(Boolean).map(value=>[compact(value),value])).values()];
+function indexRow(v,i,customerId,odometer){
+  const date=calendar.toADRecord(v[7]);
+  const searchable=[...v,date&&calendar.fromAD(date),date&&calendar.display(date),odometer];
+  return {v,i,customerId,...(Number.isSafeInteger(odometer)&&odometer>=0?{odometer}:{}),cancel:isCancelled(v[1])||isCancelled(v[4]),date,payment:key(v[6]),search:searchable.map(normalized).join(' '),compact:searchable.map(compact).join(' ')};
+}
+const rows=JSON.parse($('data').textContent).map((v,i)=>indexRow(v,i,key(v[1])));
+const profiles=new Map(JSON.parse($('local-customers').textContent).map(person=>[person.id,{...person,replacedPhones:new Set(person.replacedPhones)}]));
+for(const row of rows){
+  if(!row.customerId||row.cancel) continue;
+  if(!profiles.has(row.customerId)) profiles.set(row.customerId,{id:row.customerId,name:row.v[1],phone:''});
+}
+const newest=(a,b)=>b.date.localeCompare(a.date)||b.i-a.i;
+let customers=[];
+function updateDirectory(){
+  for(const person of profiles.values())person.rows=[];
+  for(const row of rows){
+    row.profile=row.cancel?undefined:profiles.get(row.customerId);
+    row.profile?.rows.push(row);
+  }
+  for(const person of profiles.values()){
+    person.rows.sort(newest);
+    const historical=[...(person.extraPhones||[]),...person.rows.map(row=>row.v[2])];
+    person.phones=vals([person.phone,...historical.filter(phone=>!person.replacedPhones?.has(compact(phone)))]);
+    person.vehicles=vals([...(person.extraVehicles||[]),...person.rows.map(row=>row.v[3])]);
+    person.search=[person.name,person.email,...person.phones,...person.vehicles].map(compact).join(' ');
+  }
+  customers=[...profiles.values()].sort((a,b)=>a.name.localeCompare(b.name));
+  const paymentNames=new Map();
+  for(const row of rows){
+    if(row.payment&&!paymentNames.has(row.payment))paymentNames.set(row.payment,row.v[6]);
+    for(const entry of row.payments||[])if(entry.method)paymentNames.set(key(entry.method),entry.method);
+  }
+  const payment=$('payment');
+  const selected=payment.value;
+  payment.replaceChildren(new Option('Any payment',''));
+  [...paymentNames].sort((a,b)=>a[1].localeCompare(b[1])).forEach(([value,name])=>payment.add(new Option(name,value)));
+  payment.add(new Option('No payment recorded','__none'));
+  payment.value=[...payment.options].some(option=>option.value===selected)?selected:'';
+  $('total').textContent=rows.length;
+  $('customer-count').textContent=customers.length;
+  $('vehicle-count').textContent=vals([...rows.map(row=>row.v[3]),...customers.flatMap(person=>person.vehicles)]).length;
+}
+const fmt=new Intl.NumberFormat('en',{maximumFractionDigits:2});
+const labels=['JCN','Customer','Phone','Vehicle','Work performed','Amount','Payment','Date'];
+const display=(value,index)=>{
+  if(!value)return '—';
+  if(index===7)return calendar.display(calendar.toADRecord(value));
+  if(index===5&&/^-?\d+(\.\d+)?$/.test(value))return fmt.format(Number(value));
+  return value;
+};
+function make(tag,text,cls){
+  const node=document.createElement(tag);
+  if(text!==undefined)node.textContent=text;
+  if(cls)node.className=cls;
+  return node;
+}
+function button(text,cls,action){
+  const node=make('button',text,cls);
+  node.type='button';
+  node.addEventListener('click',action);
+  return node;
+}
+function showDrawer(label,title,content){
+  $('drawer-label').textContent=label;
+  $('drawer-title').textContent=title;
+  $('drawer-body').replaceChildren(content);
+  if(!$('drawer').open)$('drawer').showModal();
+  $('drawer').scrollTop=0;
+}
+function action(text,handler,primary=false,icon=''){
+  const control=button(text,primary?'primary':'secondary',handler);
+  if(icon){
+    const mark=make('span');
+    mark.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg>';
+    control.prepend(mark);
+  }
+  return control;
+}
+const plus='<path d="M12 5v14M5 12h14"/>';
+let nextCustomer=1;
+function field(form,label,name,{value='',type='text',required=false,options}={}){
+  const wrapper=make('label',label);
+  const input=make(options?'select':type==='textarea'?'textarea':'input');
+  if(options)for(const [id,label] of options)input.add(new Option(label,id));
+  else if(type!=='textarea')input.type=type;
+  input.name=name;input.required=required;input.value=value;
+  wrapper.append(input);form.append(wrapper);
+  return input;
+}
+function editor(label,title,submitLabel,build,save,back,options={}){
+  const form=make('form',undefined,'editor');
+  build(form);
+  const error=make('p');
+  error.className='editor-error';
+  error.setAttribute('role','alert');
+  const controls=make('div',undefined,'actions');
+  const submit=make('button',submitLabel,'primary');
+  submit.type='submit';
+  controls.append(submit,action('Cancel',back||(()=>$('drawer').close())));
+  form.append(error,controls);
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(submit.disabled)return;
+    submit.disabled=true;
+    const values=Object.fromEntries([...new FormData(form)].map(([name,value])=>[name,value.trim()]));
+    const cloud=window.workshopCloud;
+    const previous=cloud?snapshot():null;
+    try{
+      error.textContent=save(values)||'';
+      if(cloud&&!error.textContent){
+        setCloudBusy(true);
+        await cloud.save(snapshot(),options.bulkDelete?{bulkDelete:true,password:form.elements.confirmPassword.value}:undefined);
+        cloud.showStatus('All changes saved');
+      }
+      if(!error.textContent)options.onSaved?.();
+    }catch(failure){
+      if(!cloud)throw failure;
+      loadSnapshot(previous);
+      refresh();
+      if(options.bulkDelete){
+        form.elements.confirmPassword.value='';
+        error.textContent=failure.message;
+      }else $('drawer').close();
+      cloud.showStatus(failure.message,true);
+    }finally{
+      if(cloud)setCloudBusy(false);
+      submit.disabled=false;
+      if(options.bulkDelete&&error.textContent&&form.isConnected)form.elements.confirmPassword.focus();
+    }
+  });
+  showDrawer(label,title,form);
+}
+function reassign(row,person){
+  const v=[...row.v];
+  v[1]=person.name;
+  Object.assign(row,indexRow(v,row.i,person.id,row.odometer));
+}
+function readOdometer(value){
+  if(value==='')return null;
+  const kilometres=Number(value);
+  return /^\d+$/.test(value)&&Number.isSafeInteger(kilometres)?kilometres:undefined;
+}
+function customerEditor(person,onCreated,back){
+  let vehicleSequence=0;
+  editor('Customers',person?'Edit customer':'Add customer',person?'Update customer':'Add customer',form=>{
+    field(form,'Customer name','name',{value:person?.name,required:true});
+    field(form,'Email','email',{type:'email',value:person?.email||''});
+    field(form,'Primary phone','phone',{type:'tel',value:person?.phone||person?.phones[0]||''});
+    const vehicleGroup=make('fieldset',undefined,'vehicle-editor');
+    vehicleGroup.append(make('legend','Vehicles'));
+    vehicleGroup.append(make('p','Add one or more vehicle registrations for this customer.'));
+    const vehicleList=make('div',undefined,'vehicle-editor-list');
+    const addVehicle=value=>{
+      const entry=make('div',undefined,'vehicle-editor-row');
+      const wrapper=make('label','Vehicle registration');
+      const input=make('input');
+      input.name='vehicle-'+vehicleSequence++;input.maxLength=80;input.value=value||'';input.placeholder='Registration number';
+      wrapper.append(input);
+      const remove=action('Remove',()=>entry.remove());
+      remove.classList.add('secondary');
+      remove.setAttribute('aria-label','Remove vehicle '+(value||'entry'));
+      entry.append(wrapper,remove);
+      vehicleList.append(entry);
+    };
+    (person?.vehicles.length?person.vehicles:['']).forEach(addVehicle);
+    vehicleGroup.append(vehicleList,action('Add another vehicle',()=>addVehicle('')));
+    form.append(vehicleGroup);
+    form.append(make('p','Changes apply to this preview session.'));
+  },({name,phone,email,...fields})=>{
+    if(!key(name))return 'Enter a customer name.';
+    const extraVehicles=vals(Object.entries(fields).filter(([field])=>/^vehicle-\d+$/.test(field)).map(([,value])=>value.trim()));
+    const duplicate=customers.find(candidate=>candidate!==person&&key(candidate.name)===key(name));
+    if(duplicate)return 'A customer with this name already exists. Open that profile or use Merge duplicate.';
+    if(person){
+      const previous=person.phone||person.phones[0];
+      if(previous&&compact(previous)!==compact(phone)){
+        person.replacedPhones??=new Set();
+        person.replacedPhones.add(compact(previous));
+      }
+      person.replacedPhones?.delete(compact(phone));
+      Object.assign(person,{name,phone,email,extraVehicles});
+      person.rows.forEach(row=>reassign(row,person));
+    }else{
+      person={id:window.workshopCloud?'customer:'+crypto.randomUUID():'session:'+nextCustomer++,name,phone,email,extraVehicles};
+      profiles.set(person.id,person);
+    }
+    updateDirectory();refresh();
+    if(onCreated)onCreated(person);
+    else profile(person);
+  },back||(person?()=>profile(person):undefined));
+}
+function duplicateEditor(keep){
+  const options=customers.filter(item=>item!==keep).sort((a,b)=>Number(related(b,keep))-Number(related(a,keep))||a.name.localeCompare(b.name));
+  editor('Customer directory','Merge duplicate','Merge into '+keep.name,form=>{
+    form.append(make('p','Choose the duplicate profile. Its service history and contact numbers will move to '+keep.name+'.'));
+    field(form,'Duplicate profile','source',{required:true,options:[['','Choose a customer'],...options.map(item=>[item.id,item.name+' · '+item.rows.length+' records'+(related(item,keep)?' · possible match':'')])]});
+  },({source})=>{
+    const duplicate=profiles.get(source);
+    if(!duplicate||duplicate===keep)return 'Choose a duplicate customer.';
+    keep.phone ||= duplicate.phone;
+    keep.email ||= duplicate.email;
+    keep.extraPhones=vals([...(keep.extraPhones||[]),...duplicate.phones]);
+    keep.extraVehicles=vals([...(keep.extraVehicles||[]),...duplicate.vehicles]);
+    duplicate.rows.forEach(row=>reassign(row,keep));
+    profiles.delete(source);
+    updateDirectory();refresh();profile(keep);
+  },()=>profile(keep));
+}
+function related(a,b){
+  const phones=new Set(b.phones.map(compact).filter(value=>value.length>=7));
+  const vehicles=new Set(b.vehicles.map(compact).filter(value=>/\d/.test(value)));
+  return a.phones.some(value=>phones.has(compact(value)))||a.vehicles.some(value=>vehicles.has(compact(value)));
+}
+function customerMatches(person,terms){
+  return terms.every(term=>person.search.includes(term));
+}
+function customerPicker(form,initial,onSelect,onCreate){
+  const picker=make('div',undefined,'customer-picker');
+  const label=make('label','Customer');
+  label.htmlFor='work-customer-search';
+  const input=make('input');
+  input.type='search';input.id=label.htmlFor;input.autocomplete='off';
+  input.placeholder='Search by name, phone or vehicle';
+  input.enterKeyHint='search';
+  const value=make('input');
+  value.type='hidden';value.name='customer';value.value=initial?.id||'';
+  const status=make('p',undefined,'sub picker-status');
+  status.setAttribute('role','status');
+  input.setAttribute('aria-describedby','work-customer-status');
+  status.id='work-customer-status';
+  const results=make('div',undefined,'picker-results');
+  results.setAttribute('role','group');
+  results.setAttribute('aria-label','Matching customers');
+  const selected=make('div',undefined,'picker-selected');
+  const selectedName=make('strong',initial?.name||'');
+  const change=action('Change customer',()=>{
+    showSearch();
+    input.focus();
+  });
+  selected.append(selectedName,change);
+  let limit=8;
+  let active=initial;
+  function select(person,created=false){
+    const changed=person.id!==active?.id;
+    active=person;
+    value.value=person.id;
+    selectedName.textContent=person.name;
+    showSelection();
+    if(changed)onSelect(person,created);
+    change.focus();
+  }
+  function renderChoices(){
+    const terms=normalized(input.value).split(/\s+/).map(compact).filter(Boolean);
+    const matches=customers.filter(person=>customerMatches(person,terms));
+    results.replaceChildren();
+    for(const person of matches.slice(0,limit)){
+      const choice=button(undefined,'picker-choice',()=>select(person));
+      choice.append(make('strong',person.name));
+      const detail=[person.phones[0],person.vehicles[0]].filter(Boolean).join(' · ');
+      if(detail)choice.append(make('span',detail));
+      results.append(choice);
+    }
+    if(matches.length>limit)results.append(button('Show more customers','picker-more',()=>{
+      const oldLimit=limit;
+      limit+=8;
+      renderChoices();
+      results.querySelectorAll('.picker-choice')[oldLimit]?.focus();
+    }));
+    if(!matches.length)results.append(make('span','No matching customers.','sub picker-missing'));
+    status.textContent=matches.length>limit?'Showing '+limit+' of '+matches.length+' customers':matches.length+' '+(matches.length===1?'customer':'customers');
+  }
+  function showSelection(){
+    selected.hidden=false;
+    input.hidden=status.hidden=results.hidden=true;
+    label.htmlFor='';
+  }
+  function showSearch(){
+    selected.hidden=true;
+    input.hidden=status.hidden=results.hidden=false;
+    label.htmlFor=input.id;
+    value.value='';
+    input.value='';limit=8;renderChoices();
+  }
+  input.addEventListener('input',()=>{limit=8;renderChoices();});
+  input.addEventListener('keydown',event=>{
+    const first=results.querySelector('.picker-choice');
+    if(event.key==='ArrowDown'&&first){event.preventDefault();first.focus();}
+    if(event.key==='Enter'){
+      event.preventDefault();
+      if(first&&results.querySelectorAll('.picker-choice').length===1)first.click();
+    }
+  });
+  picker.append(label,value,input,selected,status,results);
+  if(onCreate)picker.append(action('New customer',()=>onCreate(person=>select(person,true)),false,plus));
+  form.append(picker);
+  if(initial)showSelection();
+  else showSearch();
+  return input;
+}
+function workEditor(person){
+  let customerSearch;
+  editor('Service records','Add work','Add work record',form=>{
+    customerSearch=customerPicker(form,person,(selected,created)=>{
+      if(!created||!vehicle.value.trim())vehicle.value=selected.vehicles.length===1?selected.vehicles[0]:'';
+    },select=>{
+      const resume=()=>showDrawer('Service records','Add work',form);
+      customerEditor(undefined,created=>{
+        resume();
+        select(created);
+      },resume);
+    });
+    field(form,'JCN number','jcn');
+    const vehicle=field(form,'Vehicle registration','vehicle',{value:person?.vehicles.length===1?person.vehicles[0]:'',required:true});
+    const odometer=field(form,'Current odometer (km)','odometer',{type:'number'});odometer.min='0';odometer.step='1';odometer.inputMode='numeric';
+    field(form,'Work performed','work',{type:'textarea',required:true});
+    paymentFields(form);
+    nepaliDateField(form,'Service date','date',{value:nepalInput(new Date()).slice(0,10),required:true});
+  },data=>{
+    const customer=profiles.get(data.customer);
+    if(!customer){customerSearch.focus();return 'Choose a customer from the search results.';}
+    if(!data.vehicle||!data.work)return 'Enter a vehicle and work description.';
+    const amounts=readPayment(data);
+    if(!amounts)return 'Enter a valid total and an amount received between zero and the total.';
+    const odometerValue=readOdometer(data.odometer);if(odometerValue===undefined)return 'Enter a valid whole-number odometer reading in kilometres.';
+    const at=paymentInstant(paymentInput(data));
+    if(amounts.received>0&&(!paymentMethods.includes(data.method)||!data.receiver||!at))return 'Enter the payment method, recipient, and Nepal date and time.';
+    const row=indexRow([data.jcn,customer.name,customer.phones[0]||'',data.vehicle,data.work,String(amounts.total/100),data.payment,data.date],nextWorkId(),customer.id,odometerValue);
+    row.amounts=amounts;
+    if(amounts.received>0)row.payments=[paymentEntry(amounts.received,data.method,data.payment,data.receiver,at)];
+    rows.unshift(row);
+    updateDirectory();refresh();record(row);
+  },person?()=>profile(person):undefined);
+}
+function nextWorkId(){
+  return rows.reduce((next,row)=>Math.max(next,row.i+1),Date.now());
+}
+function confirmDelete(subject,description,remove,back,bulkDelete=false){
+  const needsPassword=bulkDelete&&Boolean(window.workshopCloud);
+  editor('Workshop','Delete '+subject,'Delete '+subject,form=>{
+    form.append(make('p',description));
+    if(needsPassword){
+      const password=field(form,'Workshop password','confirmPassword',{type:'password',required:true});
+      password.autocomplete='current-password';
+    }
+  },()=>{
+    remove();
+    updateDirectory();refresh();
+  },back,{bulkDelete:needsPassword,onSaved:()=>{
+    if(bulkDelete){selectedCustomers.clear();selectionMode=false;refresh();}
+    $('drawer').close();
+  }});
+  const submit=$('drawer-body').querySelector('button[type=submit]');
+  const cancel=submit.nextElementSibling;
+  submit.classList.add('danger');
+  submit.before(cancel);
+  cancel.focus();
+}
+function deleteWork(row){
+  confirmDelete('work order','Remove '+(recordTarget(row)||'this work order')+' and its payments from the active register?',()=>{
+    const position=rows.indexOf(row);
+    if(position>=0)rows.splice(position,1);
+  },()=>record(row));
+}
+function deleteCustomer(person){
+  const count=rows.filter(row=>row.customerId===person.id).length;
+  const linked=count?' This also removes '+count+' linked work '+(count===1?'order':'orders')+' and any payments.':'';
+  confirmDelete('customer','Remove '+person.name+' from the customer directory?'+linked,
+    ()=>removeCustomers(new Set([person.id])),()=>profile(person));
+}
+function removeCustomers(ids){
+  for(let index=rows.length-1;index>=0;index--)if(ids.has(rows[index].customerId))rows.splice(index,1);
+  for(const id of ids)profiles.delete(id);
+}
+function bulkPrompt(person){
+  return [
+    'I am attaching a picture of the workshop ledger for '+JSON.stringify(person.name)+'. Transcribe each distinct service or work-order charge for this customer.',
+    'Return only valid JSON without Markdown. Use this structure:',
+    '{"workOrders":[{"jcn":"","date":"YYYY-MM-DD","vehicle":"","work":"","amount":0,"discount":0,"paymentStatus":"unverified","received":null,"paymentMethod":"","receivedBy":"","paidAt":"","paymentNote":""}]}',
+    'Date is the service date in the Nepali Bikram Sambat calendar (B.S.), in YYYY-MM-DD format. For example, 2083-08-20. The amount is the original charge before the flat NPR discount. If only the final amount is shown, use it as amount and set discount to 0.',
+    'Use paid, partial, unpaid, or unverified for paymentStatus. Use unverified if the image does not clearly say what was paid. For partial, provide the exact amount received.',
+    'Use Cash, Fonepay / QR, Bank transfer, Cheque, Card, Other, or an empty paymentMethod. Use paidAt as B.S. YYYY-MM-DDTHH:mm in Nepal time only if the date and time are both shown.',
+    'Leave missing JCN, vehicle, method, recipient, payment time, or note blank. Do not invent values. Do not turn totals, opening balances, or standalone payments into work orders. Attach clearly linked payments to their work order.',
+    'Output one object per service charge. Do not include phone numbers, emails, or data for other customers.'
+  ].join('\n');
+}
+function bulkFingerprint(record){
+  const {v}=record;
+  const date=calendar.toADRecord(v[7]);
+  const jcn=compact(v[0]);
+  return jcn?['jcn',jcn,date].join('|'):['order',date,compact(v[3]),key(v[4]),money(v[5])].join('|');
+}
+function readBulk(textValue,person){
+  let source;
+  try{source=JSON.parse(textValue);}catch{throw new Error('Paste valid JSON. Remove any text or code fences around it.');}
+  if(!Array.isArray(source?.workOrders)||!source.workOrders.length||source.workOrders.length>100)throw new Error('Include 1 to 100 entries in the workOrders array.');
+  const seen=new Set(person.rows.map(bulkFingerprint));
+  let duplicates=0;
+  const entries=[];
+  for(const [index,item] of source.workOrders.entries()){
+    const fail=message=>{throw new Error('Line '+(index+1)+'. '+message);};
+    if(!item||Array.isArray(item)||typeof item!=='object')fail('Use a JSON object for each work order.');
+    const string=(name,max)=>{
+      const value=item[name];
+      if(value===null||value===undefined)return '';
+      if(typeof value!=='string'||value.trim().length>max)fail(name+' must be text with at most '+max+' characters.');
+      return value.trim();
+    };
+    const jcn=item.jcn==null?'':typeof item.jcn==='number'&&Number.isSafeInteger(item.jcn)&&item.jcn>=0?String(item.jcn):string('jcn',50);
+    const date=calendar.toAD(string('date',10));
+    if(!date)fail('Enter a valid Bikram Sambat service date in YYYY-MM-DD format.');
+    const vehicle=string('vehicle',80)|| (person.vehicles.length===1?person.vehicles[0]:'');
+    const work=string('work',500);
+    if(!work)fail('Enter the work description.');
+    const price=priceFor(item.amount,item.discount);
+    if(!price)fail('Enter a valid amount and a flat discount no greater than that amount.');
+    const status=string('paymentStatus',15).toLowerCase()||'unverified';
+    if(!['paid','partial','unpaid','unverified'].includes(status))fail('Use paid, partial, unpaid, or unverified for paymentStatus.');
+    const received=status==='unverified'?null:status==='paid'?price.total:status==='unpaid'?0:money(item.received);
+    if(status==='partial'&&(received===null||received<=0||received>=price.total))fail('Enter the amount received. It must be greater than zero and less than the final price.');
+    const method=string('paymentMethod',32),receiver=string('receivedBy',40),paidAt=string('paidAt',16),note=string('paymentNote',240);
+    if(method&&!paymentMethods.includes(method))fail('Use a payment method from the supplied prompt.');
+    const local=calendar.fromNepali(paidAt).match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})$/);
+    const at=local?paymentInstant(calendar.toAD(local[1])+'T'+local[2]):undefined;
+    if(paidAt&&!at)fail('Enter paidAt as a Bikram Sambat date and Nepal time in YYYY-MM-DDTHH:mm format, or leave it blank.');
+    const record={
+      v:[jcn,person.name,person.phones[0]||'',vehicle,work,String(price.total/100),note,date],
+      amounts:{...price,received,status:received===null?'unverified':paymentStatus(price.total,received)}
+    };
+    if(received>0)record.payments=[{amount:received,method,note,receiver,at,source:'import'}];
+    const fingerprint=bulkFingerprint(record);
+    if(seen.has(fingerprint)){duplicates++;continue;}
+    seen.add(fingerprint);entries.push(record);
+  }
+  return {entries,duplicates};
+}
+function bulkEditor(person){
+  let draft,input;
+  editor('Customers','Bulk add JCNs','Import work orders',form=>{
+    const intro=make('p','Import up to 100 work orders for '+person.name+'. Review the preview before saving.');
+    const prompt=make('textarea');
+    prompt.readOnly=true;prompt.value=bulkPrompt(person);
+    prompt.setAttribute('aria-label','External AI prompt');
+    const copy=action('Copy AI prompt',async()=>{
+      try{await navigator.clipboard.writeText(prompt.value);copy.textContent='Prompt copied';}
+      catch{prompt.focus();prompt.select();copy.textContent='Select and copy the prompt';}
+    });
+    form.append(intro,copy,prompt);
+    input=field(form,'Paste JSON','bulk',{type:'textarea',required:true});
+    input.spellcheck=false;
+    const summary=make('p',undefined,'sub');
+    summary.setAttribute('role','status');
+    const preview=make('ol',undefined,'activity-list bulk-preview');
+    form.append(action('Preview import',()=>{
+      try{
+        draft={source:input.value,...readBulk(input.value,person)};
+        preview.replaceChildren();
+        summary.textContent=draft.entries.length+' ready to import'+(draft.duplicates?' · '+draft.duplicates+' duplicate'+(draft.duplicates===1?'':'s')+' skipped':'');
+        for(const {v,amounts} of draft.entries){
+          const row=make('li');
+          row.append(make('strong',(v[0]?'JCN '+v[0]+' · ':'')+v[4]),make('span',[display(v[7],7),v[3],currency(amounts.total)].filter(Boolean).join(' · ')),statusPill(amounts));
+          preview.append(row);
+        }
+      }catch(error){draft=null;preview.replaceChildren();summary.textContent=error.message;}
+    }),summary,preview);
+    input.addEventListener('input',()=>{
+      draft=null;preview.replaceChildren();summary.textContent='';
+    });
+  },()=>{
+    if(!draft||draft.source!==input.value)return 'Preview the JSON before importing.';
+    if(!draft.entries.length)return 'There are no new work orders to import.';
+    let id=nextWorkId();
+    const imported=draft.entries.map(({v,amounts,payments})=>({...indexRow(v,id++,person.id),amounts,payments}));
+    rows.unshift(...imported);
+    updateDirectory();refresh();profile(person);
+  },()=>profile(person));
+}
+function editWork(row){
+  const original=row.v;
+  const amounts=amountsFor(row);
+  const gross=amounts.gross??amounts.total;
+  let customerSearch;
+  editor('Service records','Edit work','Save changes',form=>{
+    customerSearch=customerPicker(form,row.profile,selected=>{
+      vehicle.value=selected.vehicles.length===1?selected.vehicles[0]:'';
+    });
+    field(form,'JCN number','jcn',{value:original[0]||''});
+    const vehicle=field(form,'Vehicle registration','vehicle',{value:original[3]||'',required:true});
+    const odometer=field(form,'Current odometer (km)','odometer',{type:'number',value:row.odometer??''});odometer.min='0';odometer.step='1';odometer.inputMode='numeric';
+    field(form,'Work performed','work',{type:'textarea',value:original[4]||'',required:true});
+    nepaliDateField(form,'Service date','date',{value:row.date,required:true});
+    if(amounts.received!==null){
+      const amount=field(form,'Price before discount (NPR)','amount',{type:'number',required:true,value:gross/100});
+      amount.min='0';amount.step='0.01';
+      const discount=field(form,'Discount (NPR)','discount',{type:'number',value:amounts.discount?amounts.discount/100:''});
+      discount.min='0';discount.step='0.01';
+      const preview=make('p',undefined,'wizard-note');
+      preview.setAttribute('aria-live','polite');
+      const update=()=>{
+        const price=priceFor(amount.value,discount.value);
+        preview.textContent=price&&price.total>=amounts.received
+          ?'Price after discount · '+currency(price.total)+' · Balance due '+currency(price.total-amounts.received)
+          :'The price after discount must cover the payments already recorded.';
+      };
+      for(const input of [amount,discount])input.addEventListener('input',update);
+      form.append(preview);
+      update();
+    }
+  },data=>{
+    const person=profiles.get(data.customer);
+    if(!person){customerSearch.focus();return 'Choose a customer from the search results.';}
+    if(!data.vehicle||!data.work)return 'Enter a vehicle and work description.';
+    const odometerValue=readOdometer(data.odometer);if(odometerValue===undefined)return 'Enter a valid whole-number odometer reading in kilometres.';
+    const price=amounts.received===null?null:priceFor(data.amount,data.discount);
+    if(amounts.received!==null&&(!price||price.total<amounts.received))return 'The price after discount must cover the payments already recorded.';
+    const phone=row.customerId===person.id?original[2]:person.phones[0]||'';
+    const values=[data.jcn,person.name,phone,data.vehicle,data.work,price?String(price.total/100):original[5],original[6],data.date];
+    Object.assign(row,indexRow(values,row.i,person.id,odometerValue));
+    if(odometerValue===null)delete row.odometer;
+    if(price)row.amounts={...price,received:amounts.received,status:paymentStatus(price.total,amounts.received)};
+    updateDirectory();refresh();record(row);
+  },()=>record(row));
+}
+const currencyFormat=new Intl.NumberFormat('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+const currency=cents=>'NPR '+currencyFormat.format(cents/100);
+const paymentMethods=['Cash','Fonepay / QR','Bank transfer','Cheque','Card','Other'];
+const nepalClock=new Intl.DateTimeFormat('en-GB',{
+  timeZone:'Asia/Kathmandu',year:'numeric',month:'2-digit',day:'2-digit',
+  hour:'2-digit',minute:'2-digit',hourCycle:'h23'
+});
+function timeParts(format,date){
+  return Object.fromEntries(format.formatToParts(date).map(part=>[part.type,part.value]));
+}
+function nepalInput(date){
+  const {year,month,day,hour,minute}=timeParts(nepalClock,date);
+  return year+'-'+month+'-'+day+'T'+hour+':'+minute;
+}
+function paymentInstant(value){
+  if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value||''))return null;
+  const instant=new Date(value+':00+05:45');
+  return Number.isFinite(+instant)&&nepalInput(instant)===value?instant.toISOString():null;
+}
+function formatPaymentTime(value){
+  if(!value)return 'Date and time unavailable';
+  const instant=new Date(value);
+  if(!Number.isFinite(+instant))return 'Date and time unavailable';
+  const [date,time]=nepalInput(instant).split('T');
+  return calendar.display(date)+' · '+calendar.toNepali(time);
+}
+function paymentDateField(form){
+  const [day,time]=nepalInput(new Date()).split('T');
+  const root=make('div',undefined,'payment-datetime');
+  const date=nepaliDateField(root,'Payment date','paidDate',{value:day,required:true});
+  const clock=field(root,'Payment time (Nepal time)','paidClock',{type:'time',value:time,required:true});
+  form.append(root);
+  return {root,date,clock};
+}
+const paymentInput=data=>(data.paidDate||'')+'T'+(data.paidClock||'');
+function methodField(form){
+  return field(form,'Payment method','method',{
+    required:true,options:[['','Choose a payment method'],...paymentMethods.map(method=>[method,method])]
+  });
+}
+function receivedByField(form){
+  const input=field(form,'Received by','receiver',{required:true,value:window.workshopCloud?.staffName()||'Mohan'});
+  input.maxLength=40;
+  const options=make('div',undefined,'received-by-options actions');
+  options.setAttribute('aria-label','Common staff names');
+  for(const name of ['Mohan','Sandip','Prakash']){
+    const choice=action(name,()=>{
+      input.value=name;
+      update();
+    });
+    options.append(choice);
+  }
+  function update(){
+    for(const choice of options.children)choice.setAttribute('aria-pressed',choice.textContent.toLowerCase()===input.value.trim().toLowerCase());
+  }
+  input.addEventListener('input',update);
+  input.parentElement.after(options);
+  update();
+  return {input,options};
+}
+function paymentEntry(amount,method,note,receiver,at){
+  return {amount,method,note,receiver,at};
+}
+function paymentHistory(row){
+  if(row.payments)return row.payments;
+  const amounts=amountsFor(row);
+  return amounts.received>0?[{amount:amounts.received,method:'',note:'Previously recorded payment'}]:[];
+}
+function money(value){
+  const text=String(value??'').trim().replace(/,/g,'');
+  if(!/^\d+(?:\.\d{1,2})?$/.test(text))return null;
+  const cents=Math.round(Number(text)*100);
+  return Number.isSafeInteger(cents)?cents:null;
+}
+function amountsFor(row){
+  if(row.amounts)return row.amounts;
+  return {total:money(row.v[5]),received:null,status:'unverified'};
+}
+function hasBalance(row){
+  const amounts=amountsFor(row);
+  return !row.cancel&&amounts.received!==null&&amounts.total>amounts.received;
+}
+const paymentStatus=(total,received)=>received===total?'paid':received>0?'partial':'unpaid';
+function priceFor(amount,discount){
+  const gross=money(amount);
+  const reduction=discount?money(discount):0;
+  if(gross===null||reduction===null||reduction>gross)return null;
+  return {gross,discount:reduction,total:gross-reduction};
+}
+function readPayment(data){
+  if(!['paid','unpaid','partial'].includes(data.paid))return null;
+  const price=priceFor(data.amount,data.discount);
+  if(!price)return null;
+  const {total}=price;
+  const received=data.paid==='paid'?total:data.paid==='unpaid'?0:money(data.received);
+  if(received===null||received>total||(data.paid==='partial'&&(received===0||received===total)))return null;
+  return {...price,received,status:paymentStatus(total,received)};
+}
+function paymentFields(form,row){
+  const amounts=row?amountsFor(row):null;
+  const gross=amounts?.gross??amounts?.total;
+  const total=field(form,'Price before discount (NPR)','amount',{type:'number',required:true,value:gross!=null?gross/100:''});
+  total.min='0';total.step='0.01';
+  const discount=field(form,'Discount (NPR)','discount',{type:'number',value:amounts?.discount?amounts.discount/100:''});
+  discount.min='0';discount.step='0.01';discount.placeholder='0.00';
+  const net=make('p',undefined,'wizard-note');
+  net.setAttribute('aria-live','polite');
+  form.append(net);
+  const status=field(form,'Payment status','paid',{required:true,value:amounts?.status!=='unverified'&&amounts?.status||'',options:[['','Choose payment status'],['paid','Paid in full'],['unpaid','Unpaid'],['partial','Partially paid']]});
+  const received=field(form,'Amount received (NPR)','received',{type:'number',value:amounts?.received!=null?amounts.received/100:''});
+  received.min='0';received.step='0.01';
+  const method=methodField(form);
+  const receiver=receivedByField(form);
+  const paidAt=paymentDateField(form);
+  const balance=make('p',undefined,'wizard-note');
+  balance.setAttribute('aria-live','polite');
+  const update=()=>{
+    const partial=status.value==='partial';
+    received.parentElement.hidden=!partial;
+    received.required=partial;
+    discount.max=total.value;
+    const price=priceFor(total.value,discount.value);
+    received.max=price?String(price.total/100):'';
+    net.textContent=price?'Price after discount · '+currency(price.total):'Enter a price and a discount no greater than that price.';
+    const hasPayment=partial||(status.value==='paid'&&price?.total!==0);
+    method.parentElement.hidden=!hasPayment;
+    method.required=hasPayment;
+    receiver.input.parentElement.hidden=receiver.options.hidden=!hasPayment;
+    receiver.input.required=hasPayment;
+    paidAt.root.hidden=!hasPayment;
+    paidAt.date.input.disabled=paidAt.clock.disabled=!hasPayment;
+    paidAt.date.input.required=paidAt.clock.required=hasPayment;
+    const values=readPayment({amount:total.value,discount:discount.value,paid:status.value,received:received.value});
+    balance.textContent=values?'Balance due · '+currency(values.total-values.received):'Enter the total and payment status to calculate the balance.';
+  };
+  for(const control of [total,discount,status,received])control.addEventListener('input',update);
+  form.append(balance);
+  field(form,'Payment reference or notes','payment',{value:row?.v[6]||''});
+  update();
+}
+function paymentEditor(row){
+  editor('Service records','Confirm opening payment','Confirm payment',form=>paymentFields(form,row),data=>{
+    const amounts=readPayment(data);
+    if(!amounts)return 'Enter a valid total and an amount received between zero and the total.';
+    const at=paymentInstant(paymentInput(data));
+    if(amounts.received>0&&(!paymentMethods.includes(data.method)||!data.receiver||!at))return 'Enter the payment method, recipient, and Nepal date and time.';
+    const values=[...row.v];
+    values[5]=String(amounts.total/100);values[6]=data.payment;
+    Object.assign(row,indexRow(values,row.i,row.customerId),{amounts});
+    if(amounts.received>0)row.payments=[paymentEntry(amounts.received,data.method,data.payment,data.receiver,at)];
+    updateDirectory();refresh();record(row);
+  },()=>record(row));
+}
+function editDiscount(row){
+  const amounts=amountsFor(row);
+  const gross=amounts.gross??amounts.total;
+  editor('Service records','Apply discount','Save discount',form=>{
+    form.append(make('p','Price before discount · '+currency(gross),'wizard-note'));
+    const input=field(form,'Discount (NPR)','discount',{type:'number',value:(amounts.discount||0)/100});
+    input.min='0';input.max=String((gross-amounts.received)/100);input.step='0.01';
+    const preview=make('p',undefined,'wizard-note');
+    preview.setAttribute('aria-live','polite');
+    const update=()=>{
+      const price=priceFor(String(gross/100),input.value);
+      preview.textContent=price&&price.total>=amounts.received
+        ?'Price after discount · '+currency(price.total)+' · Balance due '+currency(price.total-amounts.received)
+        :'The price after discount must cover the payments already recorded.';
+    };
+    input.addEventListener('input',update);
+    form.append(preview);
+    update();
+  },({discount})=>{
+    const price=priceFor(String(gross/100),discount);
+    if(!price||price.total<amounts.received)return 'The price after discount must cover the payments already recorded.';
+    const values=[...row.v];
+    values[5]=String(price.total/100);
+    const status=paymentStatus(price.total,amounts.received);
+    Object.assign(row,indexRow(values,row.i,row.customerId),{amounts:{...price,received:amounts.received,status}});
+    updateDirectory();refresh();record(row);
+  },()=>record(row));
+}
+function recordPayment(row,back=()=>record(row)){
+  const amounts=amountsFor(row);
+  if(amounts.received===null){paymentEditor(row);return;}
+  paymentForm([row],back);
+}
+function paymentForm(orders,back,person){
+  const balance=orders.reduce((sum,row)=>{
+    const amounts=amountsFor(row);
+    return sum+amounts.total-amounts.received;
+  },0);
+  if(balance<=0)return;
+  editor(person?.name||'Service records',person?'Pay across work orders':'Record payment','Save payment',form=>{
+    form.append(make('p','Balance due · '+currency(balance),'wizard-note'));
+    if(person)form.append(make('p',orders.length+' open work orders. A partial payment applies to the oldest orders first.','sub'));
+    const type=field(form,'Payment amount','paymentType',{value:'full',options:[['full','Pay full balance'],['partial','Partial payment']]});
+    const partial=field(form,'Partial amount (NPR)','amount',{type:'number'});
+    partial.min='0.01';partial.max=String((balance-1)/100);partial.step='0.01';
+    const update=()=>{
+      partial.required=type.value==='partial';
+      partial.parentElement.hidden=!partial.required;
+    };
+    type.addEventListener('change',update);
+    if(balance===1)type.options[1].disabled=true;
+    update();
+    methodField(form);
+    receivedByField(form);
+    paymentDateField(form);
+    field(form,'Payment reference or notes','note');
+  },data=>{
+    const paid=data.paymentType==='full'?balance:money(data.amount);
+    if(paid===null||paid<=0||paid>balance||(data.paymentType==='partial'&&paid===balance))return 'Enter an amount less than the balance for a partial payment.';
+    const at=paymentInstant(paymentInput(data));
+    if(!paymentMethods.includes(data.method)||!data.receiver||!at)return 'Enter the payment method, recipient, and Nepal date and time.';
+    let remaining=paid;
+    for(const row of orders){
+      if(!remaining)break;
+      const amounts=amountsFor(row);
+      const applied=Math.min(remaining,amounts.total-amounts.received);
+      row.payments=[...paymentHistory(row),paymentEntry(applied,data.method,data.note,data.receiver,at)];
+      const received=amounts.received+applied;
+      row.amounts={...amounts,received,status:paymentStatus(amounts.total,received)};
+      remaining-=applied;
+    }
+    updateDirectory();refresh();back();
+  },back);
+}
+function customerPayment(person,orders){
+  const back=()=>profile(person);
+  if(orders.length===1){recordPayment(orders[0],back);return;}
+  const oldestFirst=[...orders].sort((a,b)=>{
+    if(!a.date||!b.date)return Number(!a.date)-Number(!b.date)||a.i-b.i;
+    return a.date.localeCompare(b.date)||a.i-b.i;
+  });
+  const content=document.createDocumentFragment();
+  const controls=make('div',undefined,'actions');
+  controls.append(action('Pay across work orders',()=>paymentForm(oldestFirst,back,person),true),action('Back to customer',back));
+  const list=make('div',undefined,'customers');
+  list.setAttribute('aria-label','Work orders with a balance due');
+  for(const row of orders){
+    const amounts=amountsFor(row);
+    const title=[row.v[0]&&'JCN '+row.v[0],row.v[4]].filter(Boolean).join(' · ')||'Work order';
+    const choice=button(undefined,'customer',()=>recordPayment(row,back));
+    const summary=make('span');
+    summary.append(make('strong',title),make('span',[row.v[3],row.v[7]&&display(row.v[7],7)].filter(Boolean).join(' · '),'sub'),
+      make('span','Due '+currency(amounts.total-amounts.received),'pill due'));
+    choice.append(summary);
+    list.append(choice);
+  }
+  content.append(controls,make('p','Pay the customer’s combined balance or choose one work order.'),list);
+  showDrawer(person.name,'Record payment',content);
+}
+function paymentsList(row,includeStaff=true){
+  const section=make('section',undefined,'payment-history');
+  const list=make('ol',undefined,'activity-list');
+  for(const payment of [...paymentHistory(row)].sort((a,b)=>(a.at||'').localeCompare(b.at||''))){
+    const item=make('li');
+    item.append(make('strong',currency(payment.amount)+' · '+(payment.method||'Method not recorded')));
+    if(includeStaff&&payment.receiver)item.append(make('span','Received by '+payment.receiver));
+    if(payment.at)item.append(make('small',formatPaymentTime(payment.at)));
+    if(payment.note)item.append(make('span',payment.note));
+    list.append(item);
+  }
+  if(list.childElementCount)section.append(make('h3','Payment history'),list);
+  return section;
+}
+function statusPill(amounts){
+  const names={paid:'Paid in full',unpaid:'Unpaid',partial:'Partially paid',unverified:'Payment unverified'};
+  const style={paid:' cash',unpaid:' due',partial:' due',unverified:' review'};
+  return make('span',names[amounts.status],'pill'+style[amounts.status]);
+}
+const copyIcon='<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>';
+const downloadIcon='<path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/>';
+function ledgerTotals(entries){
+  return entries.reduce((totals,{amounts})=>{
+    totals.charged+=amounts.total??0;
+    if(amounts.received===null){
+      totals.review++;
+      totals.unverified+=amounts.total??0;
+    }else{
+      totals.received+=amounts.received;
+      totals.balance+=amounts.total-amounts.received;
+    }
+    return totals;
+  },{charged:0,review:0,unverified:0,received:0,balance:0});
+}
+function ledgerActivity(entries){
+  return entries.flatMap(({row,amounts})=>{
+    const v=row.v;
+    const reference=[v[0]&&'JCN '+v[0],v[3]].filter(Boolean).join(' · ');
+    const serviceAt=row.date?Date.parse(row.date+'T00:00:00+05:45'):NaN;
+    const order=Number.isFinite(serviceAt)?serviceAt:0;
+    const verified=amounts.received!==null;
+    const charge={
+      row,amounts,order,date:v[7]?display(v[7],7):'Date unavailable',
+      description:[reference,v[4]||'Workshop service',row.odometer!==undefined&&'Odometer '+fmt.format(row.odometer)+' km',amounts.discount>0&&'Discount '+currency(amounts.discount),
+        !verified&&'Payment unverified'+(amounts.total===null?'':' ('+currency(amounts.total)+')')].filter(Boolean).join(' · '),
+      debit:verified?amounts.total:null,credit:null
+    };
+    if(!verified)return [charge];
+    return [charge,...paymentHistory(row).map(payment=>({
+      row,payment,date:formatPaymentTime(payment.at),order:payment.at?Date.parse(payment.at):order+0.5,
+      description:['Payment',payment.method,reference||v[4]].filter(Boolean).join(' · '),
+      debit:null,credit:payment.amount
+    }))];
+  }).sort((a,b)=>a.order-b.order||Number(Boolean(a.payment))-Number(Boolean(b.payment))||a.row.i-b.row.i);
+}
+function statementText(person,activity,totals){
+  const lines=[business,'CUSTOMER SERVICE STATEMENT',person.name];
+  if(person.phones.length)lines.push('Phone: '+person.phones.join(', '));
+  if(person.vehicles.length)lines.push('Vehicles: '+person.vehicles.join(', '));
+  lines.push('', 'Total charges: '+currency(totals.charged),'Confirmed received: '+currency(totals.received));
+  if(totals.review)lines.push('Payment unverified: '+totals.review+' records ('+currency(totals.unverified)+' in known charges). Excluded from the confirmed balance.');
+  for(const entry of activity){
+    const amounts=[entry.debit===null?'':'Debit '+currency(entry.debit),entry.credit===null?'':'Credit '+currency(entry.credit)].filter(Boolean);
+    lines.push('',[entry.date,entry.description,...amounts].join(' · '));
+  }
+  lines.push('','Balance due: '+currency(totals.balance));
+  return lines;
+}
+async function copyStatement(lines,feedback){
+  const text=lines.join('\n');
+  try{
+    await navigator.clipboard.writeText(text);
+    feedback.textContent='Statement copied.';
+  }catch{
+    const area=make('textarea',undefined,'copy-text');
+    area.value=text;area.readOnly=true;area.setAttribute('aria-label','Statement text');
+    feedback.textContent='Select and copy the statement below.';
+    feedback.after(area);area.select();
+  }
+}
+function statementPages(person,activity,totals,logo){
+  const pages=[];
+  const width=1190,height=1684,left=78,right=1112;
+  const columns=[left,242,752,932,right];
+  const headers=['Date','Description','Debit (NPR)','Credit (NPR)'];
+  let canvas,ctx,y;
+  function text(value,x,baseline,{font='24px sans-serif',align='left'}={}){
+    ctx.fillStyle='#1f2933';ctx.font=font;ctx.textAlign=align;
+    ctx.fillText(value,x,baseline);
+  }
+  function rule(x1,y1,x2,y2){
+    ctx.strokeStyle='#cbd3da';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  }
+  function grid(height,fill){
+    if(fill){ctx.fillStyle=fill;ctx.fillRect(left,y,right-left,height);}
+    for(const x of columns)rule(x,y,x,y+height);
+    rule(left,y+height,right,y+height);
+  }
+  function wrap(value,maxWidth){
+    const parts=[];
+    let line='';
+    for(const word of value.split(/\s+/).filter(Boolean)){
+      if(line&&ctx.measureText(line+' '+word).width>maxWidth){parts.push(line);line='';}
+      if(line)line+=' ';
+      for(const char of word){
+        if(line&&ctx.measureText(line+char).width>maxWidth){parts.push(line);line='';}
+        line+=char;
+      }
+    }
+    if(line)parts.push(line);
+    return parts;
+  }
+  function newPage(){
+    canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+    ctx=canvas.getContext('2d');
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);
+    const hasLogo=logo?.complete&&logo.naturalWidth;
+    if(hasLogo){
+      const size=92;
+      const height=size*logo.naturalHeight/logo.naturalWidth;
+      ctx.drawImage(logo,left,62+(size-height)/2,size,height);
+    }
+    const titleX=hasLogo?left+112:left;
+    text(business,titleX,91,{font:'600 27px sans-serif'});
+    text('Customer ledger',titleX,129,{font:'600 26px sans-serif'});
+    text(String(pages.length+1),right,129,{align:'right'});
+    y=hasLogo?202:179;
+    ctx.font='600 24px sans-serif';
+    for(const line of wrap(person.name,right-left)){
+      text(line,left,y,{font:'600 24px sans-serif'});
+      y+=30;
+    }
+    y+=12;
+    rule(left,y,right,y);
+    grid(46,'#eef2f5');
+    headers.forEach((label,i)=>text(label,i<2?columns[i]+14:columns[i+1]-14,y+30,{font:'600 23px sans-serif',align:i<2?'left':'right'}));
+    y+=46;
+    pages.push(canvas);
+  }
+  const amount=value=>value===null?'—':currencyFormat.format(value/100);
+  newPage();
+  for(const entry of activity){
+    ctx.font='24px sans-serif';
+    const lines=wrap(entry.description,columns[2]-columns[1]-28);
+    ctx.font='21px sans-serif';
+    const dateLines=wrap(entry.date,columns[1]-columns[0]-28);
+    while(lines.length<dateLines.length)lines.push('');
+    let first=true;
+    while(lines.length){
+      if(y+60>height-110)newPage();
+      const fit=Math.max(1,Math.floor((height-110-y-18)/29));
+      const section=lines.splice(0,fit);
+      const dateSection=dateLines.splice(0,fit);
+      const heightNeeded=section.length*29+18;
+      grid(heightNeeded);
+      section.forEach((line,i)=>text(line,columns[1]+14,y+29+i*29));
+      dateSection.forEach((line,i)=>text(line,left+14,y+29+i*29,{font:'21px sans-serif'}));
+      if(first){
+        text(amount(entry.debit),columns[3]-14,y+29,{align:'right'});
+        text(amount(entry.credit),right-14,y+29,{align:'right'});
+      }
+      y+=heightNeeded;
+      first=false;
+    }
+  }
+  const qrSize=212;
+  if(y+54+24+qrSize>height-110)newPage();
+  ctx.fillStyle='#eef2f5';ctx.fillRect(left,y,right-left,54);
+  rule(left,y,right,y);rule(left,y+54,right,y+54);
+  text('Balance due',left+14,y+35,{font:'600 26px sans-serif'});
+  text(currency(totals.balance),right-14,y+35,{font:'600 26px sans-serif',align:'right'});
+  const qr={x:left,y:y+78,size:qrSize};
+  const detailsX=left+qrSize+22;
+  text('Scan to Pay',detailsX,qr.y+37,{font:'600 26px sans-serif'});
+  text('Fonepay · Global Auto Engineering Works',detailsX,qr.y+76,{font:'600 22px sans-serif'});
+  text('Siddhartha Bank · Bagar branch',detailsX,qr.y+111,{font:'21px sans-serif'});
+  text('Terminal ID: 2222050005643625',detailsX,qr.y+145,{font:'21px sans-serif'});
+  text('Scan using your mobile banking app to pay.',detailsX,qr.y+179,{font:'20px sans-serif'});
+  return {pages,qr};
+}
+function statementPdf(person,activity,totals,logo){
+  const statementEntries=activity.filter(entry=>!entry.payment);
+  const dailyCredits=new Map();
+  let datedCredits=0;
+  for(const entry of activity){
+    if(!entry.payment?.at||!Number.isFinite(Date.parse(entry.payment.at)))continue;
+    const day=nepalInput(new Date(entry.payment.at)).slice(0,10);
+    dailyCredits.set(day,(dailyCredits.get(day)||0)+entry.credit);
+    datedCredits+=entry.credit;
+  }
+  for(const [day,credit] of dailyCredits){
+    statementEntries.push({
+      date:calendar.display(day),description:'Payments received',debit:null,credit,
+      order:Date.parse(day+'T23:59:59+05:45')
+    });
+  }
+  statementEntries.sort((a,b)=>a.order-b.order);
+  const undatedCredit=totals.received-datedCredits;
+  if(undatedCredit>0){
+    statementEntries.push({date:'Date unavailable',description:'Payments received',debit:null,credit:undatedCredit});
+  }
+  const {pages,qr}=statementPages(person,statementEntries,totals,logo);
+  const encoder=new TextEncoder(),chunks=[],offsets=[0];
+  let length=0;
+  function append(part){
+    const bytes=typeof part==='string'?encoder.encode(part):part;
+    chunks.push(bytes);length+=bytes.length;
+  }
+  function object(id,body,bytes){
+    offsets[id]=length;
+    append(id+' 0 obj\n'+body);
+    if(bytes){append('\nstream\n');append(bytes);append('\nendstream');}
+    append('\nendobj\n');
+  }
+  append('%PDF-1.4\n');
+  object(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  object(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>');
+  pages.forEach((page,i)=>{
+    const id=3+i*3;
+    const jpeg=Uint8Array.from(atob(page.toDataURL('image/jpeg',.88).split(',')[1]),char=>char.charCodeAt(0));
+    const qrLayer=i===pages.length-1?paymentQrPdf(page.width,page.height,qr.x,qr.y,qr.size):'';
+    const draw=encoder.encode('q 595 0 0 842 0 0 cm /Img Do Q\n'+qrLayer);
+    object(id,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Img '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R >>');
+    object(id+1,'<< /Type /XObject /Subtype /Image /Width '+page.width+' /Height '+page.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>',jpeg);
+    object(id+2,'<< /Length '+draw.length+' >>',draw);
+  });
+  const xref=length;
+  append('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+  for(const offset of offsets.slice(1))append(String(offset).padStart(10,'0')+' 00000 n \n');
+  append('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+  return new Blob(chunks,{type:'application/pdf'});
+}
+function downloadStatement(person,entries,totals,feedback,logo){
+  const url=URL.createObjectURL(statementPdf(person,entries,totals,logo));
+  const link=make('a');
+  link.href=url;
+  link.download=(person.name.replace(/[^\p{L}\p{N} -]/gu,'').trim().slice(0,60)||'Customer')+' - Service Statement.pdf';
+  document.body.append(link);
+  link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  feedback.textContent='PDF download started.';
+}
+function documentBrand(){
+  const brand=make('div',undefined,'document-brand');
+  if(companyLogo){
+    const image=make('img');
+    image.src=companyLogo;
+    image.alt='';
+    brand.append(image);
+  }
+  brand.append(make('strong',business));
+  return brand;
+}
+function invoicePdf(row,logo){
+  const width=1190,height=1684,canvas=document.createElement('canvas');
+  canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext('2d');
+  const ink='#202b33',muted='#53636f',line='#dce5e9',blue='#123b59';
+  const v=row.v,amounts=amountsFor(row);
+  const qrSize=212,qrX=88,qrY=808;
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);
+  function text(value,x,y,size=22,color=ink,weight=400,align='left'){
+    ctx.fillStyle=color;ctx.font=weight+' '+size+'px "Segoe UI",Arial,sans-serif';ctx.textAlign=align;ctx.fillText(String(value??''),x,y);
+  }
+  function rule(y,color=line){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(72,y);ctx.lineTo(width-72,y);ctx.stroke();}
+  function wrap(value,maxWidth,size=22,weight=400){
+    ctx.font=weight+' '+size+'px "Segoe UI",Arial,sans-serif';
+    const lines=[];let current='';
+    for(const word of String(value??'').split(/\s+/u).filter(Boolean)){
+      if(current&&ctx.measureText(current+' '+word).width>maxWidth){lines.push(current);current='';}
+      if(current)current+=' ';
+      for(const char of word){
+        if(current&&ctx.measureText(current+char).width>maxWidth){lines.push(current);current='';}
+        current+=char;
+      }
+    }
+    if(current)lines.push(current);
+    return lines;
+  }
+  const logoLoaded=logo?.complete&&logo.naturalWidth;
+  if(logoLoaded){
+    const size=82,ratio=logo.naturalHeight/logo.naturalWidth;
+    ctx.drawImage(logo,72,50+(size-size*ratio)/2,size,size*ratio);
+  }
+  text(business,logoLoaded?174:72,86,25,blue,700);
+  text('Draft service invoice',72,169,29,ink,700);
+  rule(193);
+  const fields=[
+    ['Customer',row.profile?.name||v[1]],['Vehicle',v[3]],
+    ['Phone',row.profile?.phones[0]||v[2]],['Current odometer',row.odometer!==undefined?fmt.format(row.odometer)+' km':'—'],
+    ['Service date',v[7]?display(v[7],7):'—'],['JCN',v[0]?'JCN '+v[0]:'—']
+  ];
+  for(let i=0;i<fields.length;i++){
+    const column=i%2,rowIndex=Math.floor(i/2),x=72+column*530,y=229+rowIndex*68;
+    text(fields[i][0],x,y,17,muted,500);
+    const valueLines=wrap(fields[i][1]||'—',480,20,600);
+    valueLines.slice(0,1).forEach((value,j)=>text(value,x,y+27+j*23,20,ink,600));
+  }
+  const tableTop=448;
+  ctx.fillStyle='#f0f4f5';ctx.fillRect(72,tableTop,width-144,44);
+  text('Work performed',88,tableTop+29,18,muted,650);
+  text('Amount (NPR)',width-88,tableTop+29,18,muted,650,'right');
+  const workLines=wrap(v[4]||'Workshop service',width-144-250,21,400);
+  const rowHeight=Math.max(58,workLines.length*28+20),rowTop=tableTop+44;
+  workLines.forEach((value,i)=>text(value,88,rowTop+32+i*28,21,ink,400));
+  const gross=amounts.gross===undefined?money(v[5]):amounts.gross;
+  text(gross===null?'—':currencyFormat.format(gross/100),width-88,rowTop+35,21,ink,600,'right');
+  rule(rowTop+rowHeight);
+  let totalY=rowTop+rowHeight+34;
+  if(amounts.discount>0){text('Discount · −'+currency(amounts.discount),width-88,totalY,19,muted,500,'right');totalY+=32;}
+  text('Total · '+(amounts.total===null?'Amount unavailable':currency(amounts.total)),width-88,totalY,23,blue,700,'right');
+  totalY+=36;
+  const status=amounts.status==='paid'?'Paid':amounts.status==='partial'?'Partially paid':amounts.status==='unpaid'?'Unpaid':'Payment unverified';
+  text('Payment status',72,totalY,18,muted);text(status,270,totalY,18,ink,600);
+  if(amounts.received!==null){
+    text('Received',72,totalY+34,18,muted);text(currency(amounts.received),270,totalY+34,18,ink,600);
+    text('Balance due',width-400,totalY+34,18,muted);text(currency(amounts.total-amounts.received),width-88,totalY+34,18,ink,700,'right');
+  }
+  const cardY=790,cardH=250;
+  ctx.strokeStyle='#dce5e9';ctx.lineWidth=2;ctx.strokeRect(72,cardY,width-144,cardH);
+  ctx.fillStyle='#fff';ctx.fillRect(qrX,qrY,qrSize,qrSize);
+  ctx.strokeStyle='#dce5e9';ctx.strokeRect(qrX,qrY,qrSize,qrSize);
+  const detailsX=340;
+  text('Scan to Pay',detailsX,cardY+44,25,ink,700);
+  ctx.fillStyle='#dc382e';ctx.fillRect(detailsX,cardY+59,58,27);
+  text('fone',detailsX+5,cardY+79,17,'#fff',700);
+  text('pay',detailsX+63,cardY+79,17,ink,700);
+  text('Merchant: Global Auto Engineering Works',detailsX,cardY+119,18,ink,550);
+  text('Bank: Siddhartha Bank · Branch: Bagar',detailsX,cardY+151,18,ink,500);
+  text('Terminal ID: 2222050005643625',detailsX,cardY+183,18,ink,500);
+  text('Scan using your mobile banking app to pay.',detailsX,cardY+220,16,muted,500);
+
+  const encoder=new TextEncoder(),chunks=[],offsets=[0];let length=0;
+  function append(part){const bytes=typeof part==='string'?encoder.encode(part):part;chunks.push(bytes);length+=bytes.length;}
+  function object(id,body,bytes){offsets[id]=length;append(id+' 0 obj\n'+body);if(bytes){append('\nstream\n');append(bytes);append('\nendstream');}append('\nendobj\n');}
+  const jpeg=Uint8Array.from(atob(canvas.toDataURL('image/jpeg',.94).split(',')[1]),char=>char.charCodeAt(0));
+  const draw=encoder.encode('q 595 0 0 842 0 0 cm /Img Do Q\n'+paymentQrPdf(width,height,qrX,qrY,qrSize));
+  append('%PDF-1.4\n');
+  object(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  object(2,'<< /Type /Pages /Count 1 /Kids [3 0 R] >>');
+  object(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Img 4 0 R >> >> /Contents 5 0 R >>');
+  object(4,'<< /Type /XObject /Subtype /Image /Width '+width+' /Height '+height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>',jpeg);
+  object(5,'<< /Length '+draw.length+' >>',draw);
+  const xref=length;append('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+  for(const offset of offsets.slice(1))append(String(offset).padStart(10,'0')+' 00000 n \n');
+  append('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+  return new Blob(chunks,{type:'application/pdf'});
+}
+function paymentQrPdf(width,height,qrX,qrY,qrSize){
+  const qrBorder=4;
+  const scale=595/width,step=qrSize/(fonepayMatrix.length+qrBorder*2);
+  const pdfNumber=value=>Number(value.toFixed(3));
+  const qrCommands=['q','1 1 1 rg',pdfNumber(qrX*scale)+' '+pdfNumber((height-qrY-qrSize)*scale)+' '+pdfNumber(qrSize*scale)+' '+pdfNumber(qrSize*scale)+' re f','0 0 0 rg'];
+  for(let r=0;r<fonepayMatrix.length;r++){
+    const bits=fonepayMatrix[r];let c=0;
+    while(c<bits.length){
+      while(c<bits.length&&bits[c]!=='1')c++;
+      if(c>=bits.length)break;
+      const start=c;
+      while(c<bits.length&&bits[c]==='1')c++;
+      const x=qrX+(start+qrBorder)*step;
+      const y=height-qrY-(r+1+qrBorder)*step;
+      qrCommands.push(pdfNumber(x*scale)+' '+pdfNumber(y*scale)+' '+pdfNumber((c-start)*step*scale)+' '+pdfNumber(step*scale)+' re f');
+    }
+  }
+  qrCommands.push('Q');
+  return qrCommands.join('\n');
+}
+function ledger(person){
+  window.workshopCloud?.track('Opened ledger',person.name);
+  const content=document.createDocumentFragment();
+  const entries=person.rows.map(row=>({row,amounts:amountsFor(row)}));
+  const activity=ledgerActivity(entries);
+  const totals=ledgerTotals(entries);
+  const lines=statementText(person,activity,totals);
+  const controls=make('div',undefined,'actions');
+  const feedback=make('p',undefined,'ledger-feedback');
+  feedback.setAttribute('role','status');
+  const brand=documentBrand();
+  const logo=brand.querySelector('img');
+  controls.append(action('Download PDF',async()=>{
+    if(logo&&!logo.complete)await logo.decode().catch(()=>{});
+    downloadStatement(person,activity,totals,feedback,logo);
+    window.workshopCloud?.track('Downloaded statement',person.name);
+  },true,downloadIcon),action('Copy statement',async()=>{
+    await copyStatement(lines,feedback);
+    if(feedback.textContent==='Statement copied.')window.workshopCloud?.track('Copied statement',person.name);
+  },false,copyIcon),action('Customer profile',()=>profile(person)));
+  const header=make('div',undefined,'statement-header');
+  header.append(brand,make('h3',person.name));
+  if(person.phones.length)header.append(make('p',person.phones.join(' · ')));
+  if(person.vehicles.length)header.append(make('p',person.vehicles.join(' · ')));
+  const metrics=make('div',undefined,'ledger-grid');
+  for(const [label,value,style] of [
+    ['Total charges',currency(totals.charged),''],
+    ['Confirmed received',currency(totals.received),' received'],
+    ['Confirmed balance due',currency(totals.balance),' balance'],
+    ['Unverified charges',currency(totals.unverified),'']
+  ]){
+    const stat=make('div',undefined,'ledger-value'+style);
+    stat.append(make('span',label),make('strong',value));
+    metrics.append(stat);
+  }
+  content.append(controls,feedback,header,metrics);
+  if(totals.review)content.append(make('p',totals.review+' imported '+(totals.review===1?'record has':'records have')+' unverified payment. Confirm payment on the service record to include it in the balance.','ledger-note'));
+  const list=make('ol',undefined,'timeline');
+  for(const {row,amounts,payment,date,description,debit,credit} of activity){
+    const v=row.v,li=make('li'),event=make('article',undefined,'event ledger-entry');
+    const left=make('div'),right=make('div',undefined,'entry-money');
+    left.append(make('p',date),make('h4',description),button(v[0]?'JCN '+v[0]:'View record','jcn',()=>record(row)));
+    if(payment){
+      if(payment.receiver)left.append(make('p','Received by '+payment.receiver));
+      right.append(make('span','Credit','pill cash'),make('p',currency(credit)));
+    }else{
+      right.append(statusPill(amounts));
+      if(debit!==null)right.append(make('p','Debit '+currency(debit)),make('p','Due '+currency(amounts.total-amounts.received)));
+      if(hasBalance(row))right.append(button('Record payment','payment-shortcut',()=>recordPayment(row,()=>ledger(person))));
+    }
+    event.append(left,right);li.append(event);list.append(li);
+  }
+  content.append(make('h3','Ledger activity · '+activity.length),activity.length?list:make('p','No service entries yet.','sub'));
+  showDrawer('Customer ledger','Service statement',content);
+}
+function invoice(row){
+  window.workshopCloud?.track('Opened invoice',recordTarget(row));
+  const v=row.v;
+  const content=document.createDocumentFragment();
+  const qr=make('img');
+  qr.src=fonepayQR;qr.alt='Fonepay static payment QR code';qr.width=124;qr.height=124;qr.loading='eager';qr.decoding='sync';
+  const feedback=make('p',undefined,'ledger-feedback');
+  feedback.setAttribute('role','status');
+  const toolbar=make('div',undefined,'actions');
+  toolbar.append(action('Back to record',()=>record(row)),action('Download PDF',async()=>{
+    const logo=paper.querySelector('.document-brand img');
+    try{
+      if(logo&&!logo.complete)await logo.decode();
+    }catch{}
+    const url=URL.createObjectURL(invoicePdf(row,logo));
+    const link=make('a');
+    const jcn=String(v[0]||'').replace(/[\\/:*?"<>|]+/gu,'-');
+    link.href=url;link.download=(jcn?'JCN '+jcn+' - Invoice':'Service Invoice')+'.pdf';
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    feedback.textContent='Invoice PDF downloaded.';
+    window.workshopCloud?.track('Downloaded invoice',recordTarget(row));
+  },true,downloadIcon));
+  const paper=make('article',undefined,'invoice');
+  paper.append(documentBrand(),make('h3','Draft service invoice'));
+  const info=make('dl',undefined,'record-fields');
+  for(const [label,value] of [['Customer',row.profile?.name||v[1]],['Phone',row.profile?.phones[0]||v[2]],['Vehicle',v[3]],['Current odometer',row.odometer!==undefined?fmt.format(row.odometer)+' km':''],['Service date',v[7]&&display(v[7],7)],['JCN',v[0]],['Payment',v[6]]]){
+    if(value)info.append(make('dt',label),make('dd',value));
+  }
+  const table=make('table');
+  const headings=table.createTHead().insertRow();
+  headings.append(make('th','Work performed'),make('th','Amount (NPR)'));
+  const line=table.createTBody().insertRow();
+  const amounts=amountsFor(row);
+  line.append(make('td',v[4]||'Workshop service','items'),make('td',amounts.gross===undefined?display(v[5],5):currencyFormat.format(amounts.gross/100)));
+  paper.append(info,table);
+  if(amounts.discount>0)paper.append(make('p','Discount · −'+currency(amounts.discount),'invoice-price'));
+  paper.append(make('p','Total · '+(amounts.total===null?'Amount unavailable':currency(amounts.total)),'invoice-total'));
+  paper.append(statusPill(amounts));
+  if(amounts.received!==null)paper.append(make('p','Received '+currency(amounts.received)+' · Balance due '+currency(amounts.total-amounts.received)),paymentsList(row,false));
+  const pay=make('section',undefined,'invoice-pay');
+  const details=make('div',undefined,'invoice-pay-details');
+  const heading=make('div',undefined,'invoice-pay-heading');
+  heading.append(make('strong','Scan to Pay'));
+  const fonepay=make('span',undefined,'fonepay-brand');
+  fonepay.append(make('span','fone'),make('span','pay'));
+  heading.append(fonepay);
+  details.append(heading,make('p','Merchant: Global Auto Engineering Works'),make('p','Bank: Siddhartha Bank · Branch: Bagar'),make('p','Terminal ID: 2222050005643625'),make('p','Scan using your mobile banking app to pay.','invoice-pay-instruction'));
+  pay.append(qr,details);
+  paper.append(pay);
+  content.append(toolbar,feedback,paper);
+  showDrawer('Invoices','Invoice preview',content);
+}
+heroActions.append(action('Add customer',()=>customerEditor(),false,plus),action('Add work',()=>workEditor(),true,plus));
+function record(row){
+  window.workshopCloud?.track('Opened work order',recordTarget(row));
+  const content=document.createDocumentFragment();
+  const toolbar=make('div',undefined,'actions');
+  if(!row.cancel){
+    const amounts=amountsFor(row);
+    if(amounts.received===null||hasBalance(row))toolbar.append(action('Record payment',()=>recordPayment(row),true));
+    toolbar.append(action('Edit work',()=>editWork(row)));
+    if(amounts.received!==null&&amounts.total!==null)toolbar.append(action(amounts.discount?'Edit discount':'Apply discount',()=>editDiscount(row)));
+    toolbar.append(action('Preview invoice',()=>invoice(row),false,icons.list));
+  }
+  const remove=action('Delete work',()=>deleteWork(row));
+  remove.classList.add('danger-outline');
+  toolbar.append(remove);
+  const fields=make('dl',undefined,'record-fields');
+  labels.forEach((label,index)=>{
+    const value=make('dd',display(row.v[index],index));
+    if(index===1&&row.profile)value.replaceChildren(button(row.profile.name,'name',()=>profile(row.profile)));
+    fields.append(make('dt',label),value);
+  });
+  if(row.odometer!==undefined)fields.append(make('dt','Current odometer'),make('dd',fmt.format(row.odometer)+' km'));
+  if(!row.cancel){
+    const amounts=amountsFor(row);
+    if(amounts.discount>0)fields.append(make('dt','Before discount'),make('dd',currency(amounts.gross)),make('dt','Discount'),make('dd',currency(amounts.discount)));
+    const value=make('dd');
+    value.append(statusPill(amounts));
+    fields.append(make('dt','Payment status'),value,make('dt','Balance due'),make('dd',amounts.received===null?'Unverified':currency(amounts.total-amounts.received)));
+  }
+  content.append(toolbar,fields,paymentsList(row));
+  showDrawer('Service record',row.v[0]?'JCN '+row.v[0]:row.v[3]||'Record details',content);
+}
+function profile(person){
+  window.workshopCloud?.track('Opened customer',person.name);
+  const content=document.createDocumentFragment();
+  const toolbar=make('div',undefined,'actions');
+  const outstanding=person.rows.filter(hasBalance);
+  if(outstanding.length)toolbar.append(action('Record payment',()=>customerPayment(person,outstanding),true));
+  toolbar.append(action('Add work',()=>workEditor(person),!outstanding.length,plus),action('Bulk add JCNs',()=>bulkEditor(person)),
+    action('Customer ledger',()=>ledger(person),false,icons.list),action('Edit customer',()=>customerEditor(person)),action('Merge duplicate',()=>duplicateEditor(person)));
+  const remove=action('Delete customer',()=>deleteCustomer(person));
+  remove.classList.add('danger-outline');
+  toolbar.append(remove);
+  const summary=make('div',undefined,'profile');
+  for(const [title,values] of [['Email',person.email?[person.email]:[]],['Phone numbers',person.phones],['Vehicles',person.vehicles]]){
+    const section=make('section');
+    section.append(make('h3',title),make('p',values.join(' · ')||'—'));
+    summary.append(section);
+  }
+  if(outstanding.length){
+    const total=outstanding.reduce((sum,row)=>sum+amountsFor(row).total-amountsFor(row).received,0);
+    const balance=make('section');
+    balance.append(make('h3','Balance due'),make('p',currency(total)));
+    summary.append(balance);
+  }
+  const events=make('ol',undefined,'timeline');
+  for(const row of person.rows){
+    const li=make('li'),event=make('article',undefined,'event'),line=make('div',undefined,'event-line');
+    line.append(make('span',row.v[7]?display(row.v[7],7):'Date unavailable'),button(row.v[0]?'JCN '+row.v[0]:'View record','jcn',()=>record(row)));
+    event.append(line,make('h4',row.v[4]||'Service entry'),make('p',[row.v[3],row.odometer!==undefined?'Odometer '+fmt.format(row.odometer)+' km':'',row.v[5]&&'Amount '+display(row.v[5],5),row.v[6]].filter(Boolean).join(' · ')||'—'));
+    li.append(event);events.append(li);
+  }
+  content.append(toolbar,summary,make('h3','Service timeline · '+person.rows.length),person.rows.length?events:make('p','No work records yet.','sub'));
+  showDrawer('Customer profile',person.name,content);
+}
+function recordTarget(row){
+  return [row.v[0]&&'JCN '+row.v[0],row.profile?.name||row.v[1],row.v[3]].filter(Boolean).join(' · ');
+}
+function showActivity(){
+  const content=document.createDocumentFragment();
+  const controls=make('div',undefined,'actions');
+  const list=make('ol',undefined,'activity-list');
+  const message=make('p',undefined,'sub');
+  message.setAttribute('role','status');
+  let scope='access',cursor=null,requestId=0;
+  const more=action('Load older activity',()=>load(false));
+  more.hidden=true;
+  const access=action('Access',()=>select('access'));
+  const changes=action('Changes',()=>select('changes'));
+  controls.append(access,changes);
+  if(window.workshopNotificationTest)controls.append(action('Notifications',window.workshopNotificationTest));
+  function select(target){
+    scope=target;cursor=null;
+    access.setAttribute('aria-pressed',target==='access');
+    changes.setAttribute('aria-pressed',target==='changes');
+    list.replaceChildren();
+    load(true);
+  }
+  async function load(first){
+    const id=++requestId;
+    more.hidden=true;message.textContent='Loading activity…';
+    try{
+      const page=await window.workshopCloud.activity(scope,cursor);
+      if(id!==requestId)return;
+      for(const event of page.items){
+        const item=make('li');
+        item.append(make('strong',event.action),make('span',event.target||'—'),make('small',event.staff+' · '+formatPaymentTime(event.at)));
+        list.append(item);
+      }
+      cursor=page.cursor;
+      more.hidden=!cursor;
+      message.textContent=first&&!page.items.length?'No activity yet.':'';
+    }catch(error){
+      if(id===requestId)message.textContent=error.message;
+    }
+  }
+  content.append(controls,message,list,more);
+  showDrawer('Workshop','Staff activity',content);
+  select('access');
+}
+let view='jobs',page=0;
+const filterIds=['from','to','payment','status'];
+const filterDates={
+  from:nepaliDateField($('period-dates'),'Start date','from',{id:'from'}),
+  to:nepaliDateField($('period-dates'),'End date','to',{id:'to'})
+};
+$('period-dates').append(filterDates.from.root,filterDates.to.root);
+$('period-reset').addEventListener('click',()=>{
+  setFilter('from','');
+  setFilter('to','');
+  refresh();
+});
+function setFilter(id,value){if(filterDates[id])filterDates[id].set(value);else $(id).value=value;}
+const viewState={jobs:{query:'',sort:'new',filters:{}},people:{query:''}};
+let selectionMode=false;
+let visibleCustomers=[];
+const selectedCustomers=new Set();
+const selectionBar=make('div',undefined,'customer-selection');
+const enterSelection=action('Select customers',()=>{
+  selectionMode=true;
+  render();
+});
+const stopSelection=action('Cancel selection',()=>{
+  selectionMode=false;
+  selectedCustomers.clear();
+  render();
+});
+const selectPage=make('input');
+selectPage.type='checkbox';
+const pageLabel=make('label','Select page');
+pageLabel.prepend(selectPage);
+const selectionCount=make('span',undefined,'selection-count');
+selectionCount.setAttribute('role','status');
+const removeSelected=action('Delete selected',()=>{
+  const ids=new Set(selectedCustomers);
+  const count=rows.filter(row=>ids.has(row.customerId)).length;
+  const linked=count?' This also removes '+count+' linked work '+(count===1?'order':'orders')+' and any payments.':'';
+  confirmDelete('selected customers','Remove '+ids.size+' selected '+(ids.size===1?'customer':'customers')+' from the directory?'+linked,()=>{
+    removeCustomers(ids);
+  },undefined,true);
+});
+removeSelected.classList.add('danger-outline');
+selectionBar.append(enterSelection,pageLabel,selectionCount,removeSelected,stopSelection);
+document.querySelector('.toolbar').append(selectionBar);
+selectPage.addEventListener('change',()=>{
+  for(const person of visibleCustomers){
+    if(selectPage.checked)selectedCustomers.add(person.id);
+    else selectedCustomers.delete(person.id);
+  }
+  syncSelection();
+});
+function syncSelection(){
+  selectionBar.hidden=view!=='people';
+  enterSelection.hidden=selectionMode;
+  pageLabel.hidden=selectionCount.hidden=removeSelected.hidden=stopSelection.hidden=!selectionMode;
+  const selectedOnPage=visibleCustomers.filter(person=>selectedCustomers.has(person.id)).length;
+  selectPage.disabled=!visibleCustomers.length;
+  selectPage.checked=visibleCustomers.length>0&&selectedOnPage===visibleCustomers.length;
+  selectPage.indeterminate=selectedOnPage>0&&selectedOnPage<visibleCustomers.length;
+  selectionCount.textContent=selectedCustomers.size+' selected';
+  removeSelected.disabled=!selectedCustomers.size;
+  for(const item of $('cards').querySelectorAll('.customer-item')){
+    const checked=selectedCustomers.has(item.dataset.customerId);
+    item.dataset.selected=String(checked);
+    item.querySelector('input').checked=checked;
+  }
+}
+const pageSizeStorage='global-auto-rows-per-page';
+let pageSize=100;
+try{
+  const stored=Number(localStorage.getItem(pageSizeStorage));
+  if(Number.isInteger(stored)&&stored>=1&&stored<=500)pageSize=stored;
+}catch{}
+const footerOptions=make('div',undefined,'page-options');
+const range=$('range');
+range.before(footerOptions);
+const perPage=make('label','Rows per page','page-size');
+const pageSizeInput=make('input');
+pageSizeInput.type='number';pageSizeInput.min='1';pageSizeInput.max='500';pageSizeInput.step='1';
+pageSizeInput.inputMode='numeric';pageSizeInput.value=String(pageSize);
+perPage.append(pageSizeInput);
+footerOptions.append(perPage,range);
+function updatePageSize(){
+  const next=pageSizeInput.valueAsNumber;
+  if(!Number.isInteger(next)||next<1||next>500){
+    pageSizeInput.value=String(pageSize);
+    return;
+  }
+  pageSize=next;
+  try{localStorage.setItem(pageSizeStorage,String(pageSize));}catch{}
+  refresh();
+}
+pageSizeInput.addEventListener('change',updatePageSize);
+pageSizeInput.addEventListener('keydown',event=>{
+  if(event.key==='Enter'){event.preventDefault();updatePageSize();}
+});
+$('sort').value='new';
+const mobile=matchMedia('(max-width: 700px)');
+let filtersOpen=false;
+const filterToggle=action('Filters',()=>{
+  filtersOpen=!filtersOpen;
+  syncFilters();
+});
+filterToggle.classList.add('filter-toggle');
+filterToggle.setAttribute('aria-controls','filters');
+document.querySelector('.searchline').append(filterToggle);
+function syncFilters(){
+  const count=['payment','status'].filter(id=>$(id).value).length;
+  document.querySelector('.work-overview').hidden=view==='people';
+  filterToggle.hidden=view==='people';
+  filterToggle.textContent=count?'Filters ('+count+')':'Filters';
+  filterToggle.setAttribute('aria-expanded',String(filtersOpen));
+  $('filters').hidden=view==='people'||(mobile.matches&&!filtersOpen);
+}
+mobile.addEventListener('change',()=>refresh());
+function criteria(row,words,{from,to,payment,status}){
+  if(!words.every(([word,short])=>row.search.includes(word)||(short&&row.compact.includes(short))))return false;
+  const statusMatches=!status||(status==='cancelled'?row.cancel:status==='due'?hasBalance(row):!row.cancel&&(status==='active'||amountsFor(row).status===status));
+  const methods=row.payments||[];
+  const paymentMatches=!payment||(payment==='__none'?!row.payment&&!methods.length:row.payment===payment||methods.some(entry=>key(entry.method)===payment));
+  return (!from||row.date&&row.date>=from)&&(!to||row.date&&row.date<=to)&&paymentMatches&&statusMatches;
+}
+function render(){
+  syncFilters();
+  const size=pageSize;
+  const words=normalized($('query').value).split(/\s+/).filter(Boolean).map(word=>[word,compact(word)]);
+  const people=view==='people';
+  const customerTerms=words.map(([,term])=>term).filter(Boolean);
+  const filters=Object.fromEntries(filterIds.map(id=>[id,$(id).value]));
+  const reversed=!people&&filters.from&&filters.to&&filters.from>filters.to;
+  if(!people){
+    const {from,to}=filters;
+    const entries=reversed?[]:rows.filter(row=>!row.cancel&&criteria(row,[],{from,to}))
+      .map(row=>({amounts:amountsFor(row)}));
+    const totals=ledgerTotals(entries);
+    $('kpi-due').textContent=reversed?'—':currency(totals.balance);
+    $('kpi-billed').textContent=reversed?'—':currency(totals.charged);
+    $('kpi-received').textContent=reversed?'—':currency(totals.received);
+    $('kpi-review').textContent=reversed?'—':fmt.format(totals.review);
+    $('kpi-review-note').textContent=reversed?'Start date must precede end date':currency(totals.unverified)+' awaiting verification';
+  }
+  const match=row=>criteria(row,words,filters);
+  const filtered=people?customers.filter(person=>customerMatches(person,customerTerms)):reversed?[]:rows.filter(match);
+  const sort=$('sort').value;
+  if(!people&&sort==='new')filtered.sort(newest);
+  if(!people&&sort==='old')filtered.sort((a,b)=>!a.date?Number(Boolean(b.date)):!b.date?-1:a.date.localeCompare(b.date)||a.i-b.i);
+  if(!people&&sort==='customer')filtered.sort((a,b)=>(a.v[1]||'\uffff').localeCompare(b.v[1]||'\uffff'));
+  const start=page*size, portion=filtered.slice(start,start+size);
+  visibleCustomers=people?portion:[];
+  $('rows').replaceChildren();$('cards').replaceChildren();
+  if(people){
+    for(const person of portion){
+      const toggle=()=>{
+        if(selectedCustomers.has(person.id))selectedCustomers.delete(person.id);
+        else selectedCustomers.add(person.id);
+        syncSelection();
+      };
+      const card=button(undefined,'customer',selectionMode?toggle:()=>profile(person));
+      const details=make('span');
+      const workCount=person.rows.length;
+      const vehicleCount=person.vehicles.length;
+      const summary=make('span',workCount+' '+(workCount===1?'work order':'work orders')+' · '+vehicleCount+' '+(vehicleCount===1?'vehicle':'vehicles'),'sub');
+      details.className='customer-summary';
+      details.append(make('strong',person.name),summary);
+      if(person.vehicles.length)details.append(make('span',person.vehicles[0],'customer-vehicle'));
+      card.append(make('span',person.name.split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase(),'avatar'),details);
+      if(selectionMode){
+        const item=make('div',undefined,'customer-item');
+        item.dataset.customerId=person.id;
+        const label=make('label');
+        const choice=make('input');
+        choice.type='checkbox';
+        choice.setAttribute('aria-label','Select '+person.name);
+        choice.addEventListener('change',toggle);
+        label.append(choice);item.append(label,card);$('cards').append(item);
+      }else $('cards').append(card);
+    }
+    if(!portion.length)$('cards').append(make('div',words.length?'No matching customers.':'No customers yet.','empty'));
+  }else{
+    for(const row of portion){
+      const tr=$('rows').insertRow(),v=row.v;
+      tr.insertCell().append(button(v[0]?'JCN '+v[0]:'View record','jcn',()=>record(row)));
+      const name=tr.insertCell();
+      name.append(row.profile?button(v[1],'name',()=>profile(row.profile)):make('span',v[1]||'—'));
+      if(v[2])name.append(make('span',v[2],'sub'));
+      for(const index of [3,4,5])tr.insertCell().textContent=display(v[index],index);
+      const paymentCell=tr.insertCell();
+      paymentCell.append(row.cancel?make('span','Cancelled','pill cancel'):row.amounts?statusPill(row.amounts):v[6]?make('span',v[6],'pill'+(row.payment==='cash'?' cash':'')):make('span','—'));
+      if(row.payments?.length)paymentCell.append(make('span',vals(row.payments.map(entry=>entry.method)).join(' · '),'sub payment-method'));
+      if(hasBalance(row))paymentCell.append(button('Record payment','payment-shortcut',()=>recordPayment(row)));
+      tr.insertCell().textContent=display(v[7],7);
+      [...tr.cells].forEach((cell,index)=>{cell.dataset.label=['JCN','Customer','Vehicle','Work','Total','Payment','Date'][index];});
+    }
+    if(!portion.length){
+      const cell=$('rows').insertRow().insertCell();
+      cell.colSpan=7;cell.className='empty';
+      if(!reversed&&!rows.length){
+        const empty=make('div',undefined,'work-empty');
+        const mark=make('span',undefined,'empty-mark');
+        mark.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons.wrench+'</svg>';
+        empty.append(mark,make('h2','No work orders yet'),make('p','Add a job to start a customer’s service history.'));
+        empty.append(action('Add work',()=>workEditor(),true,plus));
+        cell.append(empty);
+      }else cell.textContent=reversed?'Choose an end date on or after the start date.':'No matching records.';
+    }
+  }
+  const noun=people?'customer':'matching record';
+  $('results').textContent=fmt.format(filtered.length)+' '+noun+(filtered.length===1?'':'s');
+  $('range').textContent=filtered.length?(start+1)+'–'+(start+portion.length)+' of '+filtered.length:'0 results';
+  $('prev').disabled=page===0;
+  $('next').disabled=start+size>=filtered.length;
+  syncSelection();
+}
+function refresh(){page=0;render();}
+function clearFilters(){for(const id of filterIds)setFilter(id,'');$('sort').value='new';$('query').value='';}
+function switchView(target){
+  if(view===target)return;
+  selectionMode=false;
+  selectedCustomers.clear();
+  const previous=viewState[view];
+  previous.query=$('query').value;
+  if(view==='jobs'){
+    previous.sort=$('sort').value;
+    previous.filters=Object.fromEntries(filterIds.map(id=>[id,$(id).value]));
+  }
+  view=target;
+  const current=viewState[view];
+  $('query').value=current.query;
+  $('sort').value=current.sort||'new';
+  for(const id of filterIds)setFilter(id,current.filters?.[id]||'');
+  const people=target==='people';
+  $('jobs').setAttribute('aria-selected',!people);
+  $('people').setAttribute('aria-selected',people);
+  $('heading').textContent=people?'Customers':'Service records';
+  $('breadcrumb').textContent='Workspace / '+$('heading').textContent;
+  $('subtitle').textContent=people?'Open a customer profile to see vehicles, phone numbers, and service history.':'Find a job, look up a vehicle, or open a customer’s service history.';
+  $('query').placeholder=people?'Name, phone or vehicle registration':'JCN, customer, vehicle or work';
+  $('query').setAttribute('aria-label',people?'Search customers':'Search work orders');
+  $('search-title').textContent=people?'Search customers':'Search work orders';
+  $('reset').lastChild.textContent=people?' Clear search':' Clear filters';
+  $('sort-wrap').hidden=$('table-wrap').hidden=people;
+  $('cards').hidden=!people;
+  refresh();
+}
+$('jobs').onclick=()=>switchView('jobs');
+$('people').onclick=()=>switchView('people');
+$('query').addEventListener('input',refresh);
+for(const id of [...filterIds,'sort'])$(id).addEventListener('change',refresh);
+$('reset').onclick=()=>{clearFilters();refresh();$('query').focus();};
+function movePage(delta){
+  page+=delta;render();
+  document.querySelector('.workspace').scrollIntoView({block:'start'});
+}
+$('prev').onclick=()=>movePage(-1);
+$('next').onclick=()=>movePage(1);
+document.addEventListener('keydown',event=>{
+  if(event.key==='/'&&!event.ctrlKey&&!event.metaKey&&!$('drawer').open&&!event.target.matches?.('input,select,textarea,[contenteditable]')){
+    event.preventDefault();$('query').focus();
+  }
+});
+function snapshot(){
+  return {
+    rows:rows.map(({v,i,customerId,amounts,payments,odometer})=>({v,i,customerId,amounts,payments,odometer})),
+    customers:[...profiles.values()].map(({id,name,email,phone,extraPhones,extraVehicles,replacedPhones})=>({id,name,email,phone,extraPhones,extraVehicles,replacedPhones:[...(replacedPhones||[])]}))
+  };
+}
+function loadSnapshot(state){
+  profiles.clear();
+  rows.length=0;
+  for(const saved of state.customers)profiles.set(saved.id,{...saved,replacedPhones:new Set(saved.replacedPhones)});
+  for(const saved of state.rows)rows.push({...indexRow(saved.v,saved.i,saved.customerId,saved.odometer),amounts:saved.amounts,payments:saved.payments});
+  updateDirectory();
+}
+function setCloudBusy(busy){
+  document.querySelector('.shell').inert=busy;
+  $('drawer').inert=busy;
+  if(busy)window.workshopCloud.showStatus('Saving changes…');
+}
+const cloud=window.workshopCloud;
+if(cloud){
+  const activity=action('Staff activity',showActivity,false,icons.list);
+  activity.classList.add('activity-button');
+  const navigation=make('nav',undefined,'workspace-navigation');
+  navigation.setAttribute('aria-label','Workshop navigation');
+  const tabs=document.querySelector('.nav');
+  tabs.before(navigation);
+  navigation.append(tabs,activity);
+  document.querySelector('.stat').lastElementChild.lastElementChild.textContent='Work orders';
+  document.querySelector('.shell').hidden=true;
+  cloud.mount(state=>{loadSnapshot(state);refresh();document.querySelector('.shell').hidden=false;},()=>{
+    $('drawer').close();
+    document.querySelector('.shell').hidden=true;
+    loadSnapshot({rows:[],customers:[]});
+    selectionMode=false;
+    selectedCustomers.clear();
+    filtersOpen=false;
+    clearFilters();
+    viewState.jobs={query:'',sort:'new',filters:{}};
+    viewState.people={query:''};
+    if(view==='people')switchView('jobs');
+    else refresh();
+  });
+}
+updateDirectory();
+const statusFilter=$('status');
+for(const [label,value] of [['Balance due','due'],['Paid in full','paid'],['Unpaid','unpaid'],['Partially paid','partial'],['Payment unverified','unverified']])statusFilter.add(new Option(label,value));
+
+/* === UX Flow Redesign: Unified Header, Quick Filter Tabs, Clickable KPIs, Compact Filters === */
+(function initRedesignedFlow(){
+  // 1. Move staff/status controls into the unified top navigation bar on desktop
+  const rail=document.querySelector('.rail');
+  const readonly=document.querySelector('.readonly');
+  if(rail&&readonly){
+    const railEnd=make('div',undefined,'rail-end');
+    railEnd.append(readonly);
+    rail.append(railEnd);
+  }
+  // 2. Move compact stats strip into the hero header left column so Work Orders sit above the fold
+  const heroMain=document.querySelector('.hero>div:first-child');
+  const statsEl=document.querySelector('.stats');
+  if(heroMain&&statsEl){
+    statsEl.classList.add('inline-stats');
+    heroMain.append(statsEl);
+  }
+  // 3. Add one-click status filter tabs in the workspace toolbar
+  const toolbar=document.querySelector('.toolbar');
+  const searchline=document.querySelector('.searchline');
+  const quickTabs=make('div',undefined,'quick-tabs');
+  quickTabs.setAttribute('role','group');
+  quickTabs.setAttribute('aria-label','Quick status filter');
+  const tabDefs=[['All',''],['Balance due','due'],['Paid','paid'],['Unverified','unverified'],['Cancelled','cancelled']];
+  const tabButtons=tabDefs.map(([label,val])=>{
+    const btn=make('button',label,'quick-tab');
+    btn.type='button';
+    btn.dataset.status=val;
+    btn.setAttribute('aria-pressed',statusFilter.value===val?'true':'false');
+    btn.onclick=()=>{
+      if(view!=='jobs')switchView('jobs');
+      statusFilter.value=val;
+      syncQuickState();
+      refresh();
+    };
+    quickTabs.append(btn);
+    return btn;
+  });
+  if(toolbar&&searchline)toolbar.insertBefore(quickTabs,searchline);
+
+  // 4. Add a desktop-friendly "More filters" toggle so the dropdown row stays tucked away until needed
+  const filtersEl=$('filters');
+  const advToggle=make('button','Filters','secondary adv-filter-toggle');
+  advToggle.type='button';
+  advToggle.setAttribute('aria-expanded','false');
+  if(filtersEl){
+    filtersEl.classList.add('filters-collapsed');
+    advToggle.onclick=()=>{
+      const open=filtersEl.classList.toggle('filters-collapsed')===false;
+      advToggle.setAttribute('aria-expanded',String(open));
+      advToggle.classList.toggle('active',open);
+    };
+    if(searchline)searchline.insertBefore(advToggle,$('reset'));
+  }
+
+  // 5. Make Finance KPI cards interactive filters
+  const kpiActions=[
+    ['.finance-card.due','due','Filter by balance due'],
+    ['.finance-card.charged','','Show all work orders'],
+    ['.finance-card.received','paid','Filter by paid in full'],
+    ['.finance-card.review','unverified','Filter by unverified payments']
+  ];
+  const kpiCards=[];
+  for(const [sel,val,tip] of kpiActions){
+    const card=document.querySelector(sel);
+    if(!card)continue;
+    card.classList.add('kpi-interactive');
+    card.setAttribute('role','button');
+    card.setAttribute('tabindex','0');
+    card.title=tip;
+    const activate=()=>{
+      if(view!=='jobs')switchView('jobs');
+      statusFilter.value=(statusFilter.value===val&&val!=='')?'':val;
+      syncQuickState();
+      refresh();
+      document.querySelector('.workspace')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+    };
+    card.onclick=activate;
+    card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}};
+    kpiCards.push([card,val]);
+  }
+
+  function syncQuickState(){
+    const isPeople=view==='people';
+    quickTabs.hidden=isPeople;
+    advToggle.hidden=isPeople;
+    const cur=statusFilter.value;
+    for(const btn of tabButtons)btn.setAttribute('aria-pressed',String(btn.dataset.status===cur));
+    for(const [card,val] of kpiCards)card.classList.toggle('kpi-active',!isPeople&&val!==''&&cur===val);
+  }
+  statusFilter.addEventListener('change',syncQuickState);
+  $('reset').addEventListener('click',()=>setTimeout(syncQuickState,0));
+  $('jobs').addEventListener('click',()=>setTimeout(syncQuickState,0));
+  $('people').addEventListener('click',()=>setTimeout(syncQuickState,0));
+  syncQuickState();
+})();
+render();
