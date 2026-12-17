@@ -59,13 +59,30 @@ function seed(){
   });
   const parties=[
     {id:'p1',name:'Himalayan Auto Parts',phone:'9851044221',entries:[
-      {id:'e1',date:'2026-12-01',particulars:'Toyota Hilux brake pads & oil filters',debit:2450000,credit:0},
-      {id:'e2',date:'2026-12-05',particulars:'Fonepay settlement',debit:0,credit:1500000},
-      {id:'e3',date:'2026-12-09',particulars:'Mahindra Scorpio suspension bush kit',debit:1820000,credit:0}
+      {id:'e1',date:'2026-11-18',particulars:'Toyota Hilux brake pads & oil filters',debit:2450000,credit:0},
+      {id:'e2',date:'2026-11-24',particulars:'Fonepay payment',debit:0,credit:1500000},
+      {id:'e3',date:'2026-12-02',particulars:'Mahindra Scorpio suspension bush kit',debit:1820000,credit:0},
+      {id:'e4',date:'2026-12-09',particulars:'Cash paid',debit:0,credit:1000000}
     ]},
     {id:'p2',name:'Pokhara Lubricants & Tyres',phone:'9846011900',entries:[
-      {id:'e4',date:'2026-12-03',particulars:'Castrol 5W-30 20L drum',debit:3200000,credit:0},
-      {id:'e5',date:'2026-12-08',particulars:'Cash paid',debit:0,credit:2000000}
+      {id:'e5',date:'2026-11-20',particulars:'Castrol 5W-30 20L drum (x2)',debit:3200000,credit:0},
+      {id:'e6',date:'2026-11-28',particulars:'MRF tyres 205/65 R16 (x4)',debit:4400000,credit:0},
+      {id:'e7',date:'2026-12-04',particulars:'Bank transfer — Siddhartha Bank',debit:0,credit:5000000},
+      {id:'e8',date:'2026-12-10',particulars:'Coolant & brake fluid box',debit:680000,credit:0}
+    ]},
+    {id:'p3',name:'Gandaki Battery & Electricals',phone:'9802833112',entries:[
+      {id:'e9',date:'2026-11-22',particulars:'Amaron 90Ah battery (x2)',debit:1960000,credit:0},
+      {id:'e10',date:'2026-11-25',particulars:'Cash — full settlement',debit:0,credit:1960000}
+    ]},
+    {id:'p4',name:'Bagar Spares & Bearings',phone:'9846199402',entries:[
+      {id:'e11',date:'2026-12-01',particulars:'Wheel bearings, clutch plate & release bearing',debit:1540000,credit:0},
+      {id:'e12',date:'2026-12-06',particulars:'Alternator belt & fan belt assorted',debit:420000,credit:0},
+      {id:'e13',date:'2026-12-08',particulars:'Fonepay partial',debit:0,credit:1200000}
+    ]},
+    {id:'p5',name:'Shree Ganesh Denting & Paint House',phone:'9856077815',entries:[
+      {id:'e14',date:'2026-11-29',particulars:'2K clear coat, primer & pearl white paint',debit:1150000,credit:0},
+      {id:'e15',date:'2026-12-07',particulars:'Body filler putty & sanding discs',debit:380000,credit:0},
+      {id:'e16',date:'2026-12-11',particulars:'Cash paid',debit:0,credit:1530000}
     ]}
   ];
   return {rows,customers:people.map(([id,name,phone])=>({id,name,phone})),parties};
