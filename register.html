@@ -2028,6 +2028,49 @@ async function downloadPartyPdf(party){
   showToast('PDF download started');
 }
 
+function closeAgMenu(){
+  document.querySelector('.ag-floating-menu')?.remove();
+}
+function openAgRowMenu(triggerBtn,activeParty,entry,idx){
+  closeAgMenu();
+  const pop=make('div',undefined,'ag-menu-pop ag-floating-menu');
+  const editOpt=make('button','Edit row');
+  editOpt.type='button';
+  editOpt.onclick=()=>{closeAgMenu();openPartyRowEditor(activeParty,idx);};
+  const insertOpt=make('button','Insert row below');
+  insertOpt.type='button';
+  insertOpt.onclick=()=>{closeAgMenu();openPartyRowEditor(activeParty,undefined,idx);};
+  const delOpt=make('button','Delete row','danger');
+  delOpt.type='button';
+  delOpt.onclick=async()=>{
+    closeAgMenu();
+    if(!window.confirm('Delete row "'+entry.particulars+'"?'))return;
+    activeParty.entries.splice(idx,1);
+    await savePartiesToCloud('Row deleted');
+  };
+  pop.append(editOpt,insertOpt,delOpt);
+  document.body.append(pop);
+  const rect=triggerBtn.getBoundingClientRect();
+  const menuW=165,menuH=pop.offsetHeight||112;
+  const left=Math.max(8,Math.min(window.innerWidth-menuW-8,rect.right-menuW));
+  const top=rect.bottom+menuH+8>window.innerHeight?Math.max(8,rect.top-menuH-4):rect.bottom+4;
+  pop.style.left=left+'px';
+  pop.style.top=top+'px';
+  const onDoc=e=>{if(!pop.contains(e.target)&&e.target!==triggerBtn){closeAgMenu();cleanup();}};
+  const onKey=e=>{if(e.key==='Escape'){closeAgMenu();cleanup();}};
+  const onScroll=()=>{closeAgMenu();cleanup();};
+  const cleanup=()=>{
+    document.removeEventListener('mousedown',onDoc,true);
+    window.removeEventListener('keydown',onKey);
+    window.removeEventListener('scroll',onScroll,true);
+  };
+  setTimeout(()=>{
+    document.addEventListener('mousedown',onDoc,true);
+    window.addEventListener('keydown',onKey);
+    window.addEventListener('scroll',onScroll,true);
+  },0);
+}
+
 function renderParties(){
   const root=$('party-view');
   if(!root)return;
@@ -2153,27 +2196,11 @@ function renderParties(){
         tr.append(make('td',currencyFormat.format(running/100),'col-num ag-bal '+(running>0?'due':'clear')));
 
         const menuTd=make('td',undefined,'col-menu');
-        const details=make('details',undefined,'ag-row-menu');
-        const summary=make('summary','⋮');
-        summary.setAttribute('aria-label','Row actions');
-        const popover=make('div',undefined,'ag-menu-pop');
-        const editOpt=make('button','Edit row');
-        editOpt.type='button';
-        editOpt.onclick=()=>{details.open=false;openPartyRowEditor(activeParty,idx);};
-        const insertOpt=make('button','Insert row below');
-        insertOpt.type='button';
-        insertOpt.onclick=()=>{details.open=false;openPartyRowEditor(activeParty,undefined,idx);};
-        const delOpt=make('button','Delete row','danger');
-        delOpt.type='button';
-        delOpt.onclick=async()=>{
-          details.open=false;
-          if(!window.confirm('Delete row "'+entry.particulars+'"?'))return;
-          activeParty.entries.splice(idx,1);
-          await savePartiesToCloud('Row deleted');
-        };
-        popover.append(editOpt,insertOpt,delOpt);
-        details.append(summary,popover);
-        menuTd.append(details);
+        const menuBtn=make('button','⋮','ag-menu-trigger');
+        menuBtn.type='button';
+        menuBtn.setAttribute('aria-label','Row actions');
+        menuBtn.onclick=e=>{e.stopPropagation();openAgRowMenu(menuBtn,activeParty,entry,idx);};
+        menuTd.append(menuBtn);
         tr.append(menuTd);
       });
     }
