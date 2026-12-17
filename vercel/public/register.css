@@ -2680,15 +2680,47 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 .party-phone:hover { text-decoration: underline; }
 
-/* Clean plain table on desktop, stacked plain cards on phone (no horizontal scroll!) */
+/* Clean plain table on desktop (frozen Balance + menu on right), stacked plain cards on phone */
 .ag-grid-wrap {
   width: 100%;
-  overflow-x: visible;
+  overflow-x: auto;
 }
 .ag-grid {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 13px;
+}
+@media (min-width: 721px) {
+  .ag-grid th:last-child,
+  .ag-grid td.col-menu {
+    position: sticky;
+    right: 0;
+    z-index: 3;
+    background: #ffffff;
+  }
+  .ag-grid thead th:last-child,
+  .ag-grid tfoot td.col-menu {
+    background: #fafafa;
+    z-index: 4;
+  }
+  .ag-grid th:nth-last-child(2),
+  .ag-grid td.ag-bal {
+    position: sticky;
+    right: 40px;
+    z-index: 3;
+    background: #ffffff;
+    box-shadow: -4px 0 8px -4px rgba(0, 0, 0, 0.08);
+  }
+  .ag-grid thead th:nth-last-child(2),
+  .ag-grid tfoot td.ag-bal {
+    background: #fafafa;
+    z-index: 4;
+  }
+  .ag-grid tbody tr:hover td.col-menu,
+  .ag-grid tbody tr:hover td.ag-bal {
+    background: #fafafa;
+  }
 }
 .ag-grid thead th {
   background: #fafafa;
