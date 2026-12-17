@@ -1910,7 +1910,7 @@ function openPartyRowEditor(party,existingIndex,insertAfterIndex){
 function partyPdf(party,logo){
   const entries=party.entries||[];
   const width=1190,height=1684,left=78,right=1112;
-  const columns=[left,238,668,812,962,right];
+  const columns=[left,232,616,780,946,right];
   const headers=['Date','Particulars','Debit (NPR)','Credit (NPR)','Balance (NPR)'];
   const pages=[];
   let canvas,ctx,y;
@@ -1955,7 +1955,7 @@ function partyPdf(party,logo){
     y+=10;
     rule(left,y,right,y);
     grid(46,'#eef2f5');
-    headers.forEach((label,i)=>text(label,i<2?columns[i]+14:columns[i+1]-14,y+30,{font:'600 21px sans-serif',align:i<2?'left':'right'}));
+    headers.forEach((label,i)=>text(label,i<2?columns[i]+14:columns[i+1]-14,y+30,{font:'600 19px sans-serif',align:i<2?'left':'right'}));
     y+=46;
     pages.push(canvas);
   }
@@ -2146,74 +2146,10 @@ function renderParties(){
         running+=(entry.debit||0)-(entry.credit||0);
         const tr=tbody.insertRow();
         tr.append(make('td',String(idx+1),'col-idx'));
-
-        const dateTd=make('td',entry.date?display(entry.date,7):'—','col-date ag-editable');
-        dateTd.title='Click to edit row';
-        dateTd.onclick=()=>openPartyRowEditor(activeParty,idx);
-        tr.append(dateTd);
-
-        const partTd=make('td',entry.particulars||'','col-part ag-editable');
-        partTd.title='Click to edit';
-        partTd.onclick=()=>{
-          if(partTd.querySelector('input'))return;
-          const inp=make('input',undefined,'ag-inline-input');
-          inp.value=entry.particulars||'';
-          const commit=async()=>{
-            const next=inp.value.trim();
-            if(!next||next===entry.particulars){renderParties();return;}
-            if(!window.confirm('Save updated particulars "'+next+'"?')){renderParties();return;}
-            entry.particulars=next;
-            await savePartiesToCloud('Row updated');
-          };
-          inp.onkeydown=e=>{if(e.key==='Enter')inp.blur();if(e.key==='Escape')renderParties();};
-          inp.onblur=commit;
-          partTd.replaceChildren(inp);
-          inp.focus();inp.select();
-        };
-        tr.append(partTd);
-
-        const drTd=make('td',entry.debit?currencyFormat.format(entry.debit/100):'—','col-num ag-dr ag-editable');
-        drTd.title='Click to edit Debit';
-        drTd.onclick=()=>{
-          if(drTd.querySelector('input'))return;
-          const inp=make('input',undefined,'ag-inline-input col-num');
-          inp.type='number';inp.step='0.01';inp.min='0';
-          inp.value=entry.debit?String(entry.debit/100):'';
-          const commit=async()=>{
-            const val=inp.value.trim()===''?0:money(inp.value);
-            if(val===null||val<0||val===entry.debit){renderParties();return;}
-            if(!window.confirm('Update Debit to '+currency(val)+'?')){renderParties();return;}
-            entry.debit=val;
-            await savePartiesToCloud('Debit updated');
-          };
-          inp.onkeydown=e=>{if(e.key==='Enter')inp.blur();if(e.key==='Escape')renderParties();};
-          inp.onblur=commit;
-          drTd.replaceChildren(inp);
-          inp.focus();inp.select();
-        };
-        tr.append(drTd);
-
-        const crTd=make('td',entry.credit?currencyFormat.format(entry.credit/100):'—','col-num ag-cr ag-editable');
-        crTd.title='Click to edit Credit';
-        crTd.onclick=()=>{
-          if(crTd.querySelector('input'))return;
-          const inp=make('input',undefined,'ag-inline-input col-num');
-          inp.type='number';inp.step='0.01';inp.min='0';
-          inp.value=entry.credit?String(entry.credit/100):'';
-          const commit=async()=>{
-            const val=inp.value.trim()===''?0:money(inp.value);
-            if(val===null||val<0||val===entry.credit){renderParties();return;}
-            if(!window.confirm('Update Credit to '+currency(val)+'?')){renderParties();return;}
-            entry.credit=val;
-            await savePartiesToCloud('Credit updated');
-          };
-          inp.onkeydown=e=>{if(e.key==='Enter')inp.blur();if(e.key==='Escape')renderParties();};
-          inp.onblur=commit;
-          crTd.replaceChildren(inp);
-          inp.focus();inp.select();
-        };
-        tr.append(crTd);
-
+        tr.append(make('td',entry.date?display(entry.date,7):'—','col-date'));
+        tr.append(make('td',entry.particulars||'','col-part'));
+        tr.append(make('td',entry.debit?currencyFormat.format(entry.debit/100):'—','col-num ag-dr'));
+        tr.append(make('td',entry.credit?currencyFormat.format(entry.credit/100):'—','col-num ag-cr'));
         tr.append(make('td',currencyFormat.format(running/100),'col-num ag-bal '+(running>0?'due':'clear')));
 
         const menuTd=make('td',undefined,'col-menu');
@@ -2258,7 +2194,7 @@ function renderParties(){
     gridPanel.append(gridWrap);
 
     const footerBar=make('div',undefined,'party-grid-foot');
-    footerBar.append(make('span','Click any cell to edit inline, or use ⋮ on the right for row actions.','sub'),action('Add row',()=>openPartyRowEditor(activeParty),false,plus));
+    footerBar.append(make('span','Use ⋮ on the right of any row to edit, insert, or delete.','sub'),action('Add row',()=>openPartyRowEditor(activeParty),false,plus));
     gridPanel.append(footerBar);
   }
   layout.append(gridPanel);
