@@ -1910,7 +1910,7 @@ function openPartyRowEditor(party,existingIndex,insertAfterIndex){
 function partyPdf(party,logo){
   const entries=party.entries||[];
   const width=1190,height=1684,left=78,right=1112;
-  const columns=[left,232,616,780,946,right];
+  const columns=[left,272,626,788,950,right];
   const headers=['Date','Particulars','Debit (NPR)','Credit (NPR)','Balance (NPR)'];
   const pages=[];
   let canvas,ctx,y;
@@ -1950,9 +1950,9 @@ function partyPdf(party,logo){
     text(String(pages.length+1),right,129,{align:'right'});
     y=hasLogo?202:179;
     ctx.font='600 24px sans-serif';
-    for(const line of wrap(party.name,right-left)){text(line,left,y,{font:'600 24px sans-serif'});y+=30;}
+    for(const line of wrap(party.name,right-left)){text(line,left,y,{font:'600 24px sans-serif'});y+=32;}
     if(party.phone){text('Contact: '+party.phone,left,y,{font:'21px sans-serif'});y+=30;}
-    y+=10;
+    y+=24;
     rule(left,y,right,y);
     grid(46,'#eef2f5');
     headers.forEach((label,i)=>text(label,i<2?columns[i]+14:columns[i+1]-14,y+30,{font:'600 19px sans-serif',align:i<2?'left':'right'}));
