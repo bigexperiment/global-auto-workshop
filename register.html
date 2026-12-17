@@ -473,8 +473,14 @@ function deleteWork(row){
 function deleteCustomer(person){
   const count=rows.filter(row=>row.customerId===person.id).length;
   const linked=count?' This also removes '+count+' linked work '+(count===1?'order':'orders')+' and any payments.':'';
-  confirmDelete('customer','Remove '+person.name+' from the customer directory?'+linked,
-    ()=>removeCustomers(new Set([person.id])),()=>profile(person));
+  editor('Delete customer','Confirm deletion','Delete customer',form=>{
+    form.append(make('p','Remove '+person.name+' from the customer directory?'+linked));
+    const pw=field(form,'Enter workshop password to confirm','confirmPassword',{type:'password',required:true});
+    pw.autocomplete='current-password';
+  },()=>{
+    removeCustomers(new Set([person.id]));
+    updateDirectory();refresh();$('drawer').close();
+  },()=>profile(person),{bulkDelete:true,toast:'Customer deleted'});
 }
 function removeCustomers(ids){
   for(let index=rows.length-1;index>=0;index--)if(ids.has(rows[index].customerId))rows.splice(index,1);
