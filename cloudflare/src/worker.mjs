@@ -127,7 +127,18 @@ function alertEvents(previous, next, staff) {
     }
   }
   const actor = clean(staff, 40) || 'Staff';
-  return [['work', workItems], ['payment', paymentItems]]
+  const partyBills = [], partyPays = [];
+  const oldParties = new Map((previous.parties || []).map(p => [p.id, p]));
+  for (const p of next.parties || []) {
+    const known = new Set((oldParties.get(p.id)?.entries || []).map(e => e.id));
+    for (const e of p.entries || []) {
+      if (known.has(e.id)) continue;
+      const base = { party: clean(p.name, 60), partyId: p.id, amount: (e.debit || e.credit || 0) / 100 };
+      if (e.debit > 0) partyBills.push(base);
+      else if (e.credit > 0) partyPays.push(base);
+    }
+  }
+  return [['work', workItems], ['payment', paymentItems], ['party-bill', partyBills], ['party-payment', partyPays]]
     .filter(([, items]) => items.length)
     .map(([type, items]) => ({ type, count: items.length, items: items.slice(0, 2), staff: actor, id: randomUUID() }));
 }
@@ -430,7 +441,7 @@ async function handleApi(request, env, ctx, url) {
         'UPDATE workshop_state SET data = ?, revision = ?, updated_at = ? WHERE id = 1 AND revision = ?'
       ).bind(JSON.stringify({ rows, customers, parties, audit, archive }), nextRevision, new Date().toISOString(), ifMatch).run();
       if (!updated.meta?.changes) return result('The register changed', 412);
-      const events = alertEvents(current.data, value, session.staff);
+      const events = alertEvents(current.data, { ...value, parties }, session.staff);
       if (events.length) ctx.waitUntil(sendStaffAlerts(events, env, url.origin).catch(err => console.error('Workshop alert dispatch failed:', err?.name)));
       return new Response(null, { status: 204, headers: { ...headers, 'X-Workshop-Revision': nextRevision } });
     }

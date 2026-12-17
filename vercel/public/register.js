@@ -181,7 +181,7 @@ const icons={list:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 
 document.querySelectorAll('[data-icon]').forEach(node=>{node.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[node.dataset.icon]+'</svg>';});
 const $=id=>document.getElementById(id);
 const business='GLOBAL AUTO ENGINEERING WORKS PVT LTD';
-const fonepayQR='/payment/fonepay-qr.png?v=86c04c9c463d';
+const fonepayQR='/payment/fonepay-qr.png?v=948337f9ac4a';
 const fonepayMatrix=["11111110110010000010000100010110000101011101100001001001001111111","10000010110001101010011001010001110011111010110101011100101000001","10111010100111010111110000001001111000100111110011010010101011101","10111010001011100000100100100011100100000010110111000011001011101","10111010011011101011010111101111111001111101110101011100101011101","10000010110010001100010110000110001011111001001100101110001000001","11111110101010101010101010101010101010101010101010101010101111111","00000000100111101101011011110110001000101010001100010011000000000","00111010111101010001011100010111111001000001111011000110111100111","00101000100001101000000000010010011010010100110000000010000111011","10111110110100111011011101101000101110100001101011111111000111010","00110000001111001001100011110001110100010101100101101010000110000","01001010011011110100100010111010000110101000011010110000001111111","11000000000111010000010011100100010110011100010111110011010001001","10011010010100101011100010111000111101010111001110010101111100010","10001101101100000010110111011000010101000001110100001011010100011","11011111000001001110010110011101001000000000000010010010100011110","00100100011001110001101111111001000101111101010000001010000110000","00110111111010111000010000100110111001100110000011110101101110011","11110001100000111011100101001011111110001110110001001011110100010","01000110010000100001000001111101010111001011011110110011110011110","10101000000011011010011100001010000111111000010001000010010010001","11000111110101110000100111010011011001010010001100110101001010010","11011100010001010010011011100100001001100011000101011111011001001","10101011110111111100101000110101011011010110000010100001100110010","01111000100110111111100000111101101011111101000010000010010100101","11110110010010011100100101111001011110100100001011110100010011010","01101100100000100111001001001110111110000111110011001110110101010","00000110111011110000101111111011101110011110011100110111110010010","10100001011110010000110100011111010101100100010000000010010100111","01001111100101001001100111110111111110101000001101110101111111100","00101000101011100010100110100110001010101111100100000000100011001","01011010110001111111010100010010101000001100000011110111101010101","01001000111101000101010101001110001010100100110010000010100010010","00011111101101000110100101110111111101111100001011110101111110000","11110000101111111100011000110111001101100101000001001011001010011","01001011100010111001101100101110101001101111010111110010100101110","00011100111111100000001001101111111010001111110011010110100011011","00100110001001100000110101111000000000111010001000010011110011010","10100101001001001101010001111111110101111001010101011101001010010","11010110100010111010001101000001011101110111011011100100001101101","11000100111101001111110001100010100111010001000001010110001010001","10010111000100111110101101010001101011100011010110001110100000010","11011100010011001011000111001000011011011100000010010011011110010","01010111111010101000110110110101010000011111000111100010010101111","11110001011101110010011101100001011101011001000110011110010011001","10111011100111101111101001001100011010110000010001110010010100110","01000001011101100011011111100101011111111101110010110110101110010","00111011100000111110010011010100011101010100000111100101010001110","11001100010100011100001011011101010101110101010011000011101111101","11011011100011110010001100100110110000010001001100100101110010110","11001001111010010001000010000000111100101001100101001101001001010","00110010010111011100011011101011101110011110011010110000010010110","01010001000110001000000100101000101110111010110110011101110110001","00110110011110101001000111110111101011001000001111110010010000000","10010001111010100101000110111011001100011011110100001011101100000","01101010001111111011011110010111111000111100001011010010111111110","00000000100110110010111100000110001110110100110000001010100011001","11111110001001000111010010010110101011000010001011010101101011110","10000010000101111010100011100010001001111010101100001010100010000","10111010100111001001001010011011111100010111011011010110111111110","10111010100100101110110000100011010110101100001000010011000110010","10111010110011000110101001000110011010101100010011100101010110110","10000010001111100010110001001101000101010001110001101110000111010","11111110011100111001011100011001100010110110000111110100010010000"];
 const companyLogo=window.workshopCloud?'/icons/global-auto-logo.png':'';
 const brandMark='<path d="M12 2.7 20.1 7.4v9.2L12 21.3l-8.1-4.7V7.4z"/><path d="M7.5 15.5v-4l4.5-2.6 4.5 2.6v4l-2-1.2v-1.8L12 11l-2.5 1.5v1.8z"/><path d="M12 3v3m-8 1.5 2.5 1.4m13.5-1.4-2.5 1.4M4 16.6l2.5-1.4m13.5 1.4-2.5-1.4M12 21v-3"/>';
@@ -2037,6 +2037,127 @@ function openPartyRowEditor(party,existingIndex,insertAfterIndex){
   });
 }
 
+function partyPdf(party,logo){
+  const entries=party.entries||[];
+  const width=1190,height=1684,left=78,right=1112;
+  const columns=[left,238,668,812,962,right];
+  const headers=['Date','Particulars','Debit (NPR)','Credit (NPR)','Balance (NPR)'];
+  const pages=[];
+  let canvas,ctx,y;
+  const text=(value,x,baseline,{font='23px sans-serif',align='left'}={})=>{ctx.fillStyle='#1f2933';ctx.font=font;ctx.textAlign=align;ctx.fillText(value,x,baseline);};
+  const rule=(x1,y1,x2,y2)=>{ctx.strokeStyle='#cbd3da';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();};
+  const grid=(h,fill)=>{
+    if(fill){ctx.fillStyle=fill;ctx.fillRect(left,y,right-left,h);}
+    for(const x of columns)rule(x,y,x,y+h);
+    rule(left,y+h,right,y+h);
+  };
+  const wrap=(value,maxWidth)=>{
+    const parts=[];let line='';
+    for(const word of String(value||'').split(/\s+/).filter(Boolean)){
+      if(line&&ctx.measureText(line+' '+word).width>maxWidth){parts.push(line);line='';}
+      if(line)line+=' ';
+      for(const char of word){
+        if(line&&ctx.measureText(line+char).width>maxWidth){parts.push(line);line='';}
+        line+=char;
+      }
+    }
+    if(line)parts.push(line);
+    return parts.length?parts:[''];
+  };
+  const money2=value=>value?currencyFormat.format(value/100):'—';
+  function newPage(){
+    canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+    ctx=canvas.getContext('2d');
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);
+    const hasLogo=logo?.complete&&logo.naturalWidth;
+    if(hasLogo){
+      const size=92,h=size*logo.naturalHeight/logo.naturalWidth;
+      ctx.drawImage(logo,left,62+(size-h)/2,size,h);
+    }
+    const titleX=hasLogo?left+112:left;
+    text(business,titleX,91,{font:'600 27px sans-serif'});
+    text('Supplier ledger',titleX,129,{font:'600 26px sans-serif'});
+    text(String(pages.length+1),right,129,{align:'right'});
+    y=hasLogo?202:179;
+    ctx.font='600 24px sans-serif';
+    for(const line of wrap(party.name,right-left)){text(line,left,y,{font:'600 24px sans-serif'});y+=30;}
+    if(party.phone){text('Contact: '+party.phone,left,y,{font:'21px sans-serif'});y+=30;}
+    y+=10;
+    rule(left,y,right,y);
+    grid(46,'#eef2f5');
+    headers.forEach((label,i)=>text(label,i<2?columns[i]+14:columns[i+1]-14,y+30,{font:'600 21px sans-serif',align:i<2?'left':'right'}));
+    y+=46;
+    pages.push(canvas);
+  }
+  newPage();
+  let running=0,totalDr=0,totalCr=0;
+  for(const entry of entries){
+    const dr=entry.debit||0,cr=entry.credit||0;
+    running+=dr-cr;totalDr+=dr;totalCr+=cr;
+    ctx.font='23px sans-serif';
+    const lines=wrap(entry.particulars,columns[2]-columns[1]-28);
+    const need=lines.length*29+18;
+    if(y+need>height-110)newPage();
+    grid(need);
+    text(entry.date?display(entry.date,7):'—',left+14,y+29,{font:'20px sans-serif'});
+    lines.forEach((line,i)=>text(line,columns[1]+14,y+29+i*29));
+    text(money2(dr),columns[3]-14,y+29,{align:'right'});
+    text(money2(cr),columns[4]-14,y+29,{align:'right'});
+    text(currencyFormat.format(running/100),right-14,y+29,{align:'right'});
+    y+=need;
+  }
+  if(y+110>height-60)newPage();
+  ctx.fillStyle='#eef2f5';ctx.fillRect(left,y,right-left,54);
+  rule(left,y,right,y);rule(left,y+54,right,y+54);
+  text('Total',left+14,y+36,{font:'600 24px sans-serif'});
+  text(currencyFormat.format(totalDr/100),columns[3]-14,y+36,{font:'600 23px sans-serif',align:'right'});
+  text(currencyFormat.format(totalCr/100),columns[4]-14,y+36,{font:'600 23px sans-serif',align:'right'});
+  text(currencyFormat.format((totalDr-totalCr)/100),right-14,y+36,{font:'600 23px sans-serif',align:'right'});
+  y+=84;
+  text('Balance payable: '+currency(totalDr-totalCr),left,y,{font:'600 26px sans-serif'});
+
+  const encoder=new TextEncoder(),chunks=[],offsets=[0];
+  let length=0;
+  const append=part=>{const bytes=typeof part==='string'?encoder.encode(part):part;chunks.push(bytes);length+=bytes.length;};
+  const object=(id,body,bytes)=>{
+    offsets[id]=length;
+    append(id+' 0 obj\n'+body);
+    if(bytes){append('\nstream\n');append(bytes);append('\nendstream');}
+    append('\nendobj\n');
+  };
+  append('%PDF-1.4\n');
+  object(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  object(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>');
+  pages.forEach((page,i)=>{
+    const id=3+i*3;
+    const jpeg=Uint8Array.from(atob(page.toDataURL('image/jpeg',.88).split(',')[1]),char=>char.charCodeAt(0));
+    const draw=encoder.encode('q 595 0 0 842 0 0 cm /Img Do Q\n');
+    object(id,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Img '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R >>');
+    object(id+1,'<< /Type /XObject /Subtype /Image /Width '+page.width+' /Height '+page.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>',jpeg);
+    object(id+2,'<< /Length '+draw.length+' >>',draw);
+  });
+  const xref=length;
+  append('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+  for(const offset of offsets.slice(1))append(String(offset).padStart(10,'0')+' 00000 n \n');
+  append('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+  return new Blob(chunks,{type:'application/pdf'});
+}
+async function downloadPartyPdf(party){
+  let logo=null;
+  if(companyLogo){
+    logo=new Image();
+    logo.src=companyLogo;
+    try{await logo.decode();}catch{logo=null;}
+  }
+  const url=URL.createObjectURL(partyPdf(party,logo));
+  const link=make('a');
+  link.href=url;
+  link.download=(party.name.replace(/[^\p{L}\p{N} -]/gu,'').trim().slice(0,60)||'Supplier')+' - Supplier Ledger.pdf';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  showToast('PDF download started');
+}
+
 function renderParties(){
   const root=$('party-view');
   if(!root)return;
@@ -2124,7 +2245,7 @@ function renderParties(){
       await savePartiesToCloud('Supplier deleted');
     });
     delPartyBtn.classList.add('danger-outline');
-    hdrActions.append(addRowBtn,delPartyBtn);
+    hdrActions.append(addRowBtn,action('Download PDF',()=>downloadPartyPdf(activeParty),false,downloadIcon),delPartyBtn);
     hdr.append(titleBox,hdrActions);
     gridPanel.append(hdr);
 
@@ -2270,6 +2391,12 @@ function renderParties(){
 
 function openFromNotification(target){
   if(!target)return;
+  if(target.partyId&&parties.some(p=>p.id===target.partyId)){
+    activePartyId=target.partyId;
+    if(view!=='parties')switchView('parties');
+    else renderParties();
+    return;
+  }
   if(target.rowId!==undefined&&target.rowId!==null){
     const found=rows.find(r=>String(r.i)===String(target.rowId));
     if(found){
@@ -2324,10 +2451,10 @@ if(cloud){
     refresh();
     document.querySelector('.shell').hidden=false;
     const params=new URLSearchParams(location.search);
-    const openRow=params.get('openRow'),openCustomer=params.get('openCustomer');
-    if(openRow||openCustomer){
+    const openRow=params.get('openRow'),openCustomer=params.get('openCustomer'),openParty=params.get('openParty');
+    if(openRow||openCustomer||openParty){
       history.replaceState(null,'','/');
-      openFromNotification({rowId:openRow,customerId:openCustomer});
+      openFromNotification({rowId:openRow,customerId:openCustomer,partyId:openParty});
     }
   },()=>{
     $('drawer').close();

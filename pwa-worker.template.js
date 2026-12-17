@@ -23,48 +23,40 @@ self.addEventListener('push',event=>{
   let payload;
   try{payload=event.data?.json();}catch{return;}
   if(!payload)return;
+  const types=['work','payment','party-bill','party-payment'];
   const test=/^[-a-f0-9]{36}$/.test(payload.testId||'');
-  const alert=['work','payment'].includes(payload.type)&&/^[-a-f0-9]{36}$/.test(payload.id||'')&&Number.isSafeInteger(payload.count)&&payload.count>0;
+  const alert=types.includes(payload.type)&&/^[-a-f0-9]{36}$/.test(payload.id||'')&&Number.isSafeInteger(payload.count)&&payload.count>0;
   if(!test&&!alert)return;
-  const staff=typeof payload.staff==='string'?payload.staff.trim().slice(0,40):'';
+  const staff=typeof payload.staff==='string'?payload.staff.trim().slice(0,40):'Staff';
   const items=Array.isArray(payload.items)?payload.items.slice(0,2):[];
-  const money=value=>Number.isFinite(value)?new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(value):'';
+  const num=value=>Number.isFinite(value)?new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(value):'';
+  const clip=(value,max=60)=>String(value||'').slice(0,max);
   const line=item=>{
     if(!item||typeof item!=='object')return '';
-    const parts=[];
-    if(item.jcn)parts.push('JCN '+String(item.jcn).slice(0,50));
-    if(item.customer)parts.push(String(item.customer).slice(0,90));
-    if(item.vehicle)parts.push(String(item.vehicle).slice(0,80));
-    if(payload.type==='work'){
-      if(item.work)parts.push(String(item.work).slice(0,72));
-      if(Number.isFinite(item.total))parts.push('NPR '+money(item.total));
-      if(Number.isFinite(item.due)&&item.due>0)parts.push('Due '+money(item.due));
-    }else{
-      if(Number.isFinite(item.amount))parts.push('NPR '+money(item.amount));
-      if(item.method)parts.push(String(item.method).slice(0,32));
-      if(item.receiver)parts.push('Received by '+String(item.receiver).slice(0,40));
-      if(item.at){
-        const time=Date.parse(item.at);
-        if(Number.isFinite(time))parts.push(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kathmandu',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}).format(time));
-      }
-    }
-    return parts.join(' · ').slice(0,220);
+    if(payload.type==='work')return [clip(item.customer),item.jcn&&'JCN '+clip(item.jcn,20),clip(item.vehicle,40)].filter(Boolean).join(' · ');
+    if(payload.type==='payment')return 'Received '+num(item.amount)+(item.customer?' from '+clip(item.customer):'')+(item.jcn?' for JCN '+clip(item.jcn,20):'');
+    if(payload.type==='party-bill')return clip(item.party)+' · bill '+num(item.amount);
+    return 'Paid '+num(item.amount)+' to '+clip(item.party);
   };
-  const details=items.map(line).filter(Boolean).join('\n');
+  const verbs={
+    work:['added a work order','added {n} work orders'],
+    payment:['recorded a payment','recorded {n} payments'],
+    'party-bill':['added a supplier bill','added {n} supplier bills'],
+    'party-payment':['paid a supplier','made {n} supplier payments']
+  };
+  const verb=test?'':verbs[payload.type][payload.count===1?0:1].replace('{n}',payload.count);
+  const title=test?'Global Auto Workshop':staff+' '+verb;
   const remaining=Math.max(0,payload.count-items.length);
-  const more=remaining?'\n+ '+remaining+' more':'';
-  const title=test?'Global Auto Workshop':payload.type==='work'
-    ?staff+' added '+(payload.count===1?'work order':payload.count+' work orders')
-    :staff+' recorded '+(payload.count===1?'a payment':payload.count+' payments');
-  const body=test?'This is your test notification.':(details|| (payload.type==='work'?'New workshop records are ready.':'Payment records are ready.'))+more;
-  const firstItem=items[0]||{};
+  const body=test?'This is your test notification.':items.map(line).filter(Boolean).join('\n')+(remaining?'\n+ '+remaining+' more':'');
+  const first=items[0]||{};
   const notifData=test?{testId:payload.testId}:{
-    rowId:Number.isSafeInteger(firstItem.rowId)?firstItem.rowId:null,
-    customerId:typeof firstItem.customerId==='string'?firstItem.customerId:null,
+    rowId:Number.isSafeInteger(first.rowId)?first.rowId:null,
+    customerId:typeof first.customerId==='string'?first.customerId:null,
+    partyId:typeof first.partyId==='string'?first.partyId:null,
     type:payload.type
   };
   event.waitUntil(self.registration.showNotification(title,{
-    body,icon:'/icons/app-192.png',tag:test?'global-auto-push-test':'global-auto-alert-'+payload.id,data:notifData
+    body:body||'Open the app to see details.',icon:'/icons/app-192.png',tag:test?'global-auto-push-test':'global-auto-alert-'+payload.id,data:notifData
   }).then(async()=>{
     if(!test)return;
     const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
@@ -75,12 +67,12 @@ self.addEventListener('notificationclick',event=>{
   if(event.notification.tag!=='global-auto-push-test'&&!event.notification.tag.startsWith('global-auto-alert-'))return;
   const data=event.notification.data||{};
   event.notification.close();
-  const targetUrl=data.rowId?'/?openRow='+encodeURIComponent(data.rowId):data.customerId?'/?openCustomer='+encodeURIComponent(data.customerId):'/';
+  const targetUrl=data.rowId?'/?openRow='+encodeURIComponent(data.rowId):data.partyId?'/?openParty='+encodeURIComponent(data.partyId):data.customerId?'/?openCustomer='+encodeURIComponent(data.customerId):'/';
   event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(async windows=>{
     const active=windows.find(client=>new URL(client.url).origin===self.location.origin);
     if(active){
       await active.focus();
-      if(data.rowId||data.customerId)active.postMessage({type:'workshop-open-record',rowId:data.rowId,customerId:data.customerId});
+      if(data.rowId||data.customerId||data.partyId)active.postMessage({type:'workshop-open-record',rowId:data.rowId,customerId:data.customerId,partyId:data.partyId});
       return;
     }
     return self.clients.openWindow(targetUrl);
