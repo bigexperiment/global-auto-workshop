@@ -184,6 +184,25 @@
       if(response.status===409)throw new Error('This change conflicts with recorded payments. Refresh before retrying.');
       if(!response.ok)throw new Error('Could not confirm the save. Refresh to check the latest records.');
       etag=response.headers.get('X-Workshop-Revision');
+    },
+    async backupStatus(){
+      const response=await request('GET',undefined,{},'?backup=status');
+      if(!response.ok)throw new Error('Could not load backup status.');
+      return response.json();
+    },
+    async runBackup(){
+      const response=await request('POST',undefined,{},'?backup=run');
+      if(!response.ok)throw new Error('Could not create backup.');
+      return response.json();
+    },
+    async downloadBackup(){
+      const response=await request('GET',undefined,{},'?backup=download');
+      if(!response.ok)throw new Error('Could not download backup.');
+      const header=response.headers.get('Content-Disposition')||'';
+      const match=header.match(/filename="([^"]+)"/);
+      const filename=match?match[1]:'global-auto-ledger.csv';
+      const blob=await response.blob();
+      return {blob,filename};
     }
   };
 })();

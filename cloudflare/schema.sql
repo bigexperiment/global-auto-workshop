@@ -21,3 +21,13 @@ CREATE TABLE IF NOT EXISTS activity_log (
 );
 
 CREATE INDEX IF NOT EXISTS idx_activity_created ON activity_log (created_at DESC);
+
+CREATE TABLE IF NOT EXISTS backups (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  filename TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  row_count INTEGER NOT NULL,
+  customer_count INTEGER NOT NULL,
+  size_bytes INTEGER NOT NULL,
+  csv_data TEXT NOT NULL
+);

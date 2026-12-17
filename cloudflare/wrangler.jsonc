@@ -15,5 +15,8 @@
       "database_name": "global-auto-workshop-db",
       "database_id": "df81b905-cde9-41bf-9d66-8f9e77f3d246"
     }
-  ]
+  ],
+  "triggers": {
+    "crons": ["15 18 * * *"]
+  }
 }

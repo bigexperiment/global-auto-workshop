@@ -1,5 +1,6 @@
 import { createECDH, createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { buildPushPayload } from '@block65/webcrypto-web-push';
+import { buildLedgerCsv, nepalDateStamp } from './ledger-csv.mjs';
 
 const headers = { 'Cache-Control': 'private, no-store', 'Vary': 'Authorization' };
 const result = (error, status) => Response.json({ error }, { status, headers });
@@ -223,6 +224,70 @@ async function readState(env) {
   return { data: JSON.parse(row.data), revision: row.revision };
 }
 
+async function createDailyBackup(env) {
+  const state = await readState(env);
+  if (!state) return null;
+  const csv = buildLedgerCsv(state.data);
+  const now = new Date();
+  const filename = `global-auto-ledger-${nepalDateStamp(now)}.csv`;
+  const createdAt = now.toISOString();
+  const rowCount = state.data.rows?.length || 0;
+  const customerCount = state.data.customers?.length || 0;
+  const sizeBytes = new TextEncoder().encode(csv).byteLength;
+  // INSERT OR REPLACE with id = 1 automatically deletes/replaces any previous backup
+  await env.DB.prepare(
+    'INSERT OR REPLACE INTO backups (id, filename, created_at, row_count, customer_count, size_bytes, csv_data) VALUES (1, ?, ?, ?, ?, ?, ?)'
+  ).bind(filename, createdAt, rowCount, customerCount, sizeBytes, csv).run();
+  return { filename, createdAt, rowCount, customerCount, sizeBytes };
+}
+
+async function handleBackup(request, env, mode) {
+  if (mode === 'status') {
+    if (request.method !== 'GET') return result('Method not allowed', 405);
+    let row = await env.DB.prepare(
+      'SELECT filename, created_at, row_count, customer_count, size_bytes FROM backups WHERE id = 1'
+    ).first().catch(() => null);
+    if (!row) {
+      const created = await createDailyBackup(env);
+      if (!created) return Response.json({ backup: null }, { headers });
+      return Response.json({ backup: created }, { headers });
+    }
+    return Response.json({
+      backup: {
+        filename: row.filename,
+        createdAt: row.created_at,
+        rowCount: row.row_count,
+        customerCount: row.customer_count,
+        sizeBytes: row.size_bytes
+      }
+    }, { headers });
+  }
+  if (mode === 'run') {
+    if (request.method !== 'POST') return result('Method not allowed', 405);
+    const created = await createDailyBackup(env);
+    if (!created) return result('No workshop data to back up', 404);
+    return Response.json({ backup: created }, { headers });
+  }
+  if (mode === 'download') {
+    if (request.method !== 'GET') return result('Method not allowed', 405);
+    let row = await env.DB.prepare('SELECT filename, csv_data FROM backups WHERE id = 1').first().catch(() => null);
+    if (!row) {
+      await createDailyBackup(env);
+      row = await env.DB.prepare('SELECT filename, csv_data FROM backups WHERE id = 1').first().catch(() => null);
+    }
+    if (!row) return result('No backup available yet', 404);
+    return new Response(row.csv_data, {
+      status: 200,
+      headers: {
+        ...headers,
+        'Content-Type': 'text/csv; charset=utf-8',
+        'Content-Disposition': `attachment; filename="${row.filename}"`
+      }
+    });
+  }
+  return result('Invalid backup action', 400);
+}
+
 async function activity(url, env) {
   const cursor = url.searchParams.get('cursor') || '';
   const offset = Number(cursor) || 0;
@@ -283,7 +348,7 @@ async function handleApi(request, env, ctx, url) {
   if (!password || !secret || !env.DB) return result('Workshop setup incomplete', 503);
 
   try {
-    if (request.method === 'POST' && !url.searchParams.has('activity') && !url.searchParams.has('notification')) {
+    if (request.method === 'POST' && !url.searchParams.has('activity') && !url.searchParams.has('notification') && !url.searchParams.has('backup')) {
       const body = await request.json().catch(() => null);
       if (typeof body?.password !== 'string' || !equal(body.password, password)) return result('Invalid password', 401);
       const staff = text(body.staff);
@@ -300,6 +365,9 @@ async function handleApi(request, env, ctx, url) {
     const notification = url.searchParams.get('notification');
     if (notification === 'test') return await testNotification(request, env, url.origin);
     if (notification === 'register') return await registerNotificationDevice(request, env);
+
+    const backupMode = url.searchParams.get('backup');
+    if (backupMode) return await handleBackup(request, env, backupMode);
 
     if (url.searchParams.has('activity')) {
       if (request.method === 'GET') return await activity(url, env);
@@ -362,5 +430,10 @@ export default {
       return handleApi(request, env, ctx, url);
     }
     return env.ASSETS.fetch(request);
+  },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(
+      createDailyBackup(env).catch(err => console.error('Daily backup cron failed:', err?.name, err?.message))
+    );
   }
 };

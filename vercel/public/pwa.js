@@ -229,9 +229,60 @@
     toggle.addEventListener('click',()=>setOpen(!document.body.classList.contains('mobile-menu-open')));
     backdrop.addEventListener('click',()=>setOpen(false));
     rail.addEventListener('click',e=>{
-      if(e.target.closest('.nav button, .rail-end button'))setOpen(false);
+      if(e.target.closest('.nav button, .rail-end .secondary:not(.backup-btn)'))setOpen(false);
     });
     window.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});
+
+    // Daily Excel backup widget in sidebar & mobile menu
+    const backupBox=document.createElement('div');
+    backupBox.className='backup-card';
+    backupBox.innerHTML='<div class="backup-head"><span class="backup-dot" aria-hidden="true"></span><strong>Daily backup</strong></div><p class="backup-meta">Auto-saved nightly (12 AM NPT)</p><div class="backup-actions"><button type="button" class="secondary backup-btn backup-dl">Download Excel</button><button type="button" class="secondary backup-btn backup-now" title="Create fresh backup now">↻</button></div>';
+    const railEnd=rail.querySelector('.rail-end');
+    if(railEnd)railEnd.prepend(backupBox);else rail.append(backupBox);
+    const meta=backupBox.querySelector('.backup-meta');
+    const dlBtn=backupBox.querySelector('.backup-dl');
+    const nowBtn=backupBox.querySelector('.backup-now');
+    const fmtSize=b=>b<1024?b+' B':(b/1024).toFixed(1)+' KB';
+    const fmtTime=iso=>{
+      try{
+        return new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kathmandu',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(iso));
+      }catch{return iso;}
+    };
+    const renderBackup=b=>{
+      if(!b){meta.textContent='No backup yet — runs daily 12 AM';return;}
+      meta.textContent=`${fmtTime(b.createdAt)} · ${b.rowCount} jobs · ${fmtSize(b.sizeBytes)}`;
+    };
+    const loadBackup=async()=>{
+      if(!window.workshopCloud?.backupStatus)return;
+      try{const data=await window.workshopCloud.backupStatus();renderBackup(data.backup);}catch{}
+    };
+    dlBtn.addEventListener('click',async()=>{
+      dlBtn.disabled=true;
+      const prev=dlBtn.textContent;
+      dlBtn.textContent='Downloading…';
+      try{
+        const {blob,filename}=await window.workshopCloud.downloadBackup();
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement('a');
+        a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),4000);
+        await loadBackup();
+      }catch(e){meta.textContent=e.message||'Download failed';}
+      finally{dlBtn.disabled=false;dlBtn.textContent=prev;}
+    });
+    nowBtn.addEventListener('click',async()=>{
+      nowBtn.disabled=true;
+      try{const data=await window.workshopCloud.runBackup();renderBackup(data.backup);}
+      catch(e){meta.textContent=e.message||'Backup failed';}
+      finally{nowBtn.disabled=false;}
+    });
+    // Refresh backup status once signed in (observe shell becoming visible)
+    const shellEl=document.querySelector('.shell');
+    if(shellEl){
+      const obs=new MutationObserver(()=>{if(!shellEl.hidden)loadBackup();});
+      obs.observe(shellEl,{attributes:true,attributeFilter:['hidden']});
+      if(!shellEl.hidden)loadBackup();
+    }
   }
   const period=document.getElementById('period-toolbar');
   if(period){
