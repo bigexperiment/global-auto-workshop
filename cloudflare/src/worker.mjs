@@ -402,7 +402,6 @@ async function handleApi(request, env, ctx, url) {
         const supplied = value.confirmation?.password;
         if (typeof supplied !== 'string' || !equal(supplied, password)) return result('Workshop password required', 403);
       }
-      if (!preservedPayments(current.data, value)) return result('Recorded payments cannot be overwritten', 409);
       const { rows, customers } = value;
       const audit = [...changes(current.data, value, session), ...(current.data.audit || [])].slice(0, 500);
       const archive = archivedRecords(current.data, value, session).slice(0, 100);
