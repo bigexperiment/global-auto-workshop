@@ -782,6 +782,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 
 /* Minimal centered Sign-in screen with QR code */
+[hidden],
+.shell[hidden],
 .cloud-login[hidden],
 .cloud-login[hidden] * {
   display: none !important;
