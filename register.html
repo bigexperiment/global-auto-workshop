@@ -480,8 +480,8 @@ function deleteCustomer(person){
     pw.autocomplete='current-password';
   },()=>{
     removeCustomers(new Set([person.id]));
-    updateDirectory();refresh();$('drawer').close();
-  },()=>profile(person),{bulkDelete:true,toast:'Customer deleted'});
+    updateDirectory();refresh();
+  },()=>profile(person),{bulkDelete:true,onSaved:()=>$('drawer').close(),toast:'Customer deleted'});
 }
 function removeCustomers(ids){
   for(let index=rows.length-1;index>=0;index--)if(ids.has(rows[index].customerId))rows.splice(index,1);
@@ -2118,9 +2118,7 @@ function renderParties(){
       },()=>{
         parties=parties.filter(p=>p.id!==activeParty.id);
         activePartyId=parties[0]?.id||'';
-        $('drawer').close();
-        renderParties();
-      },()=>$('drawer').close(),{bulkDelete:true,toast:'Supplier deleted'});
+      },()=>$('drawer').close(),{bulkDelete:true,onSaved:()=>{$('drawer').close();renderParties();},toast:'Supplier deleted'});
     });
     delPartyBtn.classList.add('danger-outline');
     hdrActions.append(addRowBtn,action('Download PDF',()=>downloadPartyPdf(activeParty),false,downloadIcon),delPartyBtn);
