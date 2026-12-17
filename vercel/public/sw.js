@@ -1,5 +1,5 @@
-const cacheName='global-auto-89cd99bb1b3d';
-const shell=["/","/register.js?v=89cd99bb1b3d","/pwa.js?v=89cd99bb1b3d","/register.css?v=89cd99bb1b3d","/cloud.js?v=89cd99bb1b3d","/manifest.webmanifest","/icons/app-180.png","/icons/app-192.png","/icons/app-512.png","/icons/global-auto-logo.png","/payment/fonepay-qr.png?v=89cd99bb1b3d"];
+const cacheName='global-auto-c26888b59d2e';
+const shell=["/","/register.js?v=c26888b59d2e","/pwa.js?v=c26888b59d2e","/register.css?v=c26888b59d2e","/cloud.js?v=c26888b59d2e","/manifest.webmanifest","/icons/app-180.png","/icons/app-192.png","/icons/app-512.png","/icons/global-auto-logo.png","/payment/fonepay-qr.png?v=c26888b59d2e"];
 const versionedAssets=new Set(shell.filter(path=>path!=='/'));
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(shell.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting()));
@@ -57,8 +57,14 @@ self.addEventListener('push',event=>{
     ?staff+' added '+(payload.count===1?'work order':payload.count+' work orders')
     :staff+' recorded '+(payload.count===1?'a payment':payload.count+' payments');
   const body=test?'This is your test notification.':(details|| (payload.type==='work'?'New workshop records are ready.':'Payment records are ready.'))+more;
+  const firstItem=items[0]||{};
+  const notifData=test?{testId:payload.testId}:{
+    rowId:Number.isSafeInteger(firstItem.rowId)?firstItem.rowId:null,
+    customerId:typeof firstItem.customerId==='string'?firstItem.customerId:null,
+    type:payload.type
+  };
   event.waitUntil(self.registration.showNotification(title,{
-    body,icon:'/icons/app-192.png',tag:test?'global-auto-push-test':'global-auto-alert-'+payload.id
+    body,icon:'/icons/app-192.png',tag:test?'global-auto-push-test':'global-auto-alert-'+payload.id,data:notifData
   }).then(async()=>{
     if(!test)return;
     const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
@@ -67,9 +73,16 @@ self.addEventListener('push',event=>{
 });
 self.addEventListener('notificationclick',event=>{
   if(event.notification.tag!=='global-auto-push-test'&&!event.notification.tag.startsWith('global-auto-alert-'))return;
+  const data=event.notification.data||{};
   event.notification.close();
-  event.waitUntil(self.clients.matchAll({type:'window'}).then(windows=>{
+  const targetUrl=data.rowId?'/?openRow='+encodeURIComponent(data.rowId):data.customerId?'/?openCustomer='+encodeURIComponent(data.customerId):'/';
+  event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(async windows=>{
     const active=windows.find(client=>new URL(client.url).origin===self.location.origin);
-    return active?active.focus():self.clients.openWindow('/');
+    if(active){
+      await active.focus();
+      if(data.rowId||data.customerId)active.postMessage({type:'workshop-open-record',rowId:data.rowId,customerId:data.customerId});
+      return;
+    }
+    return self.clients.openWindow(targetUrl);
   }));
 });

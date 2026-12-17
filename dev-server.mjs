@@ -57,7 +57,18 @@ function seed(){
       amounts:{gross:gross*100,discount:discount*100,total,received,status:received===total?'paid':received?'partial':'unpaid'},
       payments:received?[{amount:received,method,at:date+'T10:00:00.000Z',note:'',receiver:'Ramesh'}]:[]};
   });
-  return {rows,customers:people.map(([id,name,phone])=>({id,name,phone}))};
+  const parties=[
+    {id:'p1',name:'Himalayan Auto Parts',phone:'9851044221',entries:[
+      {id:'e1',date:'2026-12-01',particulars:'Toyota Hilux brake pads & oil filters',debit:2450000,credit:0},
+      {id:'e2',date:'2026-12-05',particulars:'Fonepay settlement',debit:0,credit:1500000},
+      {id:'e3',date:'2026-12-09',particulars:'Mahindra Scorpio suspension bush kit',debit:1820000,credit:0}
+    ]},
+    {id:'p2',name:'Pokhara Lubricants & Tyres',phone:'9846011900',entries:[
+      {id:'e4',date:'2026-12-03',particulars:'Castrol 5W-30 20L drum',debit:3200000,credit:0},
+      {id:'e5',date:'2026-12-08',particulars:'Cash paid',debit:0,credit:2000000}
+    ]}
+  ];
+  return {rows,customers:people.map(([id,name,phone])=>({id,name,phone})),parties};
 }
 async function load(){try{return JSON.parse(await readFile(store,'utf8'));}catch{const s=seed();await save(s);return s;}}
 const save=s=>writeFile(store,JSON.stringify(s,null,1));
@@ -97,7 +108,7 @@ async function api(req,res,url){
   if(req.method==='PUT'){
     if(req.headers['x-workshop-revision']!==rev(state))return json(res,412,{error:'The register changed'});
     const b=await body(req);if(!b||!Array.isArray(b.rows)||!Array.isArray(b.customers))return json(res,400,{error:'Invalid workshop data'});
-    const next={rows:b.rows,customers:b.customers};await save(next);
+    const next={rows:b.rows,customers:b.customers,parties:Array.isArray(b.parties)?b.parties:(state.parties||[])};await save(next);
     return json(res,204,undefined,{'X-Workshop-Revision':rev(next)});
   }
   json(res,405,{error:'Method not allowed'});

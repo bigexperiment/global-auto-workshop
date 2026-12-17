@@ -105,6 +105,7 @@ function alertEvents(previous, next, staff) {
   const workItems = [], paymentItems = [];
   const clean = (value, max = 90) => typeof value === 'string' ? value.trim().replace(/\s+/gu, ' ').slice(0, max) : '';
   const summary = (row) => ({
+    rowId: row.i, customerId: row.customerId || '',
     jcn: clean(row.v?.[0], 50), customer: clean(row.v?.[1]), vehicle: clean(row.v?.[3], 80), work: clean(row.v?.[4], 72),
     total: Number.isSafeInteger(row.amounts?.total) ? row.amounts.total / 100 : null,
     due: Number.isSafeInteger(row.amounts?.total) && Number.isSafeInteger(row.amounts?.received)
@@ -182,13 +183,29 @@ function validPayments(row) {
     amounts.status === (received === amounts.total ? 'paid' : received ? 'partial' : 'unpaid');
 }
 
+function validParties(parties) {
+  if (parties === undefined) return true;
+  return Array.isArray(parties) && parties.every(p =>
+    p && typeof p.id === 'string' && typeof p.name === 'string' && p.name.length <= 120 &&
+    (p.phone === undefined || typeof p.phone === 'string' && p.phone.length <= 40) &&
+    Array.isArray(p.entries) && p.entries.every(e =>
+      e && typeof e.id === 'string' &&
+      (e.date === undefined || typeof e.date === 'string' && e.date.length <= 20) &&
+      typeof e.particulars === 'string' && e.particulars.length <= 240 &&
+      Number.isSafeInteger(e.debit) && e.debit >= 0 &&
+      Number.isSafeInteger(e.credit) && e.credit >= 0
+    )
+  );
+}
+
 function validState(value) {
   return value && Array.isArray(value.rows) && Array.isArray(value.customers) &&
     value.rows.every(row => row && Number.isSafeInteger(row.i) && typeof row.customerId === 'string' &&
       Array.isArray(row.v) && row.v.length === 8 && row.v.every(cell => cell === null || typeof cell === 'string') &&
       (row.odometer === undefined || Number.isSafeInteger(row.odometer) && row.odometer >= 0) && validPayments(row)) &&
     value.customers.every(person => person && typeof person.id === 'string' && typeof person.name === 'string' &&
-      (person.email === undefined || typeof person.email === 'string' && person.email.length <= 254));
+      (person.email === undefined || typeof person.email === 'string' && person.email.length <= 254)) &&
+    validParties(value.parties);
 }
 
 function preservedPayments(previous, next) {
@@ -384,8 +401,8 @@ async function handleApi(request, env, ctx, url) {
       const state = await readState(env);
       if (!state) return result('Workbook import required', 404);
       ctx.waitUntil(logAccess(env, eventFor(session, 'Opened register')));
-      const { rows, customers } = state.data;
-      return Response.json({ rows, customers, staff: session.staff }, { headers: { ...headers, 'X-Workshop-Revision': state.revision } });
+      const { rows, customers, parties = [] } = state.data;
+      return Response.json({ rows, customers, parties, staff: session.staff }, { headers: { ...headers, 'X-Workshop-Revision': state.revision } });
     }
 
     if (request.method === 'PUT') {
@@ -403,12 +420,13 @@ async function handleApi(request, env, ctx, url) {
         if (typeof supplied !== 'string' || !equal(supplied, password)) return result('Workshop password required', 403);
       }
       const { rows, customers } = value;
+      const parties = value.parties !== undefined ? value.parties : (current.data.parties || []);
       const audit = [...changes(current.data, value, session), ...(current.data.audit || [])].slice(0, 500);
       const archive = archivedRecords(current.data, value, session).slice(0, 100);
       const nextRevision = randomUUID();
       const updated = await env.DB.prepare(
         'UPDATE workshop_state SET data = ?, revision = ?, updated_at = ? WHERE id = 1 AND revision = ?'
-      ).bind(JSON.stringify({ rows, customers, audit, archive }), nextRevision, new Date().toISOString(), ifMatch).run();
+      ).bind(JSON.stringify({ rows, customers, parties, audit, archive }), nextRevision, new Date().toISOString(), ifMatch).run();
       if (!updated.meta?.changes) return result('The register changed', 412);
       const events = alertEvents(current.data, value, session.staff);
       if (events.length) ctx.waitUntil(sendStaffAlerts(events, env, url.origin).catch(err => console.error('Workshop alert dispatch failed:', err?.name)));

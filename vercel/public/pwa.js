@@ -233,15 +233,14 @@
     });
     window.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});
 
-    // Daily Excel backup widget in sidebar & mobile menu
+    // Daily Excel backup widget in sidebar & mobile menu (auto-runs nightly, download only)
     const backupBox=document.createElement('div');
     backupBox.className='backup-card';
-    backupBox.innerHTML='<div class="backup-head"><span class="backup-dot" aria-hidden="true"></span><strong>Daily backup</strong></div><p class="backup-meta">Auto-saved nightly (12 AM NPT)</p><div class="backup-actions"><button type="button" class="secondary backup-btn backup-dl">Download Excel</button><button type="button" class="secondary backup-btn backup-now" title="Create fresh backup now">↻</button></div>';
+    backupBox.innerHTML='<div class="backup-head"><span class="backup-dot" aria-hidden="true"></span><strong>Daily backup</strong></div><p class="backup-meta">Auto-saved nightly (12 AM NPT)</p><div class="backup-actions"><button type="button" class="secondary backup-btn backup-dl">Download Excel</button></div>';
     const railEnd=rail.querySelector('.rail-end');
     if(railEnd)railEnd.prepend(backupBox);else rail.append(backupBox);
     const meta=backupBox.querySelector('.backup-meta');
     const dlBtn=backupBox.querySelector('.backup-dl');
-    const nowBtn=backupBox.querySelector('.backup-now');
     const fmtSize=b=>b<1024?b+' B':(b/1024).toFixed(1)+' KB';
     const fmtTime=iso=>{
       try{
@@ -249,7 +248,7 @@
       }catch{return iso;}
     };
     const renderBackup=b=>{
-      if(!b){meta.textContent='No backup yet — runs daily 12 AM';return;}
+      if(!b){meta.textContent='Auto-saved nightly (12 AM NPT)';return;}
       meta.textContent=`${fmtTime(b.createdAt)} · ${b.rowCount} jobs · ${fmtSize(b.sizeBytes)}`;
     };
     const loadBackup=async()=>{
@@ -269,12 +268,6 @@
         await loadBackup();
       }catch(e){meta.textContent=e.message||'Download failed';}
       finally{dlBtn.disabled=false;dlBtn.textContent=prev;}
-    });
-    nowBtn.addEventListener('click',async()=>{
-      nowBtn.disabled=true;
-      try{const data=await window.workshopCloud.runBackup();renderBackup(data.backup);}
-      catch(e){meta.textContent=e.message||'Backup failed';}
-      finally{nowBtn.disabled=false;}
     });
     // Refresh backup status once signed in (observe shell becoming visible)
     const shellEl=document.querySelector('.shell');
