@@ -169,17 +169,24 @@ function field(form,label,name,{value='',type='text',required=false,options}={})
 }
 let toastTimer;
 function showToast(text){
+  const drawerEl=$('drawer');
+  const host=drawerEl&&drawerEl.open?drawerEl:document.body;
   let node=document.querySelector('.workshop-toast');
   if(!node){
     node=make('div',undefined,'workshop-toast');
     node.setAttribute('role','status');
     node.setAttribute('aria-live','polite');
-    document.body.append(node);
+    node.setAttribute('popover','manual');
   }
+  if(node.parentElement!==host)host.append(node);
   node.textContent='✓ '+text;
+  try{if(typeof node.showPopover==='function'){node.hidePopover?.();node.showPopover();}}catch{}
   node.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>node.classList.remove('show'),3400);
+  toastTimer=setTimeout(()=>{
+    node.classList.remove('show');
+    setTimeout(()=>{try{node.hidePopover?.();}catch{}},220);
+  },3400);
 }
 function editor(label,title,submitLabel,build,save,back,options={}){
   const form=make('form',undefined,'editor');
