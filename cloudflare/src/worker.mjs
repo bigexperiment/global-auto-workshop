@@ -1,6 +1,6 @@
 import { createECDH, createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { buildPushPayload } from '@block65/webcrypto-web-push';
-import { buildLedgerCsv, nepalDateStamp } from './ledger-csv.mjs';
+import { buildLedgerXlsx, nepalDateStamp } from './ledger-xlsx.mjs';
 
 const headers = { 'Cache-Control': 'private, no-store', 'Vary': 'Authorization' };
 const result = (error, status) => Response.json({ error }, { status, headers });
@@ -244,17 +244,18 @@ async function readState(env) {
 async function createDailyBackup(env) {
   const state = await readState(env);
   if (!state) return null;
-  const csv = buildLedgerCsv(state.data);
+  const bytes = buildLedgerXlsx(state.data);
+  const b64 = Buffer.from(bytes).toString('base64');
   const now = new Date();
-  const filename = `global-auto-ledger-${nepalDateStamp(now)}.csv`;
+  const filename = `global-auto-backup-${nepalDateStamp(now)}.xlsx`;
   const createdAt = now.toISOString();
   const rowCount = state.data.rows?.length || 0;
   const customerCount = state.data.customers?.length || 0;
-  const sizeBytes = new TextEncoder().encode(csv).byteLength;
+  const sizeBytes = bytes.byteLength;
   // INSERT OR REPLACE with id = 1 automatically deletes/replaces any previous backup
   await env.DB.prepare(
     'INSERT OR REPLACE INTO backups (id, filename, created_at, row_count, customer_count, size_bytes, csv_data) VALUES (1, ?, ?, ?, ?, ?, ?)'
-  ).bind(filename, createdAt, rowCount, customerCount, sizeBytes, csv).run();
+  ).bind(filename, createdAt, rowCount, customerCount, sizeBytes, b64).run();
   return { filename, createdAt, rowCount, customerCount, sizeBytes };
 }
 
@@ -288,16 +289,17 @@ async function handleBackup(request, env, mode) {
   if (mode === 'download') {
     if (request.method !== 'GET') return result('Method not allowed', 405);
     let row = await env.DB.prepare('SELECT filename, csv_data FROM backups WHERE id = 1').first().catch(() => null);
-    if (!row) {
+    if (!row || !row.filename?.endsWith('.xlsx')) {
       await createDailyBackup(env);
       row = await env.DB.prepare('SELECT filename, csv_data FROM backups WHERE id = 1').first().catch(() => null);
     }
     if (!row) return result('No backup available yet', 404);
-    return new Response(row.csv_data, {
+    const bytes = Buffer.from(row.csv_data, 'base64');
+    return new Response(bytes, {
       status: 200,
       headers: {
         ...headers,
-        'Content-Type': 'text/csv; charset=utf-8',
+        'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         'Content-Disposition': `attachment; filename="${row.filename}"`
       }
     });

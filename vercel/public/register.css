@@ -1585,7 +1585,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     color: #fafafa !important;
     border-right: 1px solid #27272a !important;
     position: sticky !important;
-    overflow-y: auto !important;
+    top: 0 !important;
+    height: 100vh !important;
+    overflow: hidden !important;
   }
   .rail::before {
     content: "";
@@ -1618,26 +1620,50 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   .rail-end {
     display: grid !important;
     grid-template-columns: 1fr !important;
-    gap: 10px !important;
+    gap: 12px !important;
     width: 100% !important;
+    padding-top: 12px !important;
+  }
+  .rail-end .readonly {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 4px 10px !important;
+    width: 100% !important;
+    text-align: left !important;
   }
   .rail-end .staff-identity {
-    background: #27272a !important;
-    border-color: #3f3f46 !important;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
     color: #fafafa !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    text-align: left !important;
   }
   .rail-end [role="status"] {
     color: #4ade80 !important;
+    font-size: 11.5px !important;
+    text-align: left !important;
+    width: 100%;
+    margin-bottom: 4px;
   }
   .rail-end .secondary {
-    background: #27272a !important;
-    border-color: #3f3f46 !important;
-    color: #e4e4e7 !important;
+    width: auto !important;
+    min-height: auto !important;
+    padding: 2px 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    color: #a1a1aa !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    justify-content: flex-start !important;
   }
   .rail-end .secondary:hover {
-    background: #3f3f46 !important;
-    border-color: #52525b !important;
+    background: transparent !important;
     color: #ffffff !important;
+    text-decoration: underline !important;
   }
 
   /* Compact desktop content spacing so table is visible above the fold */
@@ -1805,21 +1831,23 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     flex-direction: row !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 7px !important;
-    min-height: 40px !important;
-    padding: 8px 10px !important;
+    gap: 5px !important;
+    min-height: 38px !important;
+    padding: 6px 6px !important;
     border-radius: 8px !important;
     border: 1px solid transparent !important;
     background: transparent !important;
     color: #3f3f46 !important;
-    font-size: 13.5px !important;
+    font-size: 12px !important;
     font-weight: 600 !important;
     white-space: nowrap !important;
     opacity: 1 !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .rail .nav button svg {
-    width: 16px !important;
-    height: 16px !important;
+    width: 14px !important;
+    height: 14px !important;
     flex: none;
   }
   .rail .nav button[aria-selected="true"] {
@@ -2243,34 +2271,114 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   color: var(--accent) !important;
 }
 
-/* Sign-in screen */
-.cloud-intro {
-  background:
-    linear-gradient(160deg, rgba(24, 24, 27, 0.05), rgba(24, 24, 27, 0.65)),
-    repeating-linear-gradient(115deg, transparent 0 22px, rgba(255, 255, 255, 0.035) 22px 30px),
-    #18181b !important;
-  color: #ffffff !important;
-  position: relative;
-  overflow: hidden;
+/* Minimal centered Sign-in screen with QR code */
+.cloud-login {
+  min-height: 100svh !important;
+  display: grid !important;
+  place-items: center !important;
+  grid-template-columns: 1fr !important;
+  padding: 20px !important;
+  background: var(--surface) !important;
 }
-.cloud-intro::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 6px;
-  background: var(--stripe);
+.cloud-signin {
+  width: 100%;
+  max-width: 390px !important;
+  background: #ffffff !important;
+  border: 1px solid var(--edge) !important;
+  border-radius: 16px !important;
+  padding: 28px 26px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06) !important;
 }
-.cloud-mark {
-  background: var(--accent) !important;
-  color: #ffffff !important;
+.signin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
 }
-.cloud-intro p:last-child {
-  color: #d4d4d8 !important;
+.signin-brand .cloud-mark {
+  width: 44px !important;
+  height: 44px !important;
+  padding: 2px;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  border: 1px solid var(--edge) !important;
+  object-fit: contain;
+}
+.signin-brand h1 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+.signin-brand p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.cloud-signin h2 {
+  margin: 0 0 16px !important;
+  font-size: 1.25rem !important;
+  color: var(--ink) !important;
+}
+.cloud-signin form {
+  display: grid;
+  gap: 13px;
+}
+.cloud-signin label {
+  display: grid;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+.cloud-signin select,
+.cloud-signin input[type="text"],
+.cloud-signin input[type="password"] {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--edge-strong);
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 14px;
 }
 .cloud-signin input[type="checkbox"] {
   accent-color: var(--accent);
+}
+.cloud-signin .primary {
+  min-height: 44px;
+  font-size: 14px;
+}
+.signin-qr {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.signin-qr img {
+  width: 78px;
+  height: 78px;
+  flex: none;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 3px;
+  background: #ffffff;
+}
+.signin-qr strong {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.signin-qr span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--muted);
+  word-break: break-all;
 }
 
 /* Loader */
@@ -2280,67 +2388,69 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 
 /* ==========================================================================
-   DAILY EXCEL BACKUP CARD (DESKTOP SIDEBAR & MOBILE COLLAPSIBLE MENU)
+   MINIMAL DAILY EXCEL BACKUP LINK (SIDEBAR & MOBILE MENU)
    ========================================================================== */
 .backup-card {
   display: grid;
-  gap: 6px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  margin-bottom: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  gap: 3px;
+  padding: 0 0 10px;
+  margin-bottom: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .backup-head {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   font-size: 12px;
-  color: #fafafa;
+  color: #e4e4e7;
 }
 .backup-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 999px;
   background: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
   flex: none;
 }
 .backup-meta {
   margin: 0;
   font-size: 11px;
-  line-height: 1.35;
+  line-height: 1.3;
   color: #a1a1aa;
 }
 .backup-actions {
   display: flex;
-  gap: 6px;
+  margin-top: 2px;
 }
 .backup-dl {
-  flex: 1 1 auto !important;
-  min-height: 32px !important;
-  padding: 4px 8px !important;
-  font-size: 12px !important;
-}
-.backup-now {
-  width: 34px !important;
   flex: none !important;
-  min-height: 32px !important;
-  padding: 4px !important;
-  font-size: 14px !important;
+  width: auto !important;
+  min-height: auto !important;
+  padding: 2px 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  color: #fb923c !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+.backup-dl:hover {
+  color: #fdba74 !important;
+  background: transparent !important;
 }
 @media (max-width: 900px) {
   .backup-card {
-    background: #f8f8f9;
-    border: 1px solid var(--edge);
-    margin-bottom: 8px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--edge);
+    padding: 0 0 8px;
+    margin-bottom: 6px;
   }
-  .backup-head {
-    color: var(--ink);
-  }
-  .backup-meta {
-    color: var(--muted);
-  }
+  .backup-head { color: var(--ink); }
+  .backup-meta { color: var(--muted); }
+  .backup-dl { color: var(--accent-hover) !important; }
 }
 
 /* ==========================================================================

@@ -55,7 +55,7 @@ if(companyLogo){
   mark.innerHTML='<img src="'+companyLogo+'" alt="">';
 }
 document.title=business+' · Workshop';
-document.querySelector('.brand div').firstChild.textContent=business;
+document.querySelector('.brand div').firstChild.textContent='GLOBAL AUTO';
 if(!window.workshopCloud)document.querySelector('.readonly').lastChild.textContent=' Session preview';
 const heroActions=document.createElement('div');
 heroActions.className='hero-actions';
@@ -671,24 +671,31 @@ function methodField(form,initialValue=''){
   });
 }
 function receivedByField(form,initialValue){
-  const input=field(form,'Received by','receiver',{required:true,value:initialValue!==undefined?initialValue:(window.workshopCloud?.staffName()||'Mohan')});
-  input.maxLength=40;
-  const options=make('div',undefined,'received-by-options actions');
-  options.setAttribute('aria-label','Common staff names');
-  for(const name of ['Mohan','Sandip','Prakash']){
-    const choice=action(name,()=>{
-      input.value=name;
-      update();
-    });
-    options.append(choice);
-  }
-  function update(){
-    for(const choice of options.children)choice.setAttribute('aria-pressed',choice.textContent.toLowerCase()===input.value.trim().toLowerCase());
-  }
-  input.addEventListener('input',update);
-  input.parentElement.after(options);
-  update();
-  return {input,options};
+  const staffApi=window.workshopStaff;
+  const list=staffApi?staffApi.orderedStaff():['Prakash','Mohan','Sandip','Ganesh'];
+  const preferred=initialValue!==undefined&&initialValue!==''?initialValue:(window.workshopCloud?.staffName()||list[0]||'Prakash');
+  const inList=list.includes(preferred);
+  const select=field(form,'Received by','receiverSelect',{
+    required:true,
+    value:inList?preferred:'__other__',
+    options:[...list.map(n=>[n,n]),['__other__','Other Staff']]
+  });
+  const other=field(form,'Other staff name','receiverOther',{value:inList?'':preferred});
+  other.maxLength=40;
+  const hidden=make('input');
+  hidden.type='hidden';hidden.name='receiver';
+  form.append(hidden);
+  const sync=()=>{
+    const isOther=select.value==='__other__';
+    other.parentElement.hidden=!isOther;
+    other.required=isOther;
+    hidden.value=isOther?other.value.trim():select.value;
+  };
+  select.addEventListener('change',()=>{sync();if(select.value==='__other__')other.focus();});
+  other.addEventListener('input',sync);
+  sync();
+  form.addEventListener('submit',()=>{sync();if(hidden.value)staffApi?.recordStaffUse(hidden.value);});
+  return {input:hidden,options:select};
 }
 function paymentEntry(amount,method,note,receiver,at){
   return {amount,method,note,receiver,at};
@@ -1942,7 +1949,7 @@ function renderParties(){
       const info=make('div',undefined,'party-item-info');
       info.append(make('strong',p.name),make('span',p.phone||'No contact number','sub'));
       const bal=make('div',undefined,'party-item-bal '+(t.balance>0?'due':'clear'));
-      bal.textContent=t.balance===0?'Clear':currency(t.balance);
+      bal.textContent=t.balance===0?'Paid':currency(t.balance);
       item.append(info,bal);
       item.onclick=()=>{activePartyId=p.id;renderParties();};
       listWrap.append(item);

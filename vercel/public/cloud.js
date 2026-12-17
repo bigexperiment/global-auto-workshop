@@ -1,13 +1,32 @@
 (() => {
   const storageKey='global-auto-session';
   const staffKey='global-auto-recent-staff';
+  const usageKey='global-auto-staff-usage';
+  const defaultStaff=['Prakash','Mohan','Sandip','Ganesh'];
+  function staffUsage(){
+    try{const v=JSON.parse(localStorage.getItem(usageKey)||'{}');return v&&typeof v==='object'?v:{};}catch{return {};}
+  }
+  function recordStaffUse(name){
+    const clean=String(name||'').trim();
+    if(!clean)return;
+    const map=staffUsage();
+    map[clean]=(Number(map[clean])||0)+1;
+    try{localStorage.setItem(usageKey,JSON.stringify(map));}catch{}
+  }
+  function orderedStaff(){
+    const map=staffUsage();
+    const extras=Object.keys(map).filter(n=>!defaultStaff.includes(n));
+    return [...defaultStaff,...extras].sort((a,b)=>(Number(map[b])||0)-(Number(map[a])||0));
+  }
+  window.workshopStaff={orderedStaff,recordStaffUse,defaultStaff};
+
   let token=null, etag=null, reset;
   try{token=localStorage.getItem(storageKey);}catch{}
   const shell=document.querySelector('.shell');
   shell.hidden=true;
   const panel=document.createElement('main');
   panel.className='cloud-login';
-  panel.innerHTML='<div class="cloud-intro"><img class="cloud-mark" src="/icons/global-auto-logo.png" alt=""><p>GLOBAL AUTO ENGINEERING WORKS PVT LTD</p><h1>Workshop register</h1><p>Service records, customer histories and statements.</p></div><div class="cloud-signin"><h2>Staff access</h2><form><label>Staff name<input name="staff" type="text" autocomplete="username" placeholder="e.g. Mohan" maxlength="40" required></label><label>Workshop password<input name="password" type="password" autocomplete="current-password" required></label><label class="remember"><input name="remember" type="checkbox" checked> Remember this device</label><button class="primary">Open register</button></form><p role="status"></p></div>';
+  panel.innerHTML='<div class="cloud-signin"><div class="signin-brand"><img class="cloud-mark" src="/icons/global-auto-logo.png" alt=""><div><h1>GLOBAL AUTO</h1><p>Workshop register</p></div></div><h2>Sign in</h2><form><label>Staff<select name="staffSelect" required></select></label><label class="other-staff-wrap" hidden>Other staff name<input name="otherStaff" type="text" autocomplete="username" placeholder="Enter staff name" maxlength="40"></label><label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Workshop password" required></label><label class="remember"><input name="remember" type="checkbox" checked> Remember this device</label><button class="primary">Sign in</button></form><p role="status"></p><div class="signin-qr"><img src="/icons/app-qr.svg" width="82" height="82" alt="QR code to open Global Auto"><div><strong>Open on another phone</strong><span>Scan to open app.globalauto.workers.dev</span></div></div></div>';
   shell.before(panel);
   const loader=document.getElementById('workshop-loader');
   function showLoading(loading){
@@ -16,6 +35,9 @@
     panel.inert=loading;
   }
   const form=panel.querySelector('form');
+  const staffSelect=form.elements.staffSelect;
+  const otherWrap=form.querySelector('.other-staff-wrap');
+  const otherInput=form.elements.otherStaff;
   const message=panel.querySelector('[role=status]');
   const retry=document.createElement('button');
   retry.type='button';
@@ -23,26 +45,23 @@
   retry.textContent='Retry opening register';
   retry.hidden=true;
   message.after(retry);
-  const recent=document.createElement('div');
-  recent.className='recent-staff';
-  recent.setAttribute('aria-label','Recent staff on this device');
-  form.before(recent);
-  function rememberedStaff(){
-    try{
-      const names=JSON.parse(localStorage.getItem(staffKey)||'[]');
-      return Array.isArray(names)?names.filter(name=>typeof name==='string').slice(0,5):[];
-    }catch{return [];}
+  function populateStaffSelect(selected){
+    const list=orderedStaff();
+    staffSelect.replaceChildren();
+    for(const name of list)staffSelect.add(new Option(name,name));
+    staffSelect.add(new Option('Other Staff','__other__'));
+    if(selected&&list.includes(selected))staffSelect.value=selected;
+    else staffSelect.value=list[0]||'Prakash';
+    syncOther();
   }
-  function showRecent(){
-    recent.replaceChildren();
-    for(const name of rememberedStaff()){
-      const choice=document.createElement('button');
-      choice.className='secondary';choice.type='button';choice.textContent=name;
-      choice.onclick=()=>{form.elements.staff.value=name;form.elements.password.focus();};
-      recent.append(choice);
-    }
+  function syncOther(){
+    const isOther=staffSelect.value==='__other__';
+    otherWrap.hidden=!isOther;
+    otherInput.required=isOther;
+    if(isOther)otherInput.focus();
   }
-  showRecent();
+  staffSelect.addEventListener('change',syncOther);
+  populateStaffSelect();
   const indicator=document.querySelector('.readonly');
   indicator.replaceChildren();
   const label=document.createElement('span');
@@ -65,10 +84,10 @@
   }
   function returnToSignIn(switching){
     clearSession();reset?.();form.reset();panel.hidden=false;
-    panel.querySelector('h2').textContent=switching?'Switch staff':'Staff access';
-    message.textContent=switching?'Choose a recent name or enter another staff name.':'Signed out.';
-    showRecent();
-    if(switching)form.elements.staff.focus();
+    panel.querySelector('h2').textContent=switching?'Switch staff':'Sign in';
+    message.textContent=switching?'Select a staff member to continue.':'Signed out.';
+    populateStaffSelect();
+    if(switching)staffSelect.focus();
   }
   signOut.onclick=()=>returnToSignIn(false);
   switchStaff.onclick=()=>returnToSignIn(true);
@@ -140,21 +159,19 @@
         showLoading(true);
         try{
           const data=new FormData(form);
-          const response=await request('POST',{staff:data.get('staff'),password:data.get('password')});
+          const chosenStaff=data.get('staffSelect')==='__other__'?String(data.get('otherStaff')||'').trim():String(data.get('staffSelect')||'').trim();
+          const response=await request('POST',{staff:chosenStaff,password:data.get('password')});
           form.elements.password.value='';
           if(response.status===401)throw new Error('Check the workshop password.');
           if(response.status===400)throw new Error('Enter your staff name.');
           if(!response.ok)throw new Error('The workshop could not complete sign-in. If this persists, ask the administrator to check the data store.');
           token=(await response.json()).token;
+          recordStaffUse(chosenStaff);
           try{
             if(data.has('remember'))localStorage.setItem(storageKey,token);
             else localStorage.removeItem(storageKey);
           }catch{}
           await load(true);
-          if(data.has('remember')){
-            const name=identity.textContent;
-            try{localStorage.setItem(staffKey,JSON.stringify([name,...rememberedStaff().filter(item=>item!==name)].slice(0,5)));}catch{}
-          }
         }catch(error){message.textContent=error.message;retry.hidden=!token;}
         finally{
           showLoading(false);

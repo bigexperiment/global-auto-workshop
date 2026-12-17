@@ -236,7 +236,7 @@
     // Daily Excel backup widget in sidebar & mobile menu (auto-runs nightly, download only)
     const backupBox=document.createElement('div');
     backupBox.className='backup-card';
-    backupBox.innerHTML='<div class="backup-head"><span class="backup-dot" aria-hidden="true"></span><strong>Daily backup</strong></div><p class="backup-meta">Auto-saved nightly (12 AM NPT)</p><div class="backup-actions"><button type="button" class="secondary backup-btn backup-dl">Download Excel</button></div>';
+    backupBox.innerHTML='<div class="backup-head"><span class="backup-dot" aria-hidden="true"></span><strong>Daily backup</strong></div><p class="backup-meta">Auto-saved nightly (12 AM NPT)</p><div class="backup-actions"><button type="button" class="secondary backup-btn backup-dl">Download Excel (.xlsx)</button></div>';
     const railEnd=rail.querySelector('.rail-end');
     if(railEnd)railEnd.prepend(backupBox);else rail.append(backupBox);
     const meta=backupBox.querySelector('.backup-meta');

@@ -6,7 +6,7 @@ import {createServer} from 'node:http';
 import {readFile,writeFile,stat} from 'node:fs/promises';
 import {createHash,randomUUID} from 'node:crypto';
 import {extname} from 'node:path';
-import {buildLedgerCsv,nepalDateStamp} from './cloudflare/src/ledger-csv.mjs';
+import {buildLedgerXlsx,nepalDateStamp} from './cloudflare/src/ledger-xlsx.mjs';
 
 const port=Number(process.env.PORT||5173);
 const password=process.env.WORKSHOP_PASSWORD||'workshop';
@@ -97,9 +97,9 @@ const body=req=>new Promise(r=>{let d='';req.on('data',c=>d+=c);req.on('end',()=
 let localBackup=null;
 async function makeLocalBackup(){
   const state=await load();
-  const csv=buildLedgerCsv(state);
+  const bytes=Buffer.from(buildLedgerXlsx(state));
   const now=new Date();
-  localBackup={filename:`global-auto-ledger-${nepalDateStamp(now)}.csv`,createdAt:now.toISOString(),rowCount:state.rows.length,customerCount:state.customers.length,sizeBytes:Buffer.byteLength(csv,'utf8'),csv};
+  localBackup={filename:`global-auto-backup-${nepalDateStamp(now)}.xlsx`,createdAt:now.toISOString(),rowCount:state.rows.length,customerCount:state.customers.length,sizeBytes:bytes.byteLength,bytes};
   return localBackup;
 }
 
@@ -116,9 +116,9 @@ async function api(req,res,url){
   if(!staff)return json(res,401,{error:'Sign-in required'});
   if(url.searchParams.has('notification'))return json(res,503,{error:'Notifications are not available locally'});
   const backupMode=url.searchParams.get('backup');
-  if(backupMode==='status'){const b=localBackup||await makeLocalBackup();const {csv,...meta}=b;return json(res,200,{backup:meta});}
-  if(backupMode==='run'&&req.method==='POST'){const b=await makeLocalBackup();const {csv,...meta}=b;return json(res,200,{backup:meta});}
-  if(backupMode==='download'){const b=localBackup||await makeLocalBackup();res.writeHead(200,{'Content-Type':'text/csv; charset=utf-8','Content-Disposition':`attachment; filename="${b.filename}"`,'Cache-Control':'no-store'});return res.end(b.csv);}
+  if(backupMode==='status'){const b=localBackup||await makeLocalBackup();const {bytes,...meta}=b;return json(res,200,{backup:meta});}
+  if(backupMode==='run'&&req.method==='POST'){const b=await makeLocalBackup();const {bytes,...meta}=b;return json(res,200,{backup:meta});}
+  if(backupMode==='download'){const b=localBackup||await makeLocalBackup();res.writeHead(200,{'Content-Type':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','Content-Disposition':`attachment; filename="${b.filename}"`,'Cache-Control':'no-store'});return res.end(b.bytes);}
   if(url.searchParams.has('activity'))return req.method==='GET'?json(res,200,{items:[],cursor:null}):json(res,204);
   const state=await load();
   if(req.method==='GET')return json(res,200,{...state,staff},{'X-Workshop-Revision':rev(state)});
