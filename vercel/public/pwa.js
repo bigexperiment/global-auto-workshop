@@ -300,4 +300,25 @@
       pToggle.textContent=open?'Hide dates':'Filter dates';
     });
   }
+
+  // Make hero stat pills clickable filters (Work orders / Customer profiles / Vehicles)
+  const statPills=document.querySelectorAll('.stats .stat');
+  statPills.forEach((pill,index)=>{
+    pill.setAttribute('role','button');
+    pill.setAttribute('tabindex','0');
+    const activate=()=>{
+      if(index===0){
+        document.getElementById('jobs')?.click();
+        document.getElementById('reset')?.click();
+      }else if(index===1){
+        document.getElementById('people')?.click();
+      }else if(index===2){
+        document.getElementById('people')?.click();
+        const q=document.getElementById('query');
+        if(q){q.focus();q.scrollIntoView({behavior:'smooth',block:'center'});}
+      }
+    };
+    pill.addEventListener('click',activate);
+    pill.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});
+  });
 })();
