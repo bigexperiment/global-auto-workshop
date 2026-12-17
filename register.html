@@ -220,7 +220,8 @@ function editor(label,title,submitLabel,build,save,back,options={}){
       }
       if(!error.textContent){
         options.onSaved?.(values);
-        if(options.toast)showToast(typeof options.toast==='function'?options.toast(values):options.toast);
+        const msg=options.toast?(typeof options.toast==='function'?options.toast(values):options.toast):(title+' — saved');
+        showToast(msg);
       }
     }catch(failure){
       if(!cloud)throw failure;
@@ -2107,11 +2108,19 @@ function renderParties(){
     }
     const hdrActions=make('div',undefined,'actions');
     const addRowBtn=action('Add row',()=>openPartyRowEditor(activeParty),true,plus);
-    const delPartyBtn=action('Delete party',async()=>{
-      if(!window.confirm('Delete supplier "'+activeParty.name+'" and all '+(activeParty.entries?.length||0)+' ledger rows?'))return;
-      parties=parties.filter(p=>p.id!==activeParty.id);
-      activePartyId=parties[0]?.id||'';
-      await savePartiesToCloud('Supplier deleted');
+    const delPartyBtn=action('Delete party',()=>{
+      const entryCount=activeParty.entries?.length||0;
+      const linked=entryCount?' This also removes '+entryCount+' ledger '+(entryCount===1?'row':'rows')+'.':'';
+      editor('Delete party','Confirm deletion','Confirm password',form=>{
+        form.append(make('p','Delete supplier "'+activeParty.name+'"?'+linked));
+        const pw=field(form,'Enter workshop password to confirm','confirmPassword',{type:'password',required:true});
+        pw.autocomplete='current-password';
+      },()=>{
+        parties=parties.filter(p=>p.id!==activeParty.id);
+        activePartyId=parties[0]?.id||'';
+        $('drawer').close();
+        renderParties();
+      },()=>$('drawer').close(),{bulkDelete:true,toast:'Supplier deleted'});
     });
     delPartyBtn.classList.add('danger-outline');
     hdrActions.append(addRowBtn,action('Download PDF',()=>downloadPartyPdf(activeParty),false,downloadIcon),delPartyBtn);
