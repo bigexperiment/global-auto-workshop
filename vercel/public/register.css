@@ -2272,7 +2272,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 
 /* Minimal centered Sign-in screen with QR code */
-.cloud-login {
+.cloud-login[hidden],
+.cloud-login[hidden] * {
+  display: none !important;
+}
+.cloud-login:not([hidden]) {
   min-height: 100svh !important;
   display: grid !important;
   place-items: center !important;
