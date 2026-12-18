@@ -233,23 +233,27 @@
     });
     window.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});
 
-    // Daily Excel backup widget in sidebar & mobile menu (auto-runs nightly, download only)
+    // Minimal daily Excel backup line in sidebar & mobile menu
     const backupBox=document.createElement('div');
     backupBox.className='backup-card';
-    backupBox.innerHTML='<div class="backup-head"><span class="backup-dot" aria-hidden="true"></span><strong>Daily backup</strong></div><p class="backup-meta">Auto-saved nightly (12 AM NPT)</p><div class="backup-actions"><button type="button" class="secondary backup-btn backup-dl">Download Excel (.xlsx)</button></div>';
+    backupBox.innerHTML='<span class="backup-dot" aria-hidden="true"></span><span class="backup-meta">Auto-backup daily</span><span class="backup-sep" aria-hidden="true">·</span><button type="button" class="secondary backup-btn backup-dl">Download</button>';
     const railEnd=rail.querySelector('.rail-end');
     if(railEnd)railEnd.prepend(backupBox);else rail.append(backupBox);
     const meta=backupBox.querySelector('.backup-meta');
     const dlBtn=backupBox.querySelector('.backup-dl');
-    const fmtSize=b=>b<1024?b+' B':(b/1024).toFixed(1)+' KB';
-    const fmtTime=iso=>{
-      try{
-        return new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kathmandu',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}).format(new Date(iso));
-      }catch{return iso;}
+    const fmtAgo=iso=>{
+      const ms=Date.now()-Date.parse(iso);
+      if(!Number.isFinite(ms)||ms<0)return 'just now';
+      const mins=Math.floor(ms/60000);
+      if(mins<2)return 'just now';
+      if(mins<60)return mins+'m ago';
+      const hrs=Math.floor(mins/60);
+      if(hrs<24)return hrs+(hrs===1?' hr ago':' hrs ago');
+      const days=Math.floor(hrs/24);
+      return days+(days===1?' day ago':' days ago');
     };
     const renderBackup=b=>{
-      if(!b){meta.textContent='Auto-saved nightly (12 AM NPT)';return;}
-      meta.textContent=`${fmtTime(b.createdAt)} · ${b.rowCount} jobs · ${fmtSize(b.sizeBytes)}`;
+      meta.textContent=b?'Backed up '+fmtAgo(b.createdAt):'Auto-backup daily';
     };
     const loadBackup=async()=>{
       if(!window.workshopCloud?.backupStatus)return;
