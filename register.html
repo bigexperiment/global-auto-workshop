@@ -2188,11 +2188,15 @@ function renderParties(){
       const t=partyTotals(p);
       const item=make('button',undefined,'party-item'+(p.id===activePartyId?' active':''));
       item.type='button';
-      const info=make('div',undefined,'party-item-info');
-      info.append(make('strong',p.name),make('span',p.phone||'No contact number','sub'));
-      const bal=make('div',undefined,'party-item-bal '+(t.balance>0?'due':'clear'));
-      bal.textContent=t.balance===0?'Paid':currency(t.balance);
-      item.append(info,bal);
+      const nameEl=make('strong',p.name,'party-item-name');
+      const statusText=t.balance>0
+        ?'To pay Rs '+fmt.format(t.balance/100)
+        :t.balance<0
+          ?'Advance Rs '+fmt.format(Math.abs(t.balance)/100)
+          :'Settled';
+      const statusCls=t.balance>0?'due':t.balance<0?'advance':'clear';
+      const bal=make('span',statusText,'party-item-bal '+statusCls);
+      item.append(nameEl,bal);
       item.onclick=()=>{activePartyId=p.id;renderParties();};
       listWrap.append(item);
     }
