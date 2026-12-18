@@ -384,7 +384,7 @@ async function handleApi(request, env, ctx, url) {
       const staff = text(body.staff);
       if (!staff || staff.length > 40 || !/[\p{L}\p{N}]/u.test(staff)) return result('Enter a staff name', 400);
       const session = randomUUID();
-      const value = [Date.now() + 30 * 24 * 60 * 60 * 1000, session, Buffer.from(staff).toString('base64url')].join('.');
+      const value = [Date.now() + 180 * 24 * 60 * 60 * 1000, session, Buffer.from(staff).toString('base64url')].join('.');
       ctx.waitUntil(logAccess(env, eventFor({ staff, session }, 'Signed in')));
       return Response.json({ token: value + '.' + signature(value, password, secret) }, { headers });
     }

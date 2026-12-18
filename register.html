@@ -1966,11 +1966,14 @@ function partyPdf(party,logo){
     running+=dr-cr;totalDr+=dr;totalCr+=cr;
     ctx.font='23px sans-serif';
     const lines=wrap(entry.particulars,columns[2]-columns[1]-28);
-    const need=lines.length*29+18;
+    ctx.font='20px sans-serif';
+    const dateLines=wrap(entry.date?display(entry.date,7):'—',columns[1]-columns[0]-28);
+    const rowLines=Math.max(lines.length,dateLines.length);
+    const need=rowLines*29+18;
     if(y+need>height-110)newPage();
     grid(need);
-    text(entry.date?display(entry.date,7):'—',left+14,y+29,{font:'20px sans-serif'});
-    lines.forEach((line,i)=>text(line,columns[1]+14,y+29+i*29));
+    dateLines.forEach((line,i)=>text(line,left+14,y+29+i*29,{font:'20px sans-serif'}));
+    lines.forEach((line,i)=>text(line,columns[1]+14,y+29+i*29,{font:'23px sans-serif'}));
     text(money2(dr),columns[3]-14,y+29,{align:'right'});
     text(money2(cr),columns[4]-14,y+29,{align:'right'});
     text(currencyFormat.format(running/100),right-14,y+29,{align:'right'});
