@@ -1802,6 +1802,9 @@ function switchView(target){
   $('cards').hidden=!people;
   document.querySelector('.work-overview').hidden=isParties;
   document.querySelector('.workspace').hidden=isParties;
+  document.querySelector('.hero-actions').hidden=isParties;
+  const statsStrip=document.querySelector('.stats');
+  if(statsStrip)statsStrip.hidden=isParties;
   $('party-view').hidden=!isParties;
   if(isParties)renderParties();
   else refresh();
