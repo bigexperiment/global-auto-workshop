@@ -692,17 +692,20 @@ function receivedByField(form,initialValue){
   const hidden=make('input');
   hidden.type='hidden';hidden.name='receiver';
   form.append(hidden);
+  let visible=true;
   const sync=()=>{
     const isOther=select.value==='__other__';
-    other.parentElement.hidden=!isOther;
-    other.required=isOther;
+    select.parentElement.hidden=!visible;
+    select.required=visible;
+    other.parentElement.hidden=!visible||!isOther;
+    other.required=visible&&isOther;
     hidden.value=isOther?other.value.trim():select.value;
   };
   select.addEventListener('change',()=>{sync();if(select.value==='__other__')other.focus();});
   other.addEventListener('input',sync);
   sync();
   form.addEventListener('submit',()=>{sync();if(hidden.value)staffApi?.recordStaffUse(hidden.value);});
-  return {input:hidden,options:select};
+  return {input:select,options:other.parentElement,setVisible:show=>{visible=Boolean(show);sync();}};
 }
 function paymentEntry(amount,method,note,receiver,at){
   return {amount,method,note,receiver,at};
@@ -771,8 +774,7 @@ function paymentFields(form,row){
     const hasPayment=partial||(status.value==='paid'&&price?.total!==0);
     method.parentElement.hidden=!hasPayment;
     method.required=hasPayment;
-    receiver.input.parentElement.hidden=receiver.options.hidden=!hasPayment;
-    receiver.input.required=hasPayment;
+    receiver.setVisible(hasPayment);
     paidAt.root.hidden=!hasPayment;
     paidAt.date.input.disabled=paidAt.clock.disabled=!hasPayment;
     paidAt.date.input.required=paidAt.clock.required=hasPayment;
