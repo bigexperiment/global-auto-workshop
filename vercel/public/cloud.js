@@ -203,18 +203,9 @@
         }
       });
     },
-    async track(action,target){
-      try{
-        const response=await request('POST',{action,target},{},'?activity=access');
-        if(!response.ok)throw new Error();
-      }catch{showStatus('Could not record this activity.',true);}
-    },
-    async activity(scope,cursor){
-      const query=new URLSearchParams({activity:scope});
-      if(cursor)query.set('cursor',cursor);
-      const response=await request('GET',undefined,{},'?'+query);
-      if(!response.ok)throw new Error(response.status===401?'Sign in again to see activity.':'Could not load activity.');
-      return response.json();
+    track(){},
+    async activity(){
+      return {items:[],cursor:null};
     },
     async save(data,confirmation){
       const response=await request('PUT',confirmation?{...data,confirmation}:data,{'X-Workshop-Revision':etag});

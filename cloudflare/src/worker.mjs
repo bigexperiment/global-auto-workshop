@@ -386,7 +386,6 @@ async function handleApi(request, env, ctx, url) {
       if (!staff || staff.length > 40 || !/[\p{L}\p{N}]/u.test(staff)) return result('Enter a staff name', 400);
       const session = randomUUID();
       const value = [Date.now() + 180 * 24 * 60 * 60 * 1000, session, Buffer.from(staff).toString('base64url')].join('.');
-      ctx.waitUntil(logAccess(env, eventFor({ staff, session }, 'Signed in')));
       return Response.json({ token: value + '.' + signature(value, password, secret) }, { headers });
     }
 
@@ -401,20 +400,14 @@ async function handleApi(request, env, ctx, url) {
     if (backupMode) return await handleBackup(request, env, backupMode);
 
     if (url.searchParams.has('activity')) {
-      if (request.method === 'GET') return await activity(url, env);
-      if (request.method === 'POST') {
-        const body = await request.json().catch(() => null);
-        if (!recordActions.has(body?.action)) return result('Invalid activity', 400);
-        ctx.waitUntil(logAccess(env, eventFor(session, body.action, text(body.target))));
-        return new Response(null, { status: 204, headers });
-      }
+      if (request.method === 'GET') return Response.json({ items: [], cursor: null }, { headers });
+      if (request.method === 'POST') return new Response(null, { status: 204, headers });
       return result('Method not allowed', 405);
     }
 
     if (request.method === 'GET') {
       const state = await readState(env);
       if (!state) return result('Workbook import required', 404);
-      ctx.waitUntil(logAccess(env, eventFor(session, 'Opened register')));
       const { rows, customers, parties = [] } = state.data;
       return Response.json({ rows, customers, parties, staff: session.staff }, { headers: { ...headers, 'X-Workshop-Revision': state.revision } });
     }
@@ -435,12 +428,11 @@ async function handleApi(request, env, ctx, url) {
       }
       const { rows, customers } = value;
       const parties = value.parties !== undefined ? value.parties : (current.data.parties || []);
-      const audit = [...changes(current.data, value, session), ...(current.data.audit || [])].slice(0, 500);
       const archive = archivedRecords(current.data, value, session).slice(0, 100);
       const nextRevision = randomUUID();
       const updated = await env.DB.prepare(
         'UPDATE workshop_state SET data = ?, revision = ?, updated_at = ? WHERE id = 1 AND revision = ?'
-      ).bind(JSON.stringify({ rows, customers, parties, audit, archive }), nextRevision, new Date().toISOString(), ifMatch).run();
+      ).bind(JSON.stringify({ rows, customers, parties, audit: [], archive }), nextRevision, new Date().toISOString(), ifMatch).run();
       if (!updated.meta?.changes) return result('The register changed', 412);
       const events = alertEvents(current.data, { ...value, parties }, session.staff);
       if (events.length) ctx.waitUntil(sendStaffAlerts(events, env, url.origin).catch(err => console.error('Workshop alert dispatch failed:', err?.name)));

@@ -31,8 +31,7 @@ All data lives in Cloudflare D1 (`global-auto-workshop-db`):
    - Uses `INSERT OR REPLACE` on `id = 1` so **each fresh backup automatically replaces the previous one**, keeping storage tiny (~5–30 KB).
 3. **`push_devices`**
    - Stores subscribed browser/PWA Web Push endpoints (`endpoint_hash`, `subscription`, `updated_at`). Expired subscriptions (`404`/`410`) are pruned automatically.
-4. **`activity_log`**
-   - Stores sign-in and access events (`id`, `created_at`, `payload`).
+*(Note: Activity/access logging is disabled to keep the app fast and D1 writes minimal.)*
 
 ---
 
