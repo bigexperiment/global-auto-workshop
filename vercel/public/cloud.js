@@ -68,11 +68,14 @@
   label.setAttribute('role','status');
   const signOut=document.createElement('button');
   signOut.className='secondary';signOut.type='button';signOut.textContent='Sign out';
+  const refreshBtn=document.createElement('button');
+  refreshBtn.className='secondary refresh-btn';refreshBtn.type='button';refreshBtn.textContent='↻ Refresh';
+  refreshBtn.title='Refresh latest data';
   const identity=document.createElement('span');
   identity.className='staff-identity';
   const switchStaff=document.createElement('button');
   switchStaff.className='secondary';switchStaff.type='button';switchStaff.textContent='Switch staff';
-  indicator.append(identity,label,switchStaff,signOut);
+  indicator.append(identity,label,switchStaff,refreshBtn,signOut);
   function showStatus(text,error=false){
     label.textContent=text;
     label.classList.toggle('save-error',error);
@@ -91,6 +94,15 @@
   }
   signOut.onclick=()=>returnToSignIn(false);
   switchStaff.onclick=()=>returnToSignIn(true);
+  let reloadHandler=null;
+  refreshBtn.onclick=async()=>{
+    if(!reloadHandler||refreshBtn.disabled)return;
+    refreshBtn.disabled=true;
+    const prev=refreshBtn.textContent;
+    refreshBtn.textContent='↻ …';
+    try{await reloadHandler();}
+    finally{refreshBtn.disabled=false;refreshBtn.textContent=prev;}
+  };
   async function request(method='GET',body,headers={},query=''){
     if(navigator.onLine===false)throw new Error('Reconnect to the internet to access the register.');
     try{return await fetch('/api/workshop'+query,{
@@ -106,6 +118,9 @@
   window.workshopCloud={
     showStatus,
     staffName:()=>identity.textContent,
+    async reload(){
+      if(reloadHandler)await reloadHandler();
+    },
     async pushKey(){
       const response=await request('GET',undefined,{},'?notification=test');
       if(!response.ok)throw new Error('Could not prepare the notification test.');
@@ -150,6 +165,14 @@
         finally{showLoading(false);}
       }
       retry.addEventListener('click',resumeSession);
+      reloadHandler=async()=>{
+        if(!token)return;
+        showStatus('Refreshing…');
+        try{
+          await load(false);
+          showStatus('Up to date');
+        }catch(e){showStatus(e.message||'Could not refresh',true);}
+      };
       if(token)void resumeSession();
       else showLoading(false);
       form.addEventListener('submit',async event=>{
