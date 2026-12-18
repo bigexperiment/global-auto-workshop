@@ -2038,6 +2038,63 @@ async function downloadPartyPdf(party){
   showToast('PDF download started');
 }
 
+function partyStatement(party){
+  const entries=party.entries||[];
+  const totals=partyTotals(party);
+  const content=document.createDocumentFragment();
+  const controls=make('div',undefined,'actions');
+  const feedback=make('p',undefined,'ledger-feedback');
+  feedback.setAttribute('role','status');
+  const brand=documentBrand();
+  const lines=[
+    business,'SUPPLIER LEDGER STATEMENT',party.name,
+    ...[party.phone&&'Contact: '+party.phone,party.pan&&'PAN: '+party.pan].filter(Boolean),
+    '','Total billed (Dr): '+currency(totals.debit),'Total paid (Cr): '+currency(totals.credit),'Balance payable: '+currency(totals.balance),''
+  ];
+  let running=0;
+  for(const e of entries){
+    running+=(e.debit||0)-(e.credit||0);
+    const parts=[e.date?display(e.date,7):'Date unavailable',e.particulars];
+    if(e.debit)parts.push('Dr '+currency(e.debit));
+    if(e.credit)parts.push('Cr '+currency(e.credit));
+    parts.push('Bal '+currency(running));
+    lines.push(parts.join(' · '));
+  }
+  controls.append(
+    action('Download PDF',()=>downloadPartyPdf(party),true,downloadIcon),
+    action('Copy statement',()=>copyStatement(lines,feedback),false,copyIcon)
+  );
+  const header=make('div',undefined,'statement-header');
+  header.append(brand,make('h3',party.name));
+  const meta=[party.phone&&'Contact: '+party.phone,party.pan&&'PAN: '+party.pan].filter(Boolean).join(' · ');
+  if(meta)header.append(make('p',meta));
+  const metrics=make('div',undefined,'ledger-grid');
+  for(const [label,value,style] of [
+    ['Total billed (Dr)',currency(totals.debit),''],
+    ['Total paid (Cr)',currency(totals.credit),' received'],
+    ['Balance payable',currency(totals.balance),' balance']
+  ]){
+    const stat=make('div',undefined,'ledger-value'+style);
+    stat.append(make('span',label),make('strong',value));
+    metrics.append(stat);
+  }
+  content.append(controls,feedback,header,metrics);
+  const list=make('ol',undefined,'timeline');
+  let run=0;
+  const ordered=entries.map((e,idx)=>{run+=(e.debit||0)-(e.credit||0);return {...e,running:run,idx};}).reverse();
+  for(const e of ordered){
+    const li=make('li'),ev=make('article',undefined,'event ledger-entry');
+    const left=make('div'),right=make('div',undefined,'entry-money');
+    left.append(make('p',e.date?display(e.date,7):'Date unavailable'),make('h4',e.particulars));
+    if(e.debit)right.append(make('span','Debit','pill due'),make('p',currency(e.debit)));
+    if(e.credit)right.append(make('span','Credit','pill cash'),make('p',currency(e.credit)));
+    right.append(make('p','Bal '+currency(e.running)));
+    ev.append(left,right);li.append(ev);list.append(li);
+  }
+  content.append(make('h3','Ledger activity · '+entries.length),entries.length?list:make('p','No entries yet.','sub'));
+  showDrawer('Party ledger','Supplier statement',content);
+}
+
 function closeAgMenu(){
   document.querySelector('.ag-floating-menu')?.remove();
 }
@@ -2185,7 +2242,7 @@ function renderParties(){
       },()=>$('drawer').close(),{bulkDelete:true,onSaved:()=>{$('drawer').close();renderParties();},toast:'Supplier deleted'});
     });
     delPartyBtn.classList.add('danger-outline');
-    hdrActions.append(addRowBtn,action('Download PDF',()=>downloadPartyPdf(activeParty),false,downloadIcon),delPartyBtn);
+    hdrActions.append(addRowBtn,action('Statement / PDF',()=>partyStatement(activeParty),false,downloadIcon),delPartyBtn);
     hdr.append(titleBox,hdrActions);
     gridPanel.append(hdr);
 

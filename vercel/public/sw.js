@@ -1,5 +1,5 @@
-const cacheName='global-auto-22e4519c0b34';
-const shell=["/","/register.js?v=22e4519c0b34","/pwa.js?v=22e4519c0b34","/register.css?v=22e4519c0b34","/cloud.js?v=22e4519c0b34","/manifest.webmanifest","/icons/app-180.png","/icons/app-192.png","/icons/app-512.png","/icons/global-auto-logo.png","/payment/fonepay-qr.png?v=22e4519c0b34"];
+const cacheName='global-auto-fbd40a26a9b9';
+const shell=["/","/register.js?v=fbd40a26a9b9","/pwa.js?v=fbd40a26a9b9","/register.css?v=fbd40a26a9b9","/cloud.js?v=fbd40a26a9b9","/manifest.webmanifest","/icons/app-180.png","/icons/app-192.png","/icons/app-512.png","/icons/global-auto-logo.png","/payment/fonepay-qr.png?v=fbd40a26a9b9"];
 const versionedAssets=new Set(shell.filter(path=>path!=='/'));
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(shell.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting()));
