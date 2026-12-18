@@ -2962,3 +2962,14 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   border-top: 1px solid var(--edge);
   background: #fafafa;
 }
+
+/* Minimal footer credit */
+.app-footer {
+  margin-top: 18px;
+  padding: 10px 0 4px;
+  text-align: center;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  border-top: 1px solid var(--edge);
+}
