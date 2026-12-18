@@ -199,6 +199,7 @@ function validParties(parties) {
   return Array.isArray(parties) && parties.every(p =>
     p && typeof p.id === 'string' && typeof p.name === 'string' && p.name.length <= 120 &&
     (p.phone === undefined || typeof p.phone === 'string' && p.phone.length <= 40) &&
+    (p.pan === undefined || typeof p.pan === 'string' && p.pan.length <= 32) &&
     Array.isArray(p.entries) && p.entries.every(e =>
       e && typeof e.id === 'string' &&
       (e.date === undefined || typeof e.date === 'string' && e.date.length <= 20) &&

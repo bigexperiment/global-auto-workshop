@@ -254,7 +254,6 @@ function customerEditor(person,onCreated,back){
   let vehicleSequence=0;
   editor('Customers',person?'Edit customer':'Add customer',person?'Update customer':'Add customer',form=>{
     field(form,'Customer name','name',{value:person?.name,required:true});
-    field(form,'Email','email',{type:'email',value:person?.email||''});
     field(form,'Primary phone','phone',{type:'tel',value:person?.phone||person?.phones[0]||''});
     const vehicleGroup=make('fieldset',undefined,'vehicle-editor');
     vehicleGroup.append(make('legend','Vehicles'));
@@ -288,10 +287,10 @@ function customerEditor(person,onCreated,back){
         person.replacedPhones.add(compact(previous));
       }
       person.replacedPhones?.delete(compact(phone));
-      Object.assign(person,{name,phone,email,extraVehicles});
+      Object.assign(person,{name,phone,extraVehicles});
       person.rows.forEach(row=>reassign(row,person));
     }else{
-      person={id:window.workshopCloud?'customer:'+crypto.randomUUID():'session:'+nextCustomer++,name,phone,email,extraVehicles};
+      person={id:window.workshopCloud?'customer:'+crypto.randomUUID():'session:'+nextCustomer++,name,phone,extraVehicles};
       profiles.set(person.id,person);
     }
     updateDirectory();refresh();
@@ -1852,13 +1851,15 @@ function openPartyEditor(existing){
   editor('Party ledger',existing?'Edit supplier':'Add supplier',existing?'Save supplier':'Add supplier',form=>{
     field(form,'Supplier / Party name','name',{required:true,value:existing?.name||''});
     field(form,'Contact number','phone',{type:'tel',value:existing?.phone||''});
+    field(form,'PAN number (optional)','pan',{value:existing?.pan||''});
   },data=>{
     if(!data.name)return 'Enter the supplier name.';
     if(existing){
       existing.name=data.name;
       existing.phone=data.phone||'';
+      existing.pan=data.pan||'';
     }else{
-      const created={id:'p-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),name:data.name,phone:data.phone||'',entries:[]};
+      const created={id:'p-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),name:data.name,phone:data.phone||'',pan:data.pan||'',entries:[]};
       parties.push(created);
       activePartyId=created.id;
     }
@@ -1953,7 +1954,8 @@ function partyPdf(party,logo){
     y=hasLogo?202:179;
     ctx.font='600 24px sans-serif';
     for(const line of wrap(party.name,right-left)){text(line,left,y,{font:'600 24px sans-serif'});y+=32;}
-    if(party.phone){text('Contact: '+party.phone,left,y,{font:'21px sans-serif'});y+=30;}
+    const subInfo=[party.phone&&'Contact: '+party.phone,party.pan&&'PAN: '+party.pan].filter(Boolean).join('  ·  ');
+    if(subInfo){text(subInfo,left,y,{font:'21px sans-serif'});y+=30;}
     y+=24;
     rule(left,y,right,y);
     grid(46,'#eef2f5');
@@ -2047,11 +2049,15 @@ function openAgRowMenu(triggerBtn,activeParty,entry,idx){
   insertOpt.onclick=()=>{closeAgMenu();openPartyRowEditor(activeParty,undefined,idx);};
   const delOpt=make('button','Delete row','danger');
   delOpt.type='button';
-  delOpt.onclick=async()=>{
+  delOpt.onclick=()=>{
     closeAgMenu();
-    if(!window.confirm('Delete row "'+entry.particulars+'"?'))return;
-    activeParty.entries.splice(idx,1);
-    await savePartiesToCloud('Row deleted');
+    editor('Delete row','Confirm deletion','Confirm password',form=>{
+      form.append(make('p','Delete row "'+entry.particulars+'" from '+activeParty.name+'?'));
+      const pw=field(form,'Enter workshop password to confirm','confirmPassword',{type:'password',required:true});
+      pw.autocomplete='current-password';
+    },()=>{
+      activeParty.entries.splice(idx,1);
+    },()=>$('drawer').close(),{bulkDelete:true,onSaved:()=>{$('drawer').close();renderParties();},toast:'Row deleted'});
   };
   pop.append(editOpt,insertOpt,delOpt);
   document.body.append(pop);
@@ -2102,7 +2108,7 @@ function renderParties(){
   const listHead=make('div',undefined,'party-list-head');
   const searchInp=make('input');
   searchInp.type='search';
-  searchInp.placeholder='Search supplier or phone…';
+  searchInp.placeholder='Search supplier, phone or PAN…';
   searchInp.value=partySearch;
   searchInp.oninput=()=>{partySearch=searchInp.value;renderParties();};
   const addPartyBtn=action('Add party',()=>openPartyEditor(),true,plus);
@@ -2110,7 +2116,7 @@ function renderParties(){
   sidebar.append(listHead);
 
   const q=partySearch.trim().toLowerCase();
-  const visibleParties=parties.filter(p=>!q||(p.name||'').toLowerCase().includes(q)||(p.phone||'').toLowerCase().includes(q));
+  const visibleParties=parties.filter(p=>!q||(p.name||'').toLowerCase().includes(q)||(p.phone||'').toLowerCase().includes(q)||(p.pan||'').toLowerCase().includes(q));
   if(activePartyId&&!parties.some(p=>p.id===activePartyId))activePartyId='';
   if(!activePartyId&&visibleParties.length)activePartyId=visibleParties[0].id;
 
@@ -2147,10 +2153,17 @@ function renderParties(){
     const nameRow=make('div',undefined,'party-name-row');
     nameRow.append(make('h2',activeParty.name),penButton('Edit supplier',()=>openPartyEditor(activeParty)));
     titleBox.append(nameRow);
-    if(activeParty.phone){
-      const tel=make('a',activeParty.phone,'party-phone');
-      tel.href='tel:'+activeParty.phone.replace(/\s+/g,'');
-      titleBox.append(tel);
+    if(activeParty.phone||activeParty.pan){
+      const metaRow=make('div',undefined,'party-meta-row');
+      if(activeParty.phone){
+        const tel=make('a',activeParty.phone,'party-phone');
+        tel.href='tel:'+activeParty.phone.replace(/\s+/g,'');
+        metaRow.append(tel);
+      }
+      if(activeParty.pan){
+        metaRow.append(make('span',(activeParty.phone?' · ':'')+'PAN: '+activeParty.pan,'sub'));
+      }
+      titleBox.append(metaRow);
     }else{
       titleBox.append(make('span','No contact number','sub'));
     }
@@ -2262,7 +2275,7 @@ function snapshot(){
   return {
     rows:rows.map(({v,i,customerId,amounts,payments,odometer})=>({v,i,customerId,amounts,payments,odometer})),
     customers:[...profiles.values()].map(({id,name,email,phone,extraPhones,extraVehicles,replacedPhones})=>({id,name,email,phone,extraPhones,extraVehicles,replacedPhones:[...(replacedPhones||[])]})),
-    parties:parties.map(({id,name,phone,entries})=>({id,name,phone:phone||'',entries:(entries||[]).map(({id:eid,date,particulars,debit,credit})=>({id:eid,date:date||'',particulars:particulars||'',debit:debit||0,credit:credit||0}))}))
+    parties:parties.map(({id,name,phone,pan,entries})=>({id,name,phone:phone||'',pan:pan||'',entries:(entries||[]).map(({id:eid,date,particulars,debit,credit})=>({id:eid,date:date||'',particulars:particulars||'',debit:debit||0,credit:credit||0}))}))
   };
 }
 function loadSnapshot(state){

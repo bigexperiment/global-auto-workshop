@@ -129,7 +129,7 @@ function buildCustomerRows(state) {
 function buildPartyRows(state) {
   const parties = Array.isArray(state?.parties) ? state.parties : [];
   const sorted = [...parties].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'en', { sensitivity: 'base' }));
-  const out = [['Supplier / Party', 'Contact No.', 'Date (BS)', 'Date (AD)', 'Particulars', 'Debit (Dr)', 'Credit (Cr)', 'Running Balance']];
+  const out = [['Supplier / Party', 'Contact No.', 'PAN No.', 'Date (BS)', 'Date (AD)', 'Particulars', 'Debit (Dr)', 'Credit (Cr)', 'Running Balance']];
   let gDr = 0, gCr = 0;
 
   for (const p of sorted) {
@@ -140,17 +140,17 @@ function buildPartyRows(state) {
       const cr = Number.isSafeInteger(e.credit) ? e.credit : 0;
       running += dr - cr; pDr += dr; pCr += cr;
       out.push([
-        p.name || '', p.phone || '', adToBsDisplay(e.date || ''), e.date || '',
+        p.name || '', p.phone || '', p.pan || '', adToBsDisplay(e.date || ''), e.date || '',
         e.particulars || '', dr ? dr / 100 : '', cr ? cr / 100 : '', running / 100
       ]);
     }
     out.push([
-      `${p.name} — TOTAL`, p.phone || '', '', '', `${entries.length} entry(s)`,
+      `${p.name} — TOTAL`, p.phone || '', p.pan || '', '', '', `${entries.length} entry(s)`,
       pDr / 100, pCr / 100, (pDr - pCr) / 100
     ]);
     gDr += pDr; gCr += pCr;
   }
-  out.push(['ALL SUPPLIERS TOTAL', '', '', '', `${parties.length} supplier(s)`, gDr / 100, gCr / 100, (gDr - gCr) / 100]);
+  out.push(['ALL SUPPLIERS TOTAL', '', '', '', '', `${parties.length} supplier(s)`, gDr / 100, gCr / 100, (gDr - gCr) / 100]);
   return out;
 }
 
