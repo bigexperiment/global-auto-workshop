@@ -3075,3 +3075,58 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   transition: opacity 150ms ease, transform 150ms ease;
   white-space: nowrap;
 }
+
+/* Compact hero action strip (heading/subtitle/stats removed; counts live on tabs) */
+.content > .hero {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  justify-content: flex-end !important;
+}
+.content > .hero[hidden] {
+  display: none !important;
+}
+.stats {
+  display: none !important;
+}
+.nav .tab-count {
+  font-size: 0.85em;
+  font-weight: 600;
+  opacity: 0.78;
+  margin-left: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.nav button[aria-selected="true"] .tab-count {
+  opacity: 0.95;
+}
+
+/* Loading spinner inside save/action buttons */
+button.is-loading {
+  opacity: 0.85 !important;
+  cursor: wait !important;
+}
+.btn-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: workshopSpin 0.65s linear infinite;
+  vertical-align: -2px;
+  flex: none;
+}
+@keyframes workshopSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Red error toast */
+.workshop-toast.is-error {
+  background: #b91c1c !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 28px rgba(185, 28, 28, 0.32) !important;
+}

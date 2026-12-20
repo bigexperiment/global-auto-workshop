@@ -181,7 +181,7 @@ const icons={list:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 
 document.querySelectorAll('[data-icon]').forEach(node=>{node.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[node.dataset.icon]+'</svg>';});
 const $=id=>document.getElementById(id);
 const business='GLOBAL AUTO ENGINEERING WORKS PVT LTD';
-const fonepayQR='/payment/fonepay-qr.png?v=191a0e283f53';
+const fonepayQR='/payment/fonepay-qr.png?v=88ff2594bbb5';
 const fonepayMatrix=["11111110110010000010000100010110000101011101100001001001001111111","10000010110001101010011001010001110011111010110101011100101000001","10111010100111010111110000001001111000100111110011010010101011101","10111010001011100000100100100011100100000010110111000011001011101","10111010011011101011010111101111111001111101110101011100101011101","10000010110010001100010110000110001011111001001100101110001000001","11111110101010101010101010101010101010101010101010101010101111111","00000000100111101101011011110110001000101010001100010011000000000","00111010111101010001011100010111111001000001111011000110111100111","00101000100001101000000000010010011010010100110000000010000111011","10111110110100111011011101101000101110100001101011111111000111010","00110000001111001001100011110001110100010101100101101010000110000","01001010011011110100100010111010000110101000011010110000001111111","11000000000111010000010011100100010110011100010111110011010001001","10011010010100101011100010111000111101010111001110010101111100010","10001101101100000010110111011000010101000001110100001011010100011","11011111000001001110010110011101001000000000000010010010100011110","00100100011001110001101111111001000101111101010000001010000110000","00110111111010111000010000100110111001100110000011110101101110011","11110001100000111011100101001011111110001110110001001011110100010","01000110010000100001000001111101010111001011011110110011110011110","10101000000011011010011100001010000111111000010001000010010010001","11000111110101110000100111010011011001010010001100110101001010010","11011100010001010010011011100100001001100011000101011111011001001","10101011110111111100101000110101011011010110000010100001100110010","01111000100110111111100000111101101011111101000010000010010100101","11110110010010011100100101111001011110100100001011110100010011010","01101100100000100111001001001110111110000111110011001110110101010","00000110111011110000101111111011101110011110011100110111110010010","10100001011110010000110100011111010101100100010000000010010100111","01001111100101001001100111110111111110101000001101110101111111100","00101000101011100010100110100110001010101111100100000000100011001","01011010110001111111010100010010101000001100000011110111101010101","01001000111101000101010101001110001010100100110010000010100010010","00011111101101000110100101110111111101111100001011110101111110000","11110000101111111100011000110111001101100101000001001011001010011","01001011100010111001101100101110101001101111010111110010100101110","00011100111111100000001001101111111010001111110011010110100011011","00100110001001100000110101111000000000111010001000010011110011010","10100101001001001101010001111111110101111001010101011101001010010","11010110100010111010001101000001011101110111011011100100001101101","11000100111101001111110001100010100111010001000001010110001010001","10010111000100111110101101010001101011100011010110001110100000010","11011100010011001011000111001000011011011100000010010011011110010","01010111111010101000110110110101010000011111000111100010010101111","11110001011101110010011101100001011101011001000110011110010011001","10111011100111101111101001001100011010110000010001110010010100110","01000001011101100011011111100101011111111101110010110110101110010","00111011100000111110010011010100011101010100000111100101010001110","11001100010100011100001011011101010101110101010011000011101111101","11011011100011110010001100100110110000010001001100100101110010110","11001001111010010001000010000000111100101001100101001101001001010","00110010010111011100011011101011101110011110011010110000010010110","01010001000110001000000100101000101110111010110110011101110110001","00110110011110101001000111110111101011001000001111110010010000000","10010001111010100101000110111011001100011011110100001011101100000","01101010001111111011011110010111111000111100001011010010111111110","00000000100110110010111100000110001110110100110000001010100011001","11111110001001000111010010010110101011000010001011010101101011110","10000010000101111010100011100010001001111010101100001010100010000","10111010100111001001001010011011111100010111011011010110111111110","10111010100100101110110000100011010110101100001000010011000110010","10111010110011000110101001000110011010101100010011100101010110110","10000010001111100010110001001101000101010001110001101110000111010","11111110011100111001011100011001100010110110000111110100010010000"];
 const companyLogo=window.workshopCloud?'/icons/global-auto-logo.png':'';
 const brandMark='<path d="M12 2.7 20.1 7.4v9.2L12 21.3l-8.1-4.7V7.4z"/><path d="M7.5 15.5v-4l4.5-2.6 4.5 2.6v4l-2-1.2v-1.8L12 11l-2.5 1.5v1.8z"/><path d="M12 3v3m-8 1.5 2.5 1.4m13.5-1.4-2.5 1.4M4 16.6l2.5-1.4m13.5 1.4-2.5-1.4M12 21v-3"/>';
@@ -204,11 +204,6 @@ searchTitle.textContent='Search work orders';
 document.querySelector('.searchline').before(searchTitle);
 $('query').setAttribute('aria-label','Search work orders');
 $('query').placeholder='JCN, customer, vehicle or work';
-const artwork=document.createElement('span');
-artwork.className='hero-artwork';
-artwork.innerHTML='<svg viewBox="0 0 290 148" aria-hidden="true"><g transform="translate(75 81) rotate(-23)"><ellipse rx="35" ry="48"/><ellipse cx="8" rx="35" ry="48"/><ellipse cx="8" rx="29" ry="42"/><ellipse cx="8" rx="15" ry="23"/><ellipse cx="8" rx="7" ry="12"/><path d="M8-36v-4m0 76v4m-23-40h-4m54 0h4M-8-24l-3-4m34 52 3 4M-8 24l-3 4m34-52 3-4"/></g><path stroke-dasharray="4 6" d="m30 102 224-67"/><path d="M141 49q22-12 30 9l8 24q4 16-14 21l-8-24q-5-18-16-30zM161 43q22-12 30 9l8 24q4 16-14 21l-8-24q-5-18-16-30zM203 32q18-17 40-5l19 23 2 22-19 9-18-8-7-24-12-5zM219 31l18 5 13 18 3 18m-49-40-46-18m106 59 17 10"/><circle cx="158" cy="14" r="2"/><circle cx="281" cy="83" r="2"/></svg>';
-heroActions.before(artwork);
-document.querySelector('.work-overview').after(document.querySelector('.stats'));
 const normalized=value=>String(value??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim();
 const compact=value=>normalized(value).replace(/[^\p{L}\p{N}]/gu,'');
 const key=value=>normalized(value).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -284,9 +279,15 @@ function updateDirectory(){
   [...paymentNames].sort((a,b)=>a[1].localeCompare(b[1])).forEach(([value,name])=>payment.add(new Option(name,value)));
   payment.add(new Option('No payment recorded','__none'));
   payment.value=[...payment.options].some(option=>option.value===selected)?selected:'';
-  $('total').textContent=rows.length;
-  $('customer-count').textContent=customers.length;
-  $('vehicle-count').textContent=vals([...rows.map(row=>row.v[3]),...customers.flatMap(person=>person.vehicles)]).length;
+  if($('total'))$('total').textContent=rows.length;
+  if($('customer-count'))$('customer-count').textContent=customers.length;
+  if($('vehicle-count'))$('vehicle-count').textContent=vals([...rows.map(row=>row.v[3]),...customers.flatMap(person=>person.vehicles)]).length;
+  updateTabCounts();
+}
+function updateTabCounts(){
+  const jc=$('tab-jobs-count');if(jc)jc.textContent='('+rows.length+')';
+  const pc=$('tab-people-count');if(pc)pc.textContent='('+customers.length+')';
+  const ptc=$('tab-parties-count');if(ptc)ptc.textContent='('+parties.length+')';
 }
 const fmt=new Intl.NumberFormat('en',{maximumFractionDigits:2});
 const labels=['JCN','Customer','Phone','Vehicle','Work performed','Amount','Payment','Date'];
@@ -336,7 +337,7 @@ function field(form,label,name,{value='',type='text',required=false,options}={})
   return input;
 }
 let toastTimer;
-function showToast(text){
+function showToast(text,isError=false){
   const drawerEl=$('drawer');
   const host=drawerEl&&drawerEl.open?drawerEl:document.body;
   let node=document.querySelector('.workshop-toast');
@@ -347,14 +348,25 @@ function showToast(text){
     node.setAttribute('popover','manual');
   }
   if(node.parentElement!==host)host.append(node);
-  node.textContent='✓ '+text;
+  node.classList.toggle('is-error',Boolean(isError));
+  node.textContent=(isError?'✕ ':'✓ ')+text;
   try{if(typeof node.showPopover==='function'){node.hidePopover?.();node.showPopover();}}catch{}
   node.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>{
     node.classList.remove('show');
     setTimeout(()=>{try{node.hidePopover?.();}catch{}},220);
-  },3400);
+  },isError?4800:3400);
+}
+function setButtonLoading(btn,loading,originalText){
+  if(!btn)return;
+  btn.disabled=loading;
+  btn.classList.toggle('is-loading',loading);
+  if(loading){
+    btn.innerHTML='<span class="btn-spinner" aria-hidden="true"></span> Saving…';
+  }else if(originalText!==undefined){
+    btn.textContent=originalText;
+  }
 }
 function editor(label,title,submitLabel,build,save,back,options={}){
   const form=make('form',undefined,'editor');
@@ -365,45 +377,54 @@ function editor(label,title,submitLabel,build,save,back,options={}){
   const controls=make('div',undefined,'actions');
   const submit=make('button',submitLabel,'primary');
   submit.type='submit';
-  controls.append(submit,action('Cancel',back||(()=>$('drawer').close())));
+  const cancelBtn=action('Cancel',back||(()=>$('drawer').close()));
+  controls.append(submit,cancelBtn);
   if(options.extraAction)controls.append(options.extraAction);
   form.append(error,controls);
   form.addEventListener('submit',async event=>{
     event.preventDefault();
     if(submit.disabled)return;
-    submit.disabled=true;
     const values=Object.fromEntries([...new FormData(form)].map(([name,value])=>[name,value.trim()]));
     const cloud=window.workshopCloud;
     const previous=cloud?snapshot():null;
+    if(options.confirm){
+      const prompt=options.confirm(values);
+      if(prompt&&!window.confirm(prompt))return;
+    }
+    setButtonLoading(submit,true);
+    cancelBtn.disabled=true;
+    if(options.extraAction)options.extraAction.disabled=true;
+    error.textContent='';
     try{
-      if(options.confirm){
-        const prompt=options.confirm(values);
-        if(prompt&&!window.confirm(prompt))return;
+      const outcome=save(values);
+      if(typeof outcome==='string'&&outcome){
+        error.textContent=outcome;
+        return;
       }
-      error.textContent=save(values)||'';
-      if(cloud&&!error.textContent){
+      if(cloud){
         setCloudBusy(true);
         await cloud.save(snapshot(),options.bulkDelete?{bulkDelete:true,password:form.elements.confirmPassword.value}:undefined);
         cloud.showStatus('All changes saved');
       }
-      if(!error.textContent){
-        options.onSaved?.(values);
-        const msg=options.toast?(typeof options.toast==='function'?options.toast(values):options.toast):(title+' — saved');
-        showToast(msg);
-      }
+      if(typeof outcome==='function')outcome();
+      options.onSaved?.(values);
+      const msg=options.toast?(typeof options.toast==='function'?options.toast(values):options.toast):(title+' — saved');
+      showToast(msg);
     }catch(failure){
       if(!cloud)throw failure;
       loadSnapshot(previous);
       refresh();
-      if(options.bulkDelete){
-        form.elements.confirmPassword.value='';
-        error.textContent=failure.message;
-      }else $('drawer').close();
-      cloud.showStatus(failure.message,true);
+      if(options.bulkDelete&&form.elements.confirmPassword)form.elements.confirmPassword.value='';
+      const msg=failure?.message||'Could not save changes. Please try again.';
+      error.textContent=msg;
+      cloud.showStatus(msg,true);
+      showToast(msg,true);
     }finally{
       if(cloud)setCloudBusy(false);
-      submit.disabled=false;
-      if(options.bulkDelete&&error.textContent&&form.isConnected)form.elements.confirmPassword.focus();
+      setButtonLoading(submit,false,submitLabel);
+      cancelBtn.disabled=false;
+      if(options.extraAction)options.extraAction.disabled=false;
+      if(options.bulkDelete&&error.textContent&&form.isConnected)form.elements.confirmPassword?.focus();
     }
   });
   showDrawer(label,title,form);
@@ -462,8 +483,7 @@ function customerEditor(person,onCreated,back){
       profiles.set(person.id,person);
     }
     updateDirectory();refresh();
-    if(onCreated)onCreated(person);
-    else profile(person);
+    return ()=>onCreated?onCreated(person):profile(person);
   },back||(person?()=>profile(person):undefined));
 }
 function duplicateEditor(keep){
@@ -481,7 +501,8 @@ function duplicateEditor(keep){
     keep.payments=[...customerDirectPayments(keep),...customerDirectPayments(duplicate)];
     duplicate.rows.forEach(row=>reassign(row,keep));
     profiles.delete(source);
-    updateDirectory();refresh();profile(keep);
+    updateDirectory();refresh();
+    return ()=>profile(keep);
   },()=>profile(keep));
 }
 function related(a,b){
@@ -606,7 +627,8 @@ function workEditor(person){
     row.amounts=amounts;
     if(amounts.received>0)row.payments=[paymentEntry(amounts.received,data.method,data.payment,data.receiver,at)];
     rows.unshift(row);
-    updateDirectory();refresh();record(row);
+    updateDirectory();refresh();
+    return ()=>record(row);
   },person?()=>profile(person):undefined);
 }
 function nextWorkId(){
@@ -755,12 +777,13 @@ function bulkEditor(person){
     let id=nextWorkId();
     const imported=draft.entries.map(({v,amounts,payments})=>({...indexRow(v,id++,person.id),amounts,payments}));
     rows.unshift(...imported);
-    updateDirectory();refresh();profile(person);
+    updateDirectory();refresh();
+    return ()=>profile(person);
   },()=>profile(person));
 }
 function editWork(row){
   const original=row.v;
-  const amounts=amountsFor(row);
+  const amounts=rawAmountsFor(row);
   const gross=amounts.gross??amounts.total;
   let customerSearch;
   editor('Service records','Edit work','Save changes',form=>{
@@ -801,7 +824,8 @@ function editWork(row){
     Object.assign(row,indexRow(values,row.i,person.id,odometerValue));
     if(odometerValue===null)delete row.odometer;
     if(price)row.amounts={...price,received:amounts.received,status:paymentStatus(price.total,amounts.received)};
-    updateDirectory();refresh();record(row);
+    updateDirectory();refresh();
+    return ()=>record(row);
   },()=>record(row));
 }
 const currencyFormat=new Intl.NumberFormat('en',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -967,11 +991,12 @@ function paymentEditor(row){
     values[5]=String(amounts.total/100);values[6]=data.payment;
     Object.assign(row,indexRow(values,row.i,row.customerId),{amounts});
     if(amounts.received>0)row.payments=[paymentEntry(amounts.received,data.method,data.payment,data.receiver,at)];
-    updateDirectory();refresh();record(row);
+    updateDirectory();refresh();
+    return ()=>record(row);
   },()=>record(row));
 }
 function editDiscount(row){
-  const amounts=amountsFor(row);
+  const amounts=rawAmountsFor(row);
   const gross=amounts.gross??amounts.total;
   editor('Service records','Apply discount','Save discount',form=>{
     form.append(make('p','Price before discount · '+currency(gross),'wizard-note'));
@@ -995,7 +1020,8 @@ function editDiscount(row){
     values[5]=String(price.total/100);
     const status=paymentStatus(price.total,amounts.received);
     Object.assign(row,indexRow(values,row.i,row.customerId),{amounts:{...price,received:amounts.received,status}});
-    updateDirectory();refresh();record(row);
+    updateDirectory();refresh();
+    return ()=>record(row);
   },()=>record(row));
 }
 function recordPayment(row,back=()=>record(row)){
@@ -1025,7 +1051,8 @@ function customerPaymentForm(person,back=()=>profile(person)){
       id:'cp-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),
       amount:paid,method:data.method,note:data.note||'',receiver:data.receiver,at
     }];
-    updateDirectory();refresh();back();
+    updateDirectory();refresh();
+    return ()=>back();
   },back,{
     confirm:data=>{
       const paid=money(data.amount);
@@ -1043,6 +1070,7 @@ function editCustomerPayment(person,paymentIndex,back=()=>ledger(person)){
     if(!window.confirm('Delete this payment of '+currency(target.amount)+' from '+person.name+'?'))return;
     const cloud=window.workshopCloud;
     const previous=cloud?snapshot():null;
+    setButtonLoading(delBtn,true);
     try{
       person.payments=list.filter((_,i)=>i!==paymentIndex);
       updateDirectory();refresh();
@@ -1055,7 +1083,8 @@ function editCustomerPayment(person,paymentIndex,back=()=>ledger(person)){
       showToast('Payment deleted');
     }catch(failure){
       if(cloud){loadSnapshot(previous);refresh();cloud.showStatus(failure.message,true);}
-    }finally{if(cloud)setCloudBusy(false);}
+      showToast(failure?.message||'Could not delete payment',true);
+    }finally{if(cloud)setCloudBusy(false);setButtonLoading(delBtn,false,'Delete payment');}
   });
   delBtn.classList.add('danger-outline');
   editor(person.name,'Edit payment','Save changes',form=>{
@@ -1073,7 +1102,8 @@ function editCustomerPayment(person,paymentIndex,back=()=>ledger(person)){
     const updated=[...list];
     updated[paymentIndex]={...target,amount:paid,method:data.method,note:data.note||'',receiver:data.receiver,at};
     person.payments=updated;
-    updateDirectory();refresh();back();
+    updateDirectory();refresh();
+    return ()=>back();
   },back,{
     extraAction:delBtn,
     confirm:data=>{
@@ -1114,7 +1144,8 @@ function paymentForm(orders,back,person){
       row.amounts={...amounts,received,status:paymentStatus(amounts.total,received)};
       remaining-=applied;
     }
-    updateDirectory();refresh();back();
+    updateDirectory();refresh();
+    return ()=>back();
   },back,{
     confirm:data=>{
       const paid=money(data.amount);
@@ -1135,6 +1166,7 @@ function editPaymentEntry(row,paymentIndex,back=()=>record(row)){
     if(!window.confirm('Delete this payment of '+currency(target.amount)+'?'))return;
     const cloud=window.workshopCloud;
     const previous=cloud?snapshot():null;
+    setButtonLoading(delBtn,true);
     try{
       row.payments=history.filter((_,i)=>i!==paymentIndex);
       row.amounts={...amounts,received:otherReceived,status:paymentStatus(amounts.total,otherReceived)};
@@ -1148,7 +1180,8 @@ function editPaymentEntry(row,paymentIndex,back=()=>record(row)){
       showToast('Payment deleted');
     }catch(failure){
       if(cloud){loadSnapshot(previous);refresh();cloud.showStatus(failure.message,true);}
-    }finally{if(cloud)setCloudBusy(false);}
+      showToast(failure?.message||'Could not delete payment',true);
+    }finally{if(cloud)setCloudBusy(false);setButtonLoading(delBtn,false,'Delete payment');}
   });
   delBtn.classList.add('danger-outline');
   editor(row.v[0]?'JCN '+row.v[0]:'Payment','Edit payment','Save changes',form=>{
@@ -1169,7 +1202,8 @@ function editPaymentEntry(row,paymentIndex,back=()=>record(row)){
     const newReceived=otherReceived+paid;
     row.payments=updated;
     row.amounts={...amounts,received:newReceived,status:paymentStatus(amounts.total,newReceived)};
-    updateDirectory();refresh();back();
+    updateDirectory();refresh();
+    return ()=>back();
   },back,{
     extraAction:delBtn,
     confirm:data=>{
@@ -1752,6 +1786,25 @@ function profile(person){
     balance.append(make('h3',summaryTotals.balance>0?'Balance due':'Advance credit'),make('p',currency(Math.abs(summaryTotals.balance))));
     summary.append(balance);
   }
+  const directPayments=customerDirectPayments(person);
+  let directSection=null;
+  if(directPayments.length){
+    directSection=make('section',undefined,'payment-history');
+    const pList=make('ol',undefined,'activity-list');
+    const sorted=directPayments.map((payment,index)=>({payment,index}))
+      .sort((a,b)=>(b.payment.at||'').localeCompare(a.payment.at||'')||b.index-a.index);
+    for(const {payment,index} of sorted){
+      const item=make('li');
+      const head=make('div',undefined,'payment-item-head');
+      head.append(make('strong',currency(payment.amount)+' · '+(payment.method||'Method not recorded')),penButton('Edit payment',()=>editCustomerPayment(person,index,()=>profile(person))));
+      item.append(head);
+      if(payment.receiver)item.append(make('span','Received by '+payment.receiver));
+      if(payment.at)item.append(make('small',formatPaymentTime(payment.at)));
+      if(payment.note)item.append(make('span',payment.note));
+      pList.append(item);
+    }
+    directSection.append(make('h3','Payments recorded · '+directPayments.length),pList);
+  }
   const events=make('ol',undefined,'timeline');
   for(const row of person.rows){
     const li=make('li'),event=make('article',undefined,'event'),line=make('div',undefined,'event-line');
@@ -1759,7 +1812,9 @@ function profile(person){
     event.append(line,make('h4',row.v[4]||'Service entry'),make('p',[row.v[3],row.odometer!==undefined?'Odometer '+fmt.format(row.odometer)+' km':'',row.v[5]&&'Amount '+display(row.v[5],5),row.v[6]].filter(Boolean).join(' · ')||'—'));
     li.append(event);events.append(li);
   }
-  content.append(toolbar,summary,make('h3','Service timeline · '+person.rows.length),person.rows.length?events:make('p','No work records yet.','sub'));
+  content.append(toolbar,summary);
+  if(directSection)content.append(directSection);
+  content.append(make('h3','Service timeline · '+person.rows.length),person.rows.length?events:make('p','No work records yet.','sub'));
   showDrawer('Customer profile',person.name,content);
 }
 function recordTarget(row){
@@ -2137,9 +2192,9 @@ function switchView(target){
   $('cards').hidden=!people;
   document.querySelector('.work-overview').hidden=isParties;
   document.querySelector('.workspace').hidden=isParties;
+  const heroEl=document.querySelector('.hero');
+  if(heroEl)heroEl.hidden=isParties;
   document.querySelector('.hero-actions').hidden=isParties;
-  const statsStrip=document.querySelector('.stats');
-  if(statsStrip)statsStrip.hidden=isParties;
   $('party-view').hidden=!isParties;
   if(isParties)renderParties();
   else refresh();
@@ -2201,8 +2256,8 @@ function openPartyEditor(existing){
       parties.push(created);
       activePartyId=created.id;
     }
-    $('drawer').close();
     renderParties();
+    return ()=>$('drawer').close();
   },()=>$('drawer').close(),{
     toast:existing?'Supplier updated':'Supplier added'
   });
@@ -2236,8 +2291,8 @@ function openPartyRowEditor(party,existingIndex,insertAfterIndex){
     }else{
       party.entries.push(entry);
     }
-    $('drawer').close();
     renderParties();
+    return ()=>$('drawer').close();
   },()=>$('drawer').close(),{
     confirm:data=>{
       const d=data.debit?money(data.debit):0,c=data.credit?money(data.credit):0;
@@ -2480,6 +2535,7 @@ function openAgRowMenu(triggerBtn,activeParty,entry,idx){
 }
 
 function renderParties(){
+  updateTabCounts();
   const root=$('party-view');
   if(!root)return;
   root.replaceChildren();
@@ -2745,13 +2801,9 @@ for(const [label,value] of [['Balance due','due'],['Paid in full','paid'],['Unpa
     railEnd.append(readonly);
     rail.append(railEnd);
   }
-  // 2. Move compact stats strip into the hero header left column so Work Orders sit above the fold
-  const heroMain=document.querySelector('.hero>div:first-child');
+  // 2. Keep .stats hidden; counts live on the nav tabs
   const statsEl=document.querySelector('.stats');
-  if(heroMain&&statsEl){
-    statsEl.classList.add('inline-stats');
-    heroMain.append(statsEl);
-  }
+  if(statsEl)statsEl.hidden=true;
   // 3. Add one-click status filter tabs in the workspace toolbar
   const toolbar=document.querySelector('.toolbar');
   const searchline=document.querySelector('.searchline');
