@@ -113,6 +113,18 @@ function buildCustomerRows(state) {
         ]);
       }
     }
+    for (const p of (Array.isArray(customer.payments) ? customer.payments : [])) {
+      const amt = Number.isSafeInteger(p.amount) ? p.amount : 0;
+      if (amt <= 0) continue;
+      const pAd = typeof p.at === 'string' ? p.at.slice(0, 10) : '';
+      running -= amt; cCr += amt;
+      out.push([
+        customer.name || '', customer.phone || '',
+        adToBsDisplay(pAd), pAd, 'Payment', '', '',
+        'Customer payment', '', '', '', amt / 100, p.method || '', running / 100,
+        '', [p.note, p.receiver ? `By ${p.receiver}` : ''].filter(Boolean).join(' · ')
+      ]);
+    }
     out.push([
       `${customer.name} — TOTAL`, customer.phone || '', '', '', 'Subtotal', '', '', `${ordered.length} job(s)`,
       cDr / 100, cDisc ? cDisc / 100 : '', cNet / 100, cCr / 100, '', (cNet - cCr) / 100, cNet - cCr <= 0 ? 'Paid' : 'Due', ''

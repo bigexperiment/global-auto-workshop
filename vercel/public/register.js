@@ -181,7 +181,7 @@ const icons={list:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 
 document.querySelectorAll('[data-icon]').forEach(node=>{node.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[node.dataset.icon]+'</svg>';});
 const $=id=>document.getElementById(id);
 const business='GLOBAL AUTO ENGINEERING WORKS PVT LTD';
-const fonepayQR='/payment/fonepay-qr.png?v=e41c0c30dc41';
+const fonepayQR='/payment/fonepay-qr.png?v=191a0e283f53';
 const fonepayMatrix=["11111110110010000010000100010110000101011101100001001001001111111","10000010110001101010011001010001110011111010110101011100101000001","10111010100111010111110000001001111000100111110011010010101011101","10111010001011100000100100100011100100000010110111000011001011101","10111010011011101011010111101111111001111101110101011100101011101","10000010110010001100010110000110001011111001001100101110001000001","11111110101010101010101010101010101010101010101010101010101111111","00000000100111101101011011110110001000101010001100010011000000000","00111010111101010001011100010111111001000001111011000110111100111","00101000100001101000000000010010011010010100110000000010000111011","10111110110100111011011101101000101110100001101011111111000111010","00110000001111001001100011110001110100010101100101101010000110000","01001010011011110100100010111010000110101000011010110000001111111","11000000000111010000010011100100010110011100010111110011010001001","10011010010100101011100010111000111101010111001110010101111100010","10001101101100000010110111011000010101000001110100001011010100011","11011111000001001110010110011101001000000000000010010010100011110","00100100011001110001101111111001000101111101010000001010000110000","00110111111010111000010000100110111001100110000011110101101110011","11110001100000111011100101001011111110001110110001001011110100010","01000110010000100001000001111101010111001011011110110011110011110","10101000000011011010011100001010000111111000010001000010010010001","11000111110101110000100111010011011001010010001100110101001010010","11011100010001010010011011100100001001100011000101011111011001001","10101011110111111100101000110101011011010110000010100001100110010","01111000100110111111100000111101101011111101000010000010010100101","11110110010010011100100101111001011110100100001011110100010011010","01101100100000100111001001001110111110000111110011001110110101010","00000110111011110000101111111011101110011110011100110111110010010","10100001011110010000110100011111010101100100010000000010010100111","01001111100101001001100111110111111110101000001101110101111111100","00101000101011100010100110100110001010101111100100000000100011001","01011010110001111111010100010010101000001100000011110111101010101","01001000111101000101010101001110001010100100110010000010100010010","00011111101101000110100101110111111101111100001011110101111110000","11110000101111111100011000110111001101100101000001001011001010011","01001011100010111001101100101110101001101111010111110010100101110","00011100111111100000001001101111111010001111110011010110100011011","00100110001001100000110101111000000000111010001000010011110011010","10100101001001001101010001111111110101111001010101011101001010010","11010110100010111010001101000001011101110111011011100100001101101","11000100111101001111110001100010100111010001000001010110001010001","10010111000100111110101101010001101011100011010110001110100000010","11011100010011001011000111001000011011011100000010010011011110010","01010111111010101000110110110101010000011111000111100010010101111","11110001011101110010011101100001011101011001000110011110010011001","10111011100111101111101001001100011010110000010001110010010100110","01000001011101100011011111100101011111111101110010110110101110010","00111011100000111110010011010100011101010100000111100101010001110","11001100010100011100001011011101010101110101010011000011101111101","11011011100011110010001100100110110000010001001100100101110010110","11001001111010010001000010000000111100101001100101001101001001010","00110010010111011100011011101011101110011110011010110000010010110","01010001000110001000000100101000101110111010110110011101110110001","00110110011110101001000111110111101011001000001111110010010000000","10010001111010100101000110111011001100011011110100001011101100000","01101010001111111011011110010111111000111100001011010010111111110","00000000100110110010111100000110001110110100110000001010100011001","11111110001001000111010010010110101011000010001011010101101011110","10000010000101111010100011100010001001111010101100001010100010000","10111010100111001001001010011011111100010111011011010110111111110","10111010100100101110110000100011010110101100001000010011000110010","10111010110011000110101001000110011010101100010011100101010110110","10000010001111100010110001001101000101010001110001101110000111010","11111110011100111001011100011001100010110110000111110100010010000"];
 const companyLogo=window.workshopCloud?'/icons/global-auto-logo.png':'';
 const brandMark='<path d="M12 2.7 20.1 7.4v9.2L12 21.3l-8.1-4.7V7.4z"/><path d="M7.5 15.5v-4l4.5-2.6 4.5 2.6v4l-2-1.2v-1.8L12 11l-2.5 1.5v1.8z"/><path d="M12 3v3m-8 1.5 2.5 1.4m13.5-1.4-2.5 1.4M4 16.6l2.5-1.4m13.5 1.4-2.5-1.4M12 21v-3"/>';
@@ -228,7 +228,26 @@ for(const row of rows){
 }
 const newest=(a,b)=>b.date.localeCompare(a.date)||b.i-a.i;
 let customers=[];
+const effectiveAmountsMap=new Map();
+function customerDirectPayments(person){
+  return Array.isArray(person?.payments)?person.payments:[];
+}
+function customerSummary(person){
+  let charged=0,rowReceived=0,review=0,unverified=0;
+  for(const row of (person?.rows||[])){
+    if(row.cancel)continue;
+    const a=rawAmountsFor(row);
+    charged+=a.total??0;
+    if(a.received===null){review++;unverified+=a.total??0;}
+    else rowReceived+=a.received;
+  }
+  const directReceived=customerDirectPayments(person).reduce((s,p)=>s+(p.amount||0),0);
+  const received=rowReceived+directReceived;
+  const balance=charged-received;
+  return {charged,rowReceived,directReceived,received,balance,review,unverified};
+}
 function updateDirectory(){
+  effectiveAmountsMap.clear();
   for(const person of profiles.values())person.rows=[];
   for(const row of rows){
     row.profile=row.cancel?undefined:profiles.get(row.customerId);
@@ -240,6 +259,18 @@ function updateDirectory(){
     person.phones=vals([person.phone,...historical.filter(phone=>!person.replacedPhones?.has(compact(phone)))]);
     person.vehicles=vals([...(person.extraVehicles||[]),...person.rows.map(row=>row.v[3])]);
     person.search=[person.name,person.email,...person.phones,...person.vehicles].map(compact).join(' ');
+    // Virtually allocate customer-level payments FIFO across open work orders for display/status
+    let pool=customerDirectPayments(person).reduce((s,p)=>s+(p.amount||0),0);
+    const oldest=[...person.rows].sort((a,b)=>(a.date||'').localeCompare(b.date||'')||a.i-b.i);
+    for(const row of oldest){
+      const a=rawAmountsFor(row);
+      if(a.received===null||a.total===null){effectiveAmountsMap.set(row.i,a);continue;}
+      const gap=Math.max(0,a.total-a.received);
+      const applied=Math.min(pool,gap);
+      pool-=applied;
+      const received=a.received+applied;
+      effectiveAmountsMap.set(row.i,{...a,received,status:paymentStatus(a.total,received)});
+    }
   }
   customers=[...profiles.values()].sort((a,b)=>a.name.localeCompare(b.name));
   const paymentNames=new Map();
@@ -447,6 +478,7 @@ function duplicateEditor(keep){
     keep.email ||= duplicate.email;
     keep.extraPhones=vals([...(keep.extraPhones||[]),...duplicate.phones]);
     keep.extraVehicles=vals([...(keep.extraVehicles||[]),...duplicate.vehicles]);
+    keep.payments=[...customerDirectPayments(keep),...customerDirectPayments(duplicate)];
     duplicate.rows.forEach(row=>reassign(row,keep));
     profiles.delete(source);
     updateDirectory();refresh();profile(keep);
@@ -848,7 +880,7 @@ function paymentEntry(amount,method,note,receiver,at){
 }
 function paymentHistory(row){
   if(row.payments)return row.payments;
-  const amounts=amountsFor(row);
+  const amounts=rawAmountsFor(row);
   return amounts.received>0?[{amount:amounts.received,method:'',note:'Previously recorded payment'}]:[];
 }
 function money(value){
@@ -857,9 +889,12 @@ function money(value){
   const cents=Math.round(Number(text)*100);
   return Number.isSafeInteger(cents)?cents:null;
 }
-function amountsFor(row){
+function rawAmountsFor(row){
   if(row.amounts)return row.amounts;
   return {total:money(row.v[5]),received:null,status:'unverified'};
+}
+function amountsFor(row){
+  return effectiveAmountsMap.get(row.i)||rawAmountsFor(row);
 }
 function hasBalance(row){
   const amounts=amountsFor(row);
@@ -964,9 +999,90 @@ function editDiscount(row){
   },()=>record(row));
 }
 function recordPayment(row,back=()=>record(row)){
-  const amounts=amountsFor(row);
+  const amounts=rawAmountsFor(row);
   if(amounts.received===null){paymentEditor(row);return;}
+  const person=row.profile||profiles.get(row.customerId);
+  if(person){customerPaymentForm(person,back);return;}
   paymentForm([row],back);
+}
+function customerPaymentForm(person,back=()=>profile(person)){
+  const summary=customerSummary(person);
+  const due=Math.max(0,summary.balance);
+  editor(person.name,'Record payment','Confirm payment',form=>{
+    form.append(make('p',due>0?'Customer balance due · '+currency(due):'Customer balance is settled (you can still record an advance payment)','wizard-note'));
+    const amountInput=field(form,'Payment amount (NPR)','amount',{type:'number',required:true,value:due>0?String(due/100):''});
+    amountInput.min='0.01';amountInput.step='0.01';
+    methodField(form,'Fonepay / QR');
+    receivedByField(form);
+    paymentDateField(form);
+    field(form,'Payment reference or notes','note');
+  },data=>{
+    const paid=money(data.amount);
+    if(paid===null||paid<=0)return 'Enter a valid payment amount greater than zero.';
+    const at=paymentInstant(paymentInput(data));
+    if(!paymentMethods.includes(data.method)||!data.receiver||!at)return 'Enter the payment method, recipient, and Nepal date and time.';
+    person.payments=[...customerDirectPayments(person),{
+      id:'cp-'+Date.now()+'-'+Math.random().toString(36).slice(2,6),
+      amount:paid,method:data.method,note:data.note||'',receiver:data.receiver,at
+    }];
+    updateDirectory();refresh();back();
+  },back,{
+    confirm:data=>{
+      const paid=money(data.amount);
+      if(paid===null||paid<=0)return '';
+      return 'Confirm payment of '+currency(paid)+' from '+person.name+' via '+(data.method||'selected method')+'?';
+    },
+    toast:data=>'Payment confirmed · '+currency(money(data.amount)||0)
+  });
+}
+function editCustomerPayment(person,paymentIndex,back=()=>ledger(person)){
+  const list=customerDirectPayments(person);
+  const target=list[paymentIndex];
+  if(!target)return;
+  const delBtn=action('Delete payment',async()=>{
+    if(!window.confirm('Delete this payment of '+currency(target.amount)+' from '+person.name+'?'))return;
+    const cloud=window.workshopCloud;
+    const previous=cloud?snapshot():null;
+    try{
+      person.payments=list.filter((_,i)=>i!==paymentIndex);
+      updateDirectory();refresh();
+      if(cloud){
+        setCloudBusy(true);
+        await cloud.save(snapshot());
+        cloud.showStatus('All changes saved');
+      }
+      back();
+      showToast('Payment deleted');
+    }catch(failure){
+      if(cloud){loadSnapshot(previous);refresh();cloud.showStatus(failure.message,true);}
+    }finally{if(cloud)setCloudBusy(false);}
+  });
+  delBtn.classList.add('danger-outline');
+  editor(person.name,'Edit payment','Save changes',form=>{
+    const amountInput=field(form,'Payment amount (NPR)','amount',{type:'number',required:true,value:String(target.amount/100)});
+    amountInput.min='0.01';amountInput.step='0.01';
+    methodField(form,paymentMethods.includes(target.method)?target.method:'Cash');
+    receivedByField(form,target.receiver||'');
+    paymentDateField(form,target.at);
+    field(form,'Payment reference or notes','note',{value:target.note||''});
+  },data=>{
+    const paid=money(data.amount);
+    if(paid===null||paid<=0)return 'Enter a valid payment amount greater than zero.';
+    const at=paymentInstant(paymentInput(data));
+    if(!paymentMethods.includes(data.method)||!data.receiver||!at)return 'Enter the payment method, recipient, and Nepal date and time.';
+    const updated=[...list];
+    updated[paymentIndex]={...target,amount:paid,method:data.method,note:data.note||'',receiver:data.receiver,at};
+    person.payments=updated;
+    updateDirectory();refresh();back();
+  },back,{
+    extraAction:delBtn,
+    confirm:data=>{
+      const paid=money(data.amount);
+      if(paid===null||paid<=0)return '';
+      return 'Confirm updating this payment to '+currency(paid)+' via '+data.method+'?';
+    },
+    toast:data=>'Payment updated · '+currency(money(data.amount)||0)
+  });
 }
 function paymentForm(orders,back,person){
   const balance=orders.reduce((sum,row)=>{
@@ -1064,30 +1180,8 @@ function editPaymentEntry(row,paymentIndex,back=()=>record(row)){
     toast:data=>'Payment updated · '+currency(money(data.amount)||0)
   });
 }
-function customerPayment(person,orders){
-  const back=()=>profile(person);
-  if(orders.length===1){recordPayment(orders[0],back);return;}
-  const oldestFirst=[...orders].sort((a,b)=>{
-    if(!a.date||!b.date)return Number(!a.date)-Number(!b.date)||a.i-b.i;
-    return a.date.localeCompare(b.date)||a.i-b.i;
-  });
-  const content=document.createDocumentFragment();
-  const controls=make('div',undefined,'actions');
-  controls.append(action('Pay across work orders',()=>paymentForm(oldestFirst,back,person),true),action('Back to customer',back));
-  const list=make('div',undefined,'customers');
-  list.setAttribute('aria-label','Work orders with a balance due');
-  for(const row of orders){
-    const amounts=amountsFor(row);
-    const title=[row.v[0]&&'JCN '+row.v[0],row.v[4]].filter(Boolean).join(' · ')||'Work order';
-    const choice=button(undefined,'customer',()=>recordPayment(row,back));
-    const summary=make('span');
-    summary.append(make('strong',title),make('span',[row.v[3],row.v[7]&&display(row.v[7],7)].filter(Boolean).join(' · '),'sub'),
-      make('span','Due '+currency(amounts.total-amounts.received),'pill due'));
-    choice.append(summary);
-    list.append(choice);
-  }
-  content.append(controls,make('p','Pay the customer’s combined balance or choose one work order.'),list);
-  showDrawer(person.name,'Record payment',content);
+function customerPayment(person){
+  customerPaymentForm(person,()=>profile(person));
 }
 const penButton=(label,onClick)=>{
   const b=make('button',undefined,'icon-pen-btn');
@@ -1124,8 +1218,8 @@ function statusPill(amounts){
 }
 const copyIcon='<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>';
 const downloadIcon='<path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/>';
-function ledgerTotals(entries){
-  return entries.reduce((totals,{amounts})=>{
+function ledgerTotals(entries,person){
+  const base=entries.reduce((totals,{amounts})=>{
     totals.charged+=amounts.total??0;
     if(amounts.received===null){
       totals.review++;
@@ -1136,9 +1230,15 @@ function ledgerTotals(entries){
     }
     return totals;
   },{charged:0,review:0,unverified:0,received:0,balance:0});
+  if(person){
+    const direct=customerDirectPayments(person).reduce((s,p)=>s+(p.amount||0),0);
+    base.received+=direct;
+    base.balance-=direct;
+  }
+  return base;
 }
-function ledgerActivity(entries){
-  return entries.flatMap(({row,amounts})=>{
+function ledgerActivity(entries,person){
+  const rowEvents=entries.flatMap(({row,amounts})=>{
     const v=row.v;
     const reference=[v[0]&&'JCN '+v[0],v[3]].filter(Boolean).join(' · ');
     const serviceAt=row.date?Date.parse(row.date+'T00:00:00+05:45'):NaN;
@@ -1156,7 +1256,15 @@ function ledgerActivity(entries){
       description:['Payment',payment.method,reference||v[4]].filter(Boolean).join(' · '),
       debit:null,credit:payment.amount
     }))];
-  }).sort((a,b)=>b.order-a.order||Number(Boolean(b.payment))-Number(Boolean(a.payment))||b.row.i-a.row.i);
+  });
+  const directEvents=person?customerDirectPayments(person).map((payment,customerPaymentIndex)=>({
+    row:null,person,payment,customerPaymentIndex,
+    date:formatPaymentTime(payment.at),
+    order:payment.at?Date.parse(payment.at):Date.now(),
+    description:['Payment',payment.method,payment.note].filter(Boolean).join(' · '),
+    debit:null,credit:payment.amount
+  })):[];
+  return [...rowEvents,...directEvents].sort((a,b)=>b.order-a.order||Number(Boolean(b.payment))-Number(Boolean(a.payment))||(b.row?.i||0)-(a.row?.i||0));
 }
 function statementText(person,activity,totals){
   const lines=[business,'CUSTOMER SERVICE STATEMENT',person.name];
@@ -1474,23 +1582,28 @@ function paymentQrPdf(width,height,qrX,qrY,qrSize){
 function ledger(person){
   window.workshopCloud?.track('Opened ledger',person.name);
   const content=document.createDocumentFragment();
-  const entries=person.rows.map(row=>({row,amounts:amountsFor(row)}));
-  const activity=ledgerActivity(entries);
-  const totals=ledgerTotals(entries);
+  const entries=person.rows.map(row=>({row,amounts:rawAmountsFor(row)}));
+  const activity=ledgerActivity(entries,person);
+  const totals=ledgerTotals(entries,person);
   const lines=statementText(person,activity,totals);
   const controls=make('div',undefined,'actions');
   const feedback=make('p',undefined,'ledger-feedback');
   feedback.setAttribute('role','status');
   const brand=documentBrand();
   const logo=brand.querySelector('img');
-  controls.append(action('Download PDF',async()=>{
-    if(logo&&!logo.complete)await logo.decode().catch(()=>{});
-    downloadStatement(person,activity,totals,feedback,logo);
-    window.workshopCloud?.track('Downloaded statement',person.name);
-  },true,downloadIcon),action('Copy statement',async()=>{
-    await copyStatement(lines,feedback);
-    if(feedback.textContent==='Statement copied.')window.workshopCloud?.track('Copied statement',person.name);
-  },false,copyIcon),action('Customer profile',()=>profile(person)));
+  controls.append(
+    action('Record payment',()=>customerPaymentForm(person,()=>ledger(person)),true),
+    action('Download PDF',async()=>{
+      if(logo&&!logo.complete)await logo.decode().catch(()=>{});
+      downloadStatement(person,activity,totals,feedback,logo);
+      window.workshopCloud?.track('Downloaded statement',person.name);
+    },false,downloadIcon),
+    action('Copy statement',async()=>{
+      await copyStatement(lines,feedback);
+      if(feedback.textContent==='Statement copied.')window.workshopCloud?.track('Copied statement',person.name);
+    },false,copyIcon),
+    action('Customer profile',()=>profile(person))
+  );
   const header=make('div',undefined,'statement-header');
   header.append(brand,make('h3',person.name));
   if(person.phones.length)header.append(make('p',person.phones.join(' · ')));
@@ -1509,19 +1622,23 @@ function ledger(person){
   content.append(controls,feedback,header,metrics);
   if(totals.review)content.append(make('p',totals.review+' imported '+(totals.review===1?'record has':'records have')+' unverified payment. Confirm payment on the service record to include it in the balance.','ledger-note'));
   const list=make('ol',undefined,'timeline');
-  for(const {row,amounts,payment,paymentIndex,date,description,debit,credit} of activity){
-    const v=row.v,li=make('li'),event=make('article',undefined,'event ledger-entry');
+  for(const {row,amounts,payment,paymentIndex,customerPaymentIndex,date,description,debit,credit} of activity){
+    const v=row?.v,li=make('li'),event=make('article',undefined,'event ledger-entry');
     const left=make('div'),right=make('div',undefined,'entry-money');
-    left.append(make('p',date),make('h4',description),button(v[0]?'JCN '+v[0]:'View record','jcn',()=>record(row)));
+    left.append(make('p',date),make('h4',description));
+    if(row)left.append(button(v[0]?'JCN '+v[0]:'View record','jcn',()=>record(row)));
     if(payment){
       if(payment.receiver)left.append(make('p','Received by '+payment.receiver));
       const amtRow=make('div',undefined,'ledger-credit-row');
-      amtRow.append(make('p',currency(credit)),penButton('Edit payment',()=>editPaymentEntry(row,paymentIndex,()=>ledger(person))));
+      const onEdit=customerPaymentIndex!==undefined
+        ?()=>editCustomerPayment(person,customerPaymentIndex,()=>ledger(person))
+        :()=>editPaymentEntry(row,paymentIndex,()=>ledger(person));
+      amtRow.append(make('p',currency(credit)),penButton('Edit payment',onEdit));
       right.append(make('span','Credit','pill cash'),amtRow);
     }else{
-      right.append(statusPill(amounts));
-      if(debit!==null)right.append(make('p','Debit '+currency(debit)),make('p','Due '+currency(amounts.total-amounts.received)));
-      if(hasBalance(row))right.append(button('Record payment','payment-shortcut',()=>recordPayment(row,()=>ledger(person))));
+      const eff=amountsFor(row);
+      right.append(statusPill(eff));
+      if(debit!==null)right.append(make('p','Debit '+currency(debit)));
     }
     event.append(left,right);li.append(event);list.append(li);
   }
@@ -1617,9 +1734,9 @@ function profile(person){
   window.workshopCloud?.track('Opened customer',person.name);
   const content=document.createDocumentFragment();
   const toolbar=make('div',undefined,'actions');
-  const outstanding=person.rows.filter(hasBalance);
-  if(outstanding.length)toolbar.append(action('Record payment',()=>customerPayment(person,outstanding),true));
-  toolbar.append(action('Add work',()=>workEditor(person),!outstanding.length,plus),action('Bulk add JCNs',()=>bulkEditor(person)),
+  const summaryTotals=customerSummary(person);
+  if(summaryTotals.balance>0||person.rows.length)toolbar.append(action('Record payment',()=>customerPaymentForm(person,()=>profile(person)),true));
+  toolbar.append(action('Add work',()=>workEditor(person),summaryTotals.balance<=0,plus),action('Bulk add JCNs',()=>bulkEditor(person)),
     action('Customer ledger',()=>ledger(person),false,icons.list),action('Edit customer',()=>customerEditor(person)),action('Merge duplicate',()=>duplicateEditor(person)));
   const remove=action('Delete customer',()=>deleteCustomer(person));
   remove.classList.add('danger-outline');
@@ -1630,10 +1747,9 @@ function profile(person){
     section.append(make('h3',title),make('p',values.join(' · ')||'—'));
     summary.append(section);
   }
-  if(outstanding.length){
-    const total=outstanding.reduce((sum,row)=>sum+amountsFor(row).total-amountsFor(row).received,0);
+  if(summaryTotals.balance!==0){
     const balance=make('section');
-    balance.append(make('h3','Balance due'),make('p',currency(total)));
+    balance.append(make('h3',summaryTotals.balance>0?'Balance due':'Advance credit'),make('p',currency(Math.abs(summaryTotals.balance))));
     summary.append(balance);
   }
   const events=make('ol',undefined,'timeline');
@@ -1752,10 +1868,11 @@ function syncSelection(){
   selectPage.indeterminate=selectedOnPage>0&&selectedOnPage<visibleCustomers.length;
   selectionCount.textContent=selectedCustomers.size+' selected';
   removeSelected.disabled=!selectedCustomers.size;
-  for(const item of $('cards').querySelectorAll('.customer-item')){
+  for(const item of $('cards').querySelectorAll('[data-customer-id]')){
     const checked=selectedCustomers.has(item.dataset.customerId);
     item.dataset.selected=String(checked);
-    item.querySelector('input').checked=checked;
+    const cb=item.querySelector('input[type="checkbox"]');
+    if(cb)cb.checked=checked;
   }
 }
 const pageSizeStorage='global-auto-rows-per-page';
@@ -1824,8 +1941,20 @@ function render(){
   if(!people){
     const {from,to}=filters;
     const entries=reversed?[]:rows.filter(row=>!row.cancel&&criteria(row,[],{from,to}))
-      .map(row=>({amounts:amountsFor(row)}));
+      .map(row=>({amounts:rawAmountsFor(row)}));
     const totals=ledgerTotals(entries);
+    if(!reversed){
+      for(const p of customers){
+        for(const cp of customerDirectPayments(p)){
+          const pDate=typeof cp.at==='string'?cp.at.slice(0,10):'';
+          if((!from||pDate>=from)&&(!to||pDate<=to)){
+            totals.received+=cp.amount||0;
+            totals.balance-=cp.amount||0;
+          }
+        }
+      }
+      if(totals.balance<0)totals.balance=0;
+    }
     $('kpi-due').textContent=reversed?'—':currency(totals.balance);
     $('kpi-billed').textContent=reversed?'—':currency(totals.charged);
     $('kpi-received').textContent=reversed?'—':currency(totals.received);
@@ -1842,33 +1971,84 @@ function render(){
   visibleCustomers=people?portion:[];
   $('rows').replaceChildren();$('cards').replaceChildren();
   if(people){
-    for(const person of portion){
-      const toggle=()=>{
-        if(selectedCustomers.has(person.id))selectedCustomers.delete(person.id);
-        else selectedCustomers.add(person.id);
-        syncSelection();
-      };
-      const card=button(undefined,'customer',selectionMode?toggle:()=>profile(person));
-      const details=make('span');
-      const workCount=person.rows.length;
-      const vehicleCount=person.vehicles.length;
-      const summary=make('span',workCount+' '+(workCount===1?'work order':'work orders')+' · '+vehicleCount+' '+(vehicleCount===1?'vehicle':'vehicles'),'sub');
-      details.className='customer-summary';
-      details.append(make('strong',person.name),summary);
-      if(person.vehicles.length)details.append(make('span',person.vehicles[0],'customer-vehicle'));
-      card.append(make('span',person.name.split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase(),'avatar'),details);
-      if(selectionMode){
-        const item=make('div',undefined,'customer-item');
-        item.dataset.customerId=person.id;
-        const label=make('label');
-        const choice=make('input');
-        choice.type='checkbox';
-        choice.setAttribute('aria-label','Select '+person.name);
-        choice.addEventListener('change',toggle);
-        label.append(choice);item.append(label,card);$('cards').append(item);
-      }else $('cards').append(card);
+    if(!portion.length){
+      $('cards').append(make('div',words.length?'No matching customers.':'No customers yet.','empty'));
+    }else{
+      const wrap=make('div',undefined,'ag-grid-wrap');
+      const tbl=make('table',undefined,'ag-grid customer-grid');
+      const thead=tbl.createTHead().insertRow();
+      if(selectionMode)thead.append(make('th','','col-idx'));
+      for(const [lbl,cls] of [['Customer','col-cust'],['Phone','col-phone'],['Vehicles','col-veh'],['Jobs','col-idx'],['Billed','col-num'],['Balance','col-num'],['','col-menu']]){
+        thead.append(make('th',lbl,cls));
+      }
+      const tbody=tbl.createTBody();
+      for(const person of portion){
+        const tr=tbody.insertRow();
+        tr.dataset.customerId=person.id;
+        const toggle=()=>{
+          if(selectedCustomers.has(person.id))selectedCustomers.delete(person.id);
+          else selectedCustomers.add(person.id);
+          syncSelection();
+        };
+        if(selectionMode){
+          const chkTd=make('td',undefined,'col-idx');
+          const choice=make('input');
+          choice.type='checkbox';
+          choice.checked=selectedCustomers.has(person.id);
+          choice.setAttribute('aria-label','Select '+person.name);
+          choice.addEventListener('change',toggle);
+          chkTd.append(choice);
+          tr.append(chkTd);
+        }
+        const nameTd=make('td',undefined,'col-cust');
+        nameTd.append(button(person.name,'name',selectionMode?toggle:()=>profile(person)));
+        tr.append(nameTd);
+
+        const phoneTd=make('td',undefined,'col-phone');
+        if(person.phones[0]){
+          const tel=make('a',person.phones[0],'party-phone');
+          tel.href='tel:'+person.phones[0].replace(/\s+/g,'');
+          phoneTd.append(tel);
+        }else phoneTd.textContent='—';
+        tr.append(phoneTd);
+
+        const vehTd=make('td',undefined,'col-veh');
+        if(person.vehicles.length){
+          const vWrap=make('div',undefined,'veh-list');
+          for(const veh of person.vehicles.slice(0,2))vWrap.append(make('span',veh,'customer-vehicle'));
+          if(person.vehicles.length>2)vWrap.append(make('span','+'+(person.vehicles.length-2),'sub'));
+          vehTd.append(vWrap);
+        }else vehTd.textContent='—';
+        tr.append(vehTd);
+
+        tr.append(make('td',String(person.rows.length),'col-idx'));
+        const sum=customerSummary(person);
+        tr.append(make('td',currencyFormat.format(sum.charged/100),'col-num'));
+        const balText=sum.balance>0?'Due '+currencyFormat.format(sum.balance/100):sum.balance<0?'Adv '+currencyFormat.format(Math.abs(sum.balance)/100):'Settled';
+        const balCls=sum.balance>0?'due':sum.balance<0?'advance':'clear';
+        tr.append(make('td',balText,'col-num ag-bal '+balCls));
+
+        const menuTd=make('td',undefined,'col-menu');
+        const menuBtn=make('button','⋮','ag-menu-trigger');
+        menuBtn.type='button';
+        menuBtn.setAttribute('aria-label','Customer actions');
+        menuBtn.onclick=e=>{
+          e.stopPropagation();
+          openFloatingMenu(menuBtn,[
+            {label:'Open profile',onClick:()=>profile(person)},
+            {label:'Customer ledger / PDF',onClick:()=>ledger(person)},
+            {label:'Record payment',onClick:()=>customerPaymentForm(person,()=>profile(person))},
+            {label:'Add work',onClick:()=>workEditor(person)},
+            {label:'Edit customer',onClick:()=>customerEditor(person)},
+            {label:'Delete customer',danger:true,onClick:()=>deleteCustomer(person)}
+          ]);
+        };
+        menuTd.append(menuBtn);
+        tr.append(menuTd);
+      }
+      wrap.append(tbl);
+      $('cards').append(wrap);
     }
-    if(!portion.length)$('cards').append(make('div',words.length?'No matching customers.':'No customers yet.','empty'));
   }else{
     for(const row of portion){
       const tr=$('rows').insertRow(),v=row.v;
@@ -1878,15 +2058,33 @@ function render(){
       if(v[2])name.append(make('span',v[2],'sub'));
       for(const index of [3,4,5])tr.insertCell().textContent=display(v[index],index);
       const paymentCell=tr.insertCell();
-      paymentCell.append(row.cancel?make('span','Cancelled','pill cancel'):row.amounts?statusPill(row.amounts):v[6]?make('span',v[6],'pill'+(row.payment==='cash'?' cash':'')):make('span','—'));
+      const eff=amountsFor(row);
+      paymentCell.append(row.cancel?make('span','Cancelled','pill cancel'):row.amounts||eff?statusPill(eff):v[6]?make('span',v[6],'pill'+(row.payment==='cash'?' cash':'')):make('span','—'));
       if(row.payments?.length)paymentCell.append(make('span',vals(row.payments.map(entry=>entry.method)).join(' · '),'sub payment-method'));
-      if(hasBalance(row))paymentCell.append(button('Record payment','payment-shortcut',()=>recordPayment(row)));
       tr.insertCell().textContent=display(v[7],7);
-      [...tr.cells].forEach((cell,index)=>{cell.dataset.label=['JCN','Customer','Vehicle','Work','Total','Payment','Date'][index];});
+      const menuCell=tr.insertCell();
+      menuCell.className='col-menu';
+      const mBtn=make('button','⋮','ag-menu-trigger');
+      mBtn.type='button';
+      mBtn.setAttribute('aria-label','Work order actions');
+      mBtn.onclick=e=>{
+        e.stopPropagation();
+        const items=[{label:'View details',onClick:()=>record(row)}];
+        if(!row.cancel){
+          const person=row.profile||profiles.get(row.customerId);
+          if(person)items.push({label:'Record payment',onClick:()=>customerPaymentForm(person,()=>record(row))});
+          items.push({label:'Edit work',onClick:()=>editWork(row)});
+          items.push({label:'Preview invoice',onClick:()=>invoice(row)});
+        }
+        items.push({label:'Delete work',danger:true,onClick:()=>deleteWork(row)});
+        openFloatingMenu(mBtn,items);
+      };
+      menuCell.append(mBtn);
+      [...tr.cells].forEach((cell,index)=>{cell.dataset.label=['JCN','Customer','Vehicle','Work','Total','Payment','Date',''][index];});
     }
     if(!portion.length){
       const cell=$('rows').insertRow().insertCell();
-      cell.colSpan=7;cell.className='empty';
+      cell.colSpan=8;cell.className='empty';
       if(!reversed&&!rows.length){
         const empty=make('div',undefined,'work-empty');
         const mark=make('span',undefined,'empty-mark');
@@ -2235,31 +2433,18 @@ function partyStatement(party){
 function closeAgMenu(){
   document.querySelector('.ag-floating-menu')?.remove();
 }
-function openAgRowMenu(triggerBtn,activeParty,entry,idx){
+function openFloatingMenu(triggerBtn,items){
   closeAgMenu();
   const pop=make('div',undefined,'ag-menu-pop ag-floating-menu');
-  const editOpt=make('button','Edit row');
-  editOpt.type='button';
-  editOpt.onclick=()=>{closeAgMenu();openPartyRowEditor(activeParty,idx);};
-  const insertOpt=make('button','Insert row below');
-  insertOpt.type='button';
-  insertOpt.onclick=()=>{closeAgMenu();openPartyRowEditor(activeParty,undefined,idx);};
-  const delOpt=make('button','Delete row','danger');
-  delOpt.type='button';
-  delOpt.onclick=()=>{
-    closeAgMenu();
-    editor('Delete row','Confirm deletion','Confirm password',form=>{
-      form.append(make('p','Delete row "'+entry.particulars+'" from '+activeParty.name+'?'));
-      const pw=field(form,'Enter workshop password to confirm','confirmPassword',{type:'password',required:true});
-      pw.autocomplete='current-password';
-    },()=>{
-      activeParty.entries.splice(idx,1);
-    },()=>$('drawer').close(),{bulkDelete:true,onSaved:()=>{$('drawer').close();renderParties();},toast:'Row deleted'});
-  };
-  pop.append(editOpt,insertOpt,delOpt);
+  for(const item of items){
+    const btn=make('button',item.label,item.danger?'danger':undefined);
+    btn.type='button';
+    btn.onclick=()=>{closeAgMenu();item.onClick();};
+    pop.append(btn);
+  }
   document.body.append(pop);
   const rect=triggerBtn.getBoundingClientRect();
-  const menuW=165,menuH=pop.offsetHeight||112;
+  const menuW=180,menuH=pop.offsetHeight||140;
   const left=Math.max(8,Math.min(window.innerWidth-menuW-8,rect.right-menuW));
   const top=rect.bottom+menuH+8>window.innerHeight?Math.max(8,rect.top-menuH-4):rect.bottom+4;
   pop.style.left=left+'px';
@@ -2277,6 +2462,21 @@ function openAgRowMenu(triggerBtn,activeParty,entry,idx){
     window.addEventListener('keydown',onKey);
     window.addEventListener('scroll',onScroll,true);
   },0);
+}
+function openAgRowMenu(triggerBtn,activeParty,entry,idx){
+  openFloatingMenu(triggerBtn,[
+    {label:'Edit row',onClick:()=>openPartyRowEditor(activeParty,idx)},
+    {label:'Insert row below',onClick:()=>openPartyRowEditor(activeParty,undefined,idx)},
+    {label:'Delete row',danger:true,onClick:()=>{
+      editor('Delete row','Confirm deletion','Confirm password',form=>{
+        form.append(make('p','Delete row "'+entry.particulars+'" from '+activeParty.name+'?'));
+        const pw=field(form,'Enter workshop password to confirm','confirmPassword',{type:'password',required:true});
+        pw.autocomplete='current-password';
+      },()=>{
+        activeParty.entries.splice(idx,1);
+      },()=>$('drawer').close(),{bulkDelete:true,onSaved:()=>{$('drawer').close();renderParties();},toast:'Row deleted'});
+    }}
+  ]);
 }
 
 function renderParties(){
@@ -2475,7 +2675,7 @@ function openFromNotification(target){
 function snapshot(){
   return {
     rows:rows.map(({v,i,customerId,amounts,payments,odometer})=>({v,i,customerId,amounts,payments,odometer})),
-    customers:[...profiles.values()].map(({id,name,email,phone,extraPhones,extraVehicles,replacedPhones})=>({id,name,email,phone,extraPhones,extraVehicles,replacedPhones:[...(replacedPhones||[])]})),
+    customers:[...profiles.values()].map(({id,name,email,phone,extraPhones,extraVehicles,replacedPhones,payments})=>({id,name,email,phone,extraPhones,extraVehicles,replacedPhones:[...(replacedPhones||[])],...(payments?.length?{payments}:{})})),
     parties:parties.map(({id,name,phone,pan,entries})=>({id,name,phone:phone||'',pan:pan||'',entries:(entries||[]).map(({id:eid,date,particulars,debit,credit})=>({id:eid,date:date||'',particulars:particulars||'',debit:debit||0,credit:credit||0}))}))
   };
 }

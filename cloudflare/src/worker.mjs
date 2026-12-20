@@ -126,6 +126,24 @@ function alertEvents(previous, next, staff) {
       });
     }
   }
+  const oldCustomers = new Map((previous.customers || []).map(c => [c.id, c]));
+  for (const person of next.customers || []) {
+    const knownIds = new Set((oldCustomers.get(person.id)?.payments || []).map(p => p.id));
+    for (const p of person.payments || []) {
+      if (p.id && knownIds.has(p.id)) continue;
+      paymentItems.push({
+        customerId: person.id,
+        customer: clean(person.name),
+        jcn: '',
+        vehicle: '',
+        work: '',
+        amount: (p.amount || 0) / 100,
+        method: clean(p.method, 32),
+        receiver: clean(p.receiver, 40),
+        at: clean(p.at, 40)
+      });
+    }
+  }
   const actor = clean(staff, 40) || 'Staff';
   const partyBills = [], partyPays = [];
   const oldParties = new Map((previous.parties || []).map(p => [p.id, p]));
@@ -210,13 +228,26 @@ function validParties(parties) {
   );
 }
 
+function validCustomerPayments(payments) {
+  if (payments === undefined) return true;
+  return Array.isArray(payments) && payments.every(entry =>
+    entry && Number.isSafeInteger(entry.amount) && entry.amount > 0 &&
+    (entry.id === undefined || typeof entry.id === 'string' && entry.id.length <= 64) &&
+    (entry.receiver === undefined || typeof entry.receiver === 'string' && entry.receiver.length <= 40) &&
+    typeof entry.note === 'string' &&
+    methods.has(entry.method) &&
+    typeof entry.at === 'string' && Number.isFinite(Date.parse(entry.at))
+  );
+}
+
 function validState(value) {
   return value && Array.isArray(value.rows) && Array.isArray(value.customers) &&
     value.rows.every(row => row && Number.isSafeInteger(row.i) && typeof row.customerId === 'string' &&
       Array.isArray(row.v) && row.v.length === 8 && row.v.every(cell => cell === null || typeof cell === 'string') &&
       (row.odometer === undefined || Number.isSafeInteger(row.odometer) && row.odometer >= 0) && validPayments(row)) &&
     value.customers.every(person => person && typeof person.id === 'string' && typeof person.name === 'string' &&
-      (person.email === undefined || typeof person.email === 'string' && person.email.length <= 254)) &&
+      (person.email === undefined || typeof person.email === 'string' && person.email.length <= 254) &&
+      validCustomerPayments(person.payments)) &&
     validParties(value.parties);
 }
 

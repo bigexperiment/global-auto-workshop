@@ -720,12 +720,83 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   background: #ffedd5 !important;
 }
 
-/* Customer cards (clean desktop grid & sleek black number plates) */
-.customers {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)) !important;
-  gap: 12px !important;
-  padding: 16px !important;
+/* Unified AG Grid style for Service Records + Customers + Party Ledger */
+#table-wrap table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+#table-wrap th,
+#table-wrap td {
+  border-right: 1px solid #f0f0f2;
+}
+#table-wrap th:last-child,
+#table-wrap td:last-child {
+  border-right: 0;
+}
+#table-wrap tbody tr:nth-child(even) {
+  background: #fcfcfd;
+}
+@media (min-width: 721px) {
+  #table-wrap th.col-menu,
+  #table-wrap td.col-menu {
+    position: sticky;
+    right: 0;
+    z-index: 3;
+    width: 40px;
+    text-align: center;
+    padding: 4px;
+    background: #ffffff;
+    box-shadow: -4px 0 8px -4px rgba(0, 0, 0, 0.08);
+  }
+  #table-wrap thead th.col-menu {
+    background: #fafafa;
+    z-index: 4;
+  }
+  #table-wrap tbody tr:nth-child(even) td.col-menu {
+    background: #fcfcfd;
+  }
+  #table-wrap tbody tr:hover td.col-menu {
+    background: var(--accent-soft) !important;
+  }
+}
+
+/* Customers AG Grid table */
+#cards.customers {
+  display: block !important;
+  padding: 0 !important;
+}
+.customer-grid .col-cust { min-width: 165px; font-weight: 600; }
+.customer-grid .col-phone { width: 120px; white-space: nowrap; }
+.customer-grid .col-veh { min-width: 190px; }
+.customer-grid .veh-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.customer-grid .customer-vehicle {
+  margin-top: 0 !important;
+  padding: 2px 7px !important;
+  font-size: 11px !important;
+}
+.customer-grid .ag-bal.advance { color: #2563eb; font-weight: 700; }
+@media (max-width: 720px) {
+  .customer-grid tbody tr {
+    grid-template-columns: 1fr auto;
+  }
+  .customer-grid tbody td.col-cust { grid-column: 1; grid-row: 1; }
+  .customer-grid tbody td.col-menu { grid-column: 2; grid-row: 1; justify-self: end; }
+  .customer-grid tbody td.col-phone { grid-column: 1; grid-row: 2; font-size: 12.5px; }
+  .customer-grid tbody td.ag-bal { grid-column: 2; grid-row: 2; justify-self: end; text-align: right !important; }
+  .customer-grid tbody td.ag-bal::before { display: none; }
+  .customer-grid tbody td.col-veh { grid-column: 1 / -1; grid-row: 3; padding-top: 4px; }
+  .customer-grid tbody td.col-num:not(.ag-bal) { display: none; }
+  .wrap td.col-menu {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+  }
+  .wrap tr { position: relative; }
 }
 .customer {
   display: flex !important;
