@@ -890,8 +890,6 @@ function editDiscount(row){
 function recordPayment(row,back=()=>record(row)){
   const amounts=rawAmountsFor(row);
   if(amounts.received===null){paymentEditor(row);return;}
-  const person=row.profile||profiles.get(row.customerId);
-  if(person){customerPaymentForm(person,back);return;}
   paymentForm([row],back);
 }
 function customerPaymentForm(person,back=()=>profile(person)){
@@ -979,12 +977,13 @@ function editCustomerPayment(person,paymentIndex,back=()=>ledger(person)){
 }
 function paymentForm(orders,back,person){
   const balance=orders.reduce((sum,row)=>{
-    const amounts=amountsFor(row);
-    return sum+amounts.total-amounts.received;
+    const amounts=rawAmountsFor(row);
+    return sum+Math.max(0,amounts.total-amounts.received);
   },0);
-  if(balance<=0)return;
-  editor(person?.name||'Service records',person?'Pay across work orders':'Record payment','Confirm payment',form=>{
-    form.append(make('p','Balance due · '+currency(balance),'wizard-note'));
+  if(balance<=0){showToast('This JCN is already paid in full.');return;}
+  const singleJcn=orders.length===1&&orders[0].v[0]?'JCN '+orders[0].v[0]:'';
+  editor(person?.name||singleJcn||'Service records',singleJcn?'Pay '+singleJcn:(person?'Pay across work orders':'Record payment'),'Confirm payment',form=>{
+    form.append(make('p',(singleJcn?singleJcn+' balance due · ':'Balance due · ')+currency(balance),'wizard-note'));
     if(person)form.append(make('p',orders.length+' open work orders. A partial payment applies to the oldest orders first.','sub'));
     const amountInput=field(form,'Payment amount (NPR)','amount',{type:'number',required:true,value:String(balance/100)});
     amountInput.min='0.01';amountInput.max=String(balance/100);amountInput.step='0.01';
@@ -1000,7 +999,7 @@ function paymentForm(orders,back,person){
     let remaining=paid;
     for(const row of orders){
       if(!remaining)break;
-      const amounts=amountsFor(row);
+      const amounts=rawAmountsFor(row);
       const applied=Math.min(remaining,amounts.total-amounts.received);
       row.payments=[...paymentHistory(row),paymentEntry(applied,data.method,data.note,data.receiver,at)];
       const received=amounts.received+applied;
@@ -1624,10 +1623,10 @@ function record(row){
   const content=document.createDocumentFragment();
   const toolbar=make('div',undefined,'actions');
   if(!row.cancel){
-    const amounts=amountsFor(row);
-    if(amounts.received===null||hasBalance(row))toolbar.append(action('Record payment',()=>recordPayment(row),true));
+    const raw=rawAmountsFor(row);
+    if(raw.received===null||(raw.total!==null&&raw.received<raw.total))toolbar.append(action('Record payment',()=>recordPayment(row),true));
     toolbar.append(action('Edit work',()=>editWork(row)));
-    if(amounts.received!==null&&amounts.total!==null)toolbar.append(action(amounts.discount?'Edit discount':'Apply discount',()=>editDiscount(row)));
+    if(raw.received!==null&&raw.total!==null)toolbar.append(action(raw.discount?'Edit discount':'Apply discount',()=>editDiscount(row)));
     toolbar.append(action('Preview invoice',()=>invoice(row),false,icons.list));
   }
   const remove=action('Delete work',()=>deleteWork(row));
@@ -2116,8 +2115,8 @@ function render(){
         e.stopPropagation();
         const items=[{label:'View details',onClick:()=>record(row)}];
         if(!row.cancel){
-          const person=row.profile||profiles.get(row.customerId);
-          if(person)items.push({label:'Record payment',onClick:()=>customerPaymentForm(person,()=>record(row))});
+          const raw=rawAmountsFor(row);
+          if(raw.received===null||(raw.total!==null&&raw.received<raw.total))items.push({label:'Record payment',onClick:()=>recordPayment(row,()=>record(row))});
           items.push({label:'Edit work',onClick:()=>editWork(row)});
           items.push({label:'Preview invoice',onClick:()=>invoice(row)});
         }
