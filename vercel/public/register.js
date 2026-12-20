@@ -181,7 +181,7 @@ const icons={list:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 
 document.querySelectorAll('[data-icon]').forEach(node=>{node.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[node.dataset.icon]+'</svg>';});
 const $=id=>document.getElementById(id);
 const business='GLOBAL AUTO ENGINEERING WORKS PVT LTD';
-const fonepayQR='/payment/fonepay-qr.png?v=73b491ea2d39';
+const fonepayQR='/payment/fonepay-qr.png?v=ceb023d31267';
 const fonepayMatrix=["11111110110010000010000100010110000101011101100001001001001111111","10000010110001101010011001010001110011111010110101011100101000001","10111010100111010111110000001001111000100111110011010010101011101","10111010001011100000100100100011100100000010110111000011001011101","10111010011011101011010111101111111001111101110101011100101011101","10000010110010001100010110000110001011111001001100101110001000001","11111110101010101010101010101010101010101010101010101010101111111","00000000100111101101011011110110001000101010001100010011000000000","00111010111101010001011100010111111001000001111011000110111100111","00101000100001101000000000010010011010010100110000000010000111011","10111110110100111011011101101000101110100001101011111111000111010","00110000001111001001100011110001110100010101100101101010000110000","01001010011011110100100010111010000110101000011010110000001111111","11000000000111010000010011100100010110011100010111110011010001001","10011010010100101011100010111000111101010111001110010101111100010","10001101101100000010110111011000010101000001110100001011010100011","11011111000001001110010110011101001000000000000010010010100011110","00100100011001110001101111111001000101111101010000001010000110000","00110111111010111000010000100110111001100110000011110101101110011","11110001100000111011100101001011111110001110110001001011110100010","01000110010000100001000001111101010111001011011110110011110011110","10101000000011011010011100001010000111111000010001000010010010001","11000111110101110000100111010011011001010010001100110101001010010","11011100010001010010011011100100001001100011000101011111011001001","10101011110111111100101000110101011011010110000010100001100110010","01111000100110111111100000111101101011111101000010000010010100101","11110110010010011100100101111001011110100100001011110100010011010","01101100100000100111001001001110111110000111110011001110110101010","00000110111011110000101111111011101110011110011100110111110010010","10100001011110010000110100011111010101100100010000000010010100111","01001111100101001001100111110111111110101000001101110101111111100","00101000101011100010100110100110001010101111100100000000100011001","01011010110001111111010100010010101000001100000011110111101010101","01001000111101000101010101001110001010100100110010000010100010010","00011111101101000110100101110111111101111100001011110101111110000","11110000101111111100011000110111001101100101000001001011001010011","01001011100010111001101100101110101001101111010111110010100101110","00011100111111100000001001101111111010001111110011010110100011011","00100110001001100000110101111000000000111010001000010011110011010","10100101001001001101010001111111110101111001010101011101001010010","11010110100010111010001101000001011101110111011011100100001101101","11000100111101001111110001100010100111010001000001010110001010001","10010111000100111110101101010001101011100011010110001110100000010","11011100010011001011000111001000011011011100000010010011011110010","01010111111010101000110110110101010000011111000111100010010101111","11110001011101110010011101100001011101011001000110011110010011001","10111011100111101111101001001100011010110000010001110010010100110","01000001011101100011011111100101011111111101110010110110101110010","00111011100000111110010011010100011101010100000111100101010001110","11001100010100011100001011011101010101110101010011000011101111101","11011011100011110010001100100110110000010001001100100101110010110","11001001111010010001000010000000111100101001100101001101001001010","00110010010111011100011011101011101110011110011010110000010010110","01010001000110001000000100101000101110111010110110011101110110001","00110110011110101001000111110111101011001000001111110010010000000","10010001111010100101000110111011001100011011110100001011101100000","01101010001111111011011110010111111000111100001011010010111111110","00000000100110110010111100000110001110110100110000001010100011001","11111110001001000111010010010110101011000010001011010101101011110","10000010000101111010100011100010001001111010101100001010100010000","10111010100111001001001010011011111100010111011011010110111111110","10111010100100101110110000100011010110101100001000010011000110010","10111010110011000110101001000110011010101100010011100101010110110","10000010001111100010110001001101000101010001110001101110000111010","11111110011100111001011100011001100010110110000111110100010010000"];
 const companyLogo=window.workshopCloud?'/icons/global-auto-logo.png':'';
 const brandMark='<path d="M12 2.7 20.1 7.4v9.2L12 21.3l-8.1-4.7V7.4z"/><path d="M7.5 15.5v-4l4.5-2.6 4.5 2.6v4l-2-1.2v-1.8L12 11l-2.5 1.5v1.8z"/><path d="M12 3v3m-8 1.5 2.5 1.4m13.5-1.4-2.5 1.4M4 16.6l2.5-1.4m13.5 1.4-2.5-1.4M12 21v-3"/>';
@@ -1985,6 +1985,36 @@ function criteria(row,words,{from,to,payment,status}){
   const paymentMatches=!payment||(payment==='__none'?!row.payment&&!methods.length:row.payment===payment||methods.some(entry=>key(entry.method)===payment));
   return (!from||row.date&&row.date>=from)&&(!to||row.date&&row.date<=to)&&paymentMatches&&statusMatches;
 }
+const gridSort={
+  jobs:{col:'date',dir:'desc'},
+  people:{col:'name',dir:'asc'},
+  parties:{col:'balance',dir:'desc'},
+  partyDetail:{col:'idx',dir:'asc'}
+};
+function toggleSort(tableKey,col,defaultDir='asc'){
+  const s=gridSort[tableKey];
+  if(s.col===col)s.dir=s.dir==='asc'?'desc':'asc';
+  else{s.col=col;s.dir=defaultDir;}
+}
+function sortableTh(label,cls,tableKey,col,onSort,defaultDir='asc'){
+  const th=make('th',undefined,(cls?cls+' ':'')+'sortable');
+  const s=gridSort[tableKey];
+  const active=s.col===col;
+  if(active)th.classList.add('sort-'+s.dir);
+  th.setAttribute('aria-sort',active?(s.dir==='asc'?'ascending':'descending'):'none');
+  const btn=make('button',undefined,'th-sort-btn');
+  btn.type='button';
+  btn.append(make('span',label),make('span',active?(s.dir==='asc'?'▲':'▼'):'⇅','sort-icon'));
+  btn.onclick=()=>{toggleSort(tableKey,col,defaultDir);onSort();};
+  th.append(btn);
+  return th;
+}
+function rowDueCents(row){
+  if(row.cancel)return -1;
+  const eff=amountsFor(row);
+  if(eff.received===null||eff.total===null)return -0.5;
+  return Math.max(0,eff.total-eff.received);
+}
 function render(){
   syncFilters();
   const size=pageSize;
@@ -2018,10 +2048,43 @@ function render(){
   }
   const match=row=>criteria(row,words,filters);
   const filtered=people?customers.filter(person=>customerMatches(person,customerTerms)):reversed?[]:rows.filter(match);
-  const sort=$('sort').value;
-  if(!people&&sort==='new')filtered.sort(newest);
-  if(!people&&sort==='old')filtered.sort((a,b)=>!a.date?Number(Boolean(b.date)):!b.date?-1:a.date.localeCompare(b.date)||a.i-b.i);
-  if(!people&&sort==='customer')filtered.sort((a,b)=>(a.v[1]||'\uffff').localeCompare(b.v[1]||'\uffff'));
+  if(people){
+    const {col,dir}=gridSort.people;
+    const mul=dir==='asc'?1:-1;
+    const sumCache=new Map(filtered.map(p=>[p.id,customerSummary(p)]));
+    filtered.sort((a,b)=>{
+      const sa=sumCache.get(a.id),sb=sumCache.get(b.id);
+      let d=0;
+      if(col==='name')d=(a.name||'').localeCompare(b.name||'');
+      else if(col==='phone')d=(a.phones[0]||'').localeCompare(b.phones[0]||'');
+      else if(col==='vehicles')d=(a.vehicles[0]||'').localeCompare(b.vehicles[0]||'');
+      else if(col==='jobs')d=a.rows.length-b.rows.length;
+      else if(col==='billed')d=sa.charged-sb.charged;
+      else if(col==='balance')d=sa.balance-sb.balance;
+      return d!==0?d*mul:(a.name||'').localeCompare(b.name||'');
+    });
+  }else{
+    const {col,dir}=gridSort.jobs;
+    const mul=dir==='asc'?1:-1;
+    filtered.sort((a,b)=>{
+      let d=0;
+      if(col==='source')return a.i-b.i;
+      if(col==='jcn')d=(a.v[0]||'').localeCompare(b.v[0]||'',undefined,{numeric:true});
+      else if(col==='customer')d=(a.v[1]||'\uffff').localeCompare(b.v[1]||'\uffff');
+      else if(col==='due')d=rowDueCents(a)-rowDueCents(b);
+      else if(col==='vehicle')d=(a.v[3]||'').localeCompare(b.v[3]||'');
+      else if(col==='work')d=(a.v[4]||'').localeCompare(b.v[4]||'');
+      else if(col==='amount')d=(amountsFor(a).total||0)-(amountsFor(b).total||0);
+      else if(col==='payment'){
+        const sa=a.cancel?'cancelled':amountsFor(a).status||'';
+        const sb=b.cancel?'cancelled':amountsFor(b).status||'';
+        d=sa.localeCompare(sb);
+      }else{
+        d=(a.date||'').localeCompare(b.date||'')||(a.i-b.i);
+      }
+      return d!==0?d*mul:(b.i-a.i);
+    });
+  }
   const start=page*size, portion=filtered.slice(start,start+size);
   visibleCustomers=people?portion:[];
   $('rows').replaceChildren();$('cards').replaceChildren();
@@ -2033,9 +2096,17 @@ function render(){
       const tbl=make('table',undefined,'ag-grid customer-grid');
       const thead=tbl.createTHead().insertRow();
       if(selectionMode)thead.append(make('th','','col-idx'));
-      for(const [lbl,cls] of [['Customer','col-cust'],['Phone','col-phone'],['Vehicles','col-veh'],['Jobs','col-idx'],['Billed','col-num'],['Balance','col-num'],['','col-menu']]){
-        thead.append(make('th',lbl,cls));
+      for(const [lbl,cls,col,defDir] of [
+        ['Customer','col-cust','name','asc'],
+        ['Phone','col-phone','phone','asc'],
+        ['Vehicles','col-veh','vehicles','asc'],
+        ['Jobs','col-idx','jobs','desc'],
+        ['Billed','col-num','billed','desc'],
+        ['Balance','col-num','balance','desc']
+      ]){
+        thead.append(sortableTh(lbl,cls,'people',col,refresh,defDir));
       }
+      thead.append(make('th','','col-menu'));
       const tbody=tbl.createTBody();
       for(const person of portion){
         const tr=tbody.insertRow();
@@ -2105,15 +2176,48 @@ function render(){
       $('cards').append(wrap);
     }
   }else{
+    const jobsHead=$('jobs-head');
+    if(jobsHead){
+      jobsHead.replaceChildren();
+      for(const [lbl,cls,col,defDir] of [
+        ['JCN','','jcn','asc'],
+        ['Customer','','customer','asc'],
+        ['Due','col-num col-due','due','desc'],
+        ['Vehicle','','vehicle','asc'],
+        ['Work performed','','work','asc'],
+        ['Amount','col-num','amount','desc'],
+        ['Payment','','payment','asc'],
+        ['Date','','date','desc']
+      ]){
+        jobsHead.append(sortableTh(lbl,cls,'jobs',col,refresh,defDir));
+      }
+      jobsHead.append(make('th','','col-menu'));
+    }
     for(const row of portion){
       const tr=$('rows').insertRow(),v=row.v;
       tr.insertCell().append(button(v[0]?'JCN '+v[0]:'View record','jcn',()=>record(row)));
       const name=tr.insertCell();
       name.append(row.profile?button(v[1],'name',()=>profile(row.profile)):make('span',v[1]||'—'));
       if(v[2])name.append(make('span',v[2],'sub'));
-      for(const index of [3,4,5])tr.insertCell().textContent=display(v[index],index);
-      const paymentCell=tr.insertCell();
       const eff=amountsFor(row);
+      const dueTd=tr.insertCell();
+      dueTd.className='col-num col-due';
+      if(row.cancel){
+        dueTd.textContent='—';
+      }else if(eff.received===null||eff.total===null){
+        dueTd.textContent='Unverified';
+        dueTd.classList.add('due-unverified');
+      }else{
+        const dueAmt=Math.max(0,eff.total-eff.received);
+        dueTd.textContent=dueAmt>0?currencyFormat.format(dueAmt/100):'Settled';
+        dueTd.classList.add(dueAmt>0?'due-owed':'due-clear');
+      }
+      tr.insertCell().textContent=display(v[3],3);
+      tr.insertCell().textContent=display(v[4],4);
+      const amtTd=tr.insertCell();
+      amtTd.className='col-num';
+      amtTd.textContent=display(v[5],5);
+      const paymentCell=tr.insertCell();
       paymentCell.append(row.cancel?make('span','Cancelled','pill cancel'):row.amounts||eff?statusPill(eff):v[6]?make('span',v[6],'pill'+(row.payment==='cash'?' cash':'')):make('span','—'));
       if(row.payments?.length)paymentCell.append(make('span',vals(row.payments.map(entry=>entry.method)).join(' · '),'sub payment-method'));
       tr.insertCell().textContent=display(v[7],7);
@@ -2135,11 +2239,11 @@ function render(){
         openFloatingMenu(mBtn,items);
       };
       menuCell.append(mBtn);
-      [...tr.cells].forEach((cell,index)=>{cell.dataset.label=['JCN','Customer','Vehicle','Work','Total','Payment','Date',''][index];});
+      [...tr.cells].forEach((cell,index)=>{cell.dataset.label=['JCN','Customer','Due','Vehicle','Work','Total','Payment','Date',''][index];});
     }
     if(!portion.length){
       const cell=$('rows').insertRow().insertCell();
-      cell.colSpan=8;cell.className='empty';
+      cell.colSpan=9;cell.className='empty';
       if(!reversed&&!rows.length){
         const empty=make('div',undefined,'work-empty');
         const mark=make('span',undefined,'empty-mark');
@@ -2201,9 +2305,17 @@ function switchView(target){
 }
 $('jobs').onclick=()=>switchView('jobs');
 $('people').onclick=()=>switchView('people');
-$('parties').onclick=()=>switchView('parties');
+$('parties').onclick=()=>{if(view==='parties'&&activePartyId){activePartyId='';renderParties();}else switchView('parties');};
 $('query').addEventListener('input',refresh);
-for(const id of [...filterIds,'sort'])$(id).addEventListener('change',refresh);
+for(const id of filterIds)$(id).addEventListener('change',refresh);
+$('sort').addEventListener('change',()=>{
+  const v=$('sort').value;
+  if(v==='new')gridSort.jobs={col:'date',dir:'desc'};
+  else if(v==='old')gridSort.jobs={col:'date',dir:'asc'};
+  else if(v==='customer')gridSort.jobs={col:'customer',dir:'asc'};
+  else gridSort.jobs={col:'source',dir:'asc'};
+  refresh();
+});
 $('reset').onclick=()=>{clearFilters();refresh();$('query').focus();};
 function movePage(delta){
   page+=delta;render();
@@ -2534,6 +2646,19 @@ function openAgRowMenu(triggerBtn,activeParty,entry,idx){
   ]);
 }
 
+function deletePartyConfirm(targetParty){
+  const entryCount=targetParty.entries?.length||0;
+  const linked=entryCount?' This also removes '+entryCount+' ledger '+(entryCount===1?'row':'rows')+'.':'';
+  editor('Delete party','Confirm deletion','Confirm password',form=>{
+    form.append(make('p','Delete supplier "'+targetParty.name+'"?'+linked));
+    const pw=field(form,'Enter workshop password to confirm','confirmPassword',{type:'password',required:true});
+    pw.autocomplete='current-password';
+  },()=>{
+    parties=parties.filter(p=>p.id!==targetParty.id);
+    if(activePartyId===targetParty.id)activePartyId='';
+  },()=>$('drawer').close(),{bulkDelete:true,onSaved:()=>{$('drawer').close();renderParties();},toast:'Supplier deleted'});
+}
+
 function renderParties(){
   updateTabCounts();
   const root=$('party-view');
@@ -2555,152 +2680,241 @@ function renderParties(){
   }
   root.append(kpiBar);
 
-  const layout=make('div',undefined,'party-layout');
-
-  const sidebar=make('div',undefined,'party-list-panel');
-  const listHead=make('div',undefined,'party-list-head');
-  const searchInp=make('input');
-  searchInp.type='search';
-  searchInp.placeholder='Search supplier, phone or PAN…';
-  searchInp.value=partySearch;
-  searchInp.oninput=()=>{partySearch=searchInp.value;renderParties();};
-  const addPartyBtn=action('Add party',()=>openPartyEditor(),true,plus);
-  listHead.append(searchInp,addPartyBtn);
-  sidebar.append(listHead);
-
-  const q=partySearch.trim().toLowerCase();
-  const visibleParties=parties.filter(p=>!q||(p.name||'').toLowerCase().includes(q)||(p.phone||'').toLowerCase().includes(q)||(p.pan||'').toLowerCase().includes(q));
   if(activePartyId&&!parties.some(p=>p.id===activePartyId))activePartyId='';
-  if(!activePartyId&&visibleParties.length)activePartyId=visibleParties[0].id;
+  const activeParty=activePartyId?parties.find(p=>p.id===activePartyId):null;
 
-  const listWrap=make('div',undefined,'party-items');
-  if(!visibleParties.length){
-    listWrap.append(make('p',parties.length?'No matching suppliers.':'No suppliers yet. Click "Add party" to start tracking parts suppliers.','sub party-empty'));
-  }else{
-    for(const p of visibleParties){
-      const t=partyTotals(p);
-      const item=make('button',undefined,'party-item'+(p.id===activePartyId?' active':''));
-      item.type='button';
-      const nameEl=make('strong',p.name,'party-item-name');
-      const statusText=t.balance>0
-        ?'To pay Rs '+fmt.format(t.balance/100)
-        :t.balance<0
-          ?'Advance Rs '+fmt.format(Math.abs(t.balance)/100)
-          :'Settled';
-      const statusCls=t.balance>0?'due':t.balance<0?'advance':'clear';
-      const bal=make('span',statusText,'party-item-bal '+statusCls);
-      item.append(nameEl,bal);
-      item.onclick=()=>{activePartyId=p.id;renderParties();};
-      listWrap.append(item);
-    }
-  }
-  sidebar.append(listWrap);
-  layout.append(sidebar);
-
-  const gridPanel=make('div',undefined,'party-grid-panel');
-  const activeParty=parties.find(p=>p.id===activePartyId);
   if(!activeParty){
-    const empty=make('div',undefined,'party-grid-empty');
-    empty.append(make('h3','Select or add a supplier'),make('p','Track parts bills (Debit), payments (Credit), contact numbers, and auto-calculated balances in an editable AG Grid ledger.','sub'),action('Add first supplier',()=>openPartyEditor(),true,plus));
-    gridPanel.append(empty);
-  }else{
-    const totals=partyTotals(activeParty);
-    const hdr=make('div',undefined,'party-grid-header');
-    const titleBox=make('div',undefined,'party-title-box');
-    const nameRow=make('div',undefined,'party-name-row');
-    nameRow.append(make('h2',activeParty.name),penButton('Edit supplier',()=>openPartyEditor(activeParty)));
-    titleBox.append(nameRow);
-    if(activeParty.phone||activeParty.pan){
-      const metaRow=make('div',undefined,'party-meta-row');
-      if(activeParty.phone){
-        const tel=make('a',activeParty.phone,'party-phone');
-        tel.href='tel:'+activeParty.phone.replace(/\s+/g,'');
-        metaRow.append(tel);
-      }
-      if(activeParty.pan){
-        metaRow.append(make('span',(activeParty.phone?' · ':'')+'PAN: '+activeParty.pan,'sub'));
-      }
-      titleBox.append(metaRow);
-    }else{
-      titleBox.append(make('span','No contact number','sub'));
-    }
-    const hdrActions=make('div',undefined,'actions');
-    const addRowBtn=action('Add row',()=>openPartyRowEditor(activeParty),true,plus);
-    const delPartyBtn=action('Delete party',()=>{
-      const entryCount=activeParty.entries?.length||0;
-      const linked=entryCount?' This also removes '+entryCount+' ledger '+(entryCount===1?'row':'rows')+'.':'';
-      editor('Delete party','Confirm deletion','Confirm password',form=>{
-        form.append(make('p','Delete supplier "'+activeParty.name+'"?'+linked));
-        const pw=field(form,'Enter workshop password to confirm','confirmPassword',{type:'password',required:true});
-        pw.autocomplete='current-password';
-      },()=>{
-        parties=parties.filter(p=>p.id!==activeParty.id);
-        activePartyId=parties[0]?.id||'';
-      },()=>$('drawer').close(),{bulkDelete:true,onSaved:()=>{$('drawer').close();renderParties();},toast:'Supplier deleted'});
+    const panel=make('div',undefined,'party-grid-panel');
+    const bar=make('div',undefined,'party-main-toolbar');
+    const searchInp=make('input');
+    searchInp.type='search';
+    searchInp.placeholder='Search supplier, phone or PAN…';
+    searchInp.value=partySearch;
+    searchInp.oninput=()=>{partySearch=searchInp.value;renderParties();};
+    const addPartyBtn=action('Add party',()=>openPartyEditor(),true,plus);
+    bar.append(searchInp,addPartyBtn);
+    panel.append(bar);
+
+    const q=partySearch.trim().toLowerCase();
+    const visibleParties=parties.filter(p=>!q||(p.name||'').toLowerCase().includes(q)||(p.phone||'').toLowerCase().includes(q)||(p.pan||'').toLowerCase().includes(q));
+    const totalsMap=new Map(visibleParties.map(p=>[p.id,partyTotals(p)]));
+    const {col,dir}=gridSort.parties;
+    const mul=dir==='asc'?1:-1;
+    visibleParties.sort((a,b)=>{
+      const ta=totalsMap.get(a.id),tb=totalsMap.get(b.id);
+      let d=0;
+      if(col==='name')d=(a.name||'').localeCompare(b.name||'');
+      else if(col==='phone')d=(a.phone||'').localeCompare(b.phone||'');
+      else if(col==='pan')d=(a.pan||'').localeCompare(b.pan||'');
+      else if(col==='entries')d=(a.entries?.length||0)-(b.entries?.length||0);
+      else if(col==='debit')d=ta.debit-tb.debit;
+      else if(col==='credit')d=ta.credit-tb.credit;
+      else d=ta.balance-tb.balance;
+      return d!==0?d*mul:(a.name||'').localeCompare(b.name||'');
     });
-    delPartyBtn.classList.add('danger-outline');
-    hdrActions.append(addRowBtn,action('Statement / PDF',()=>partyStatement(activeParty),false,downloadIcon),delPartyBtn);
-    hdr.append(titleBox,hdrActions);
-    gridPanel.append(hdr);
 
-    const gridWrap=make('div',undefined,'ag-grid-wrap');
-    const table=make('table',undefined,'ag-grid');
-    const thead=table.createTHead();
-    const hrow=thead.insertRow();
-    for(const [text,cls] of [['#','col-idx'],['Date (BS)','col-date'],['Particulars','col-part'],['Debit (Dr)','col-num'],['Credit (Cr)','col-num'],['Balance','col-num'],['','col-menu']]){
-      hrow.append(make('th',text,cls));
-    }
-
-    const tbody=table.createTBody();
-    const entries=activeParty.entries||[];
-    let running=0;
-    if(!entries.length){
-      const tr=tbody.insertRow();
-      const td=make('td','No entries yet. Click "+ Add row" to record a bill or payment.','ag-empty');
-      td.colSpan=7;
-      tr.append(td);
+    if(!visibleParties.length){
+      const empty=make('div',undefined,'party-grid-empty');
+      empty.append(
+        make('h3',parties.length?'No matching suppliers':'No suppliers yet'),
+        make('p',parties.length?'Try a different name, phone number, or PAN.':'Track parts suppliers, debit/credit bills, payments, and running balances.','sub'),
+        ...(parties.length?[]:[action('Add first supplier',()=>openPartyEditor(),true,plus)])
+      );
+      panel.append(empty);
     }else{
-      entries.forEach((entry,idx)=>{
-        running+=(entry.debit||0)-(entry.credit||0);
+      const wrap=make('div',undefined,'ag-grid-wrap');
+      const tbl=make('table',undefined,'ag-grid party-list-grid');
+      const hrow=tbl.createTHead().insertRow();
+      for(const [lbl,cls,sortCol,defDir] of [
+        ['Supplier / Party','col-cust','name','asc'],
+        ['Phone','col-phone','phone','asc'],
+        ['PAN','col-pan','pan','asc'],
+        ['Rows','col-idx','entries','desc'],
+        ['Debit (Dr)','col-num','debit','desc'],
+        ['Credit (Cr)','col-num','credit','desc'],
+        ['Balance','col-num','balance','desc']
+      ]){
+        hrow.append(sortableTh(lbl,cls,'parties',sortCol,renderParties,defDir));
+      }
+      hrow.append(make('th','','col-menu'));
+
+      const tbody=tbl.createTBody();
+      for(const p of visibleParties){
+        const t=totalsMap.get(p.id);
         const tr=tbody.insertRow();
-        tr.append(make('td',String(idx+1),'col-idx'));
-        tr.append(make('td',entry.date?display(entry.date,7):'—','col-date'));
-        tr.append(make('td',entry.particulars||'','col-part'));
-        tr.append(make('td',entry.debit?currencyFormat.format(entry.debit/100):'—','col-num ag-dr'));
-        tr.append(make('td',entry.credit?currencyFormat.format(entry.credit/100):'—','col-num ag-cr'));
-        tr.append(make('td',currencyFormat.format(running/100),'col-num ag-bal '+(running>0?'due':'clear')));
+        const nameTd=make('td',undefined,'col-cust');
+        nameTd.append(button(p.name,'name',()=>{activePartyId=p.id;gridSort.partyDetail={col:'idx',dir:'asc'};renderParties();}));
+        tr.append(nameTd);
+
+        const phoneTd=make('td',undefined,'col-phone');
+        if(p.phone){
+          const tel=make('a',p.phone,'party-phone');
+          tel.href='tel:'+p.phone.replace(/\s+/g,'');
+          phoneTd.append(tel);
+        }else phoneTd.textContent='—';
+        tr.append(phoneTd);
+
+        tr.append(make('td',p.pan||'—','col-pan'));
+        tr.append(make('td',String(p.entries?.length||0),'col-idx'));
+        tr.append(make('td',t.debit?currencyFormat.format(t.debit/100):'—','col-num ag-dr'));
+        tr.append(make('td',t.credit?currencyFormat.format(t.credit/100):'—','col-num ag-cr'));
+
+        const balText=t.balance>0
+          ?'To pay '+currencyFormat.format(t.balance/100)
+          :t.balance<0
+            ?'Adv '+currencyFormat.format(Math.abs(t.balance)/100)
+            :'Settled';
+        const balCls=t.balance>0?'due':t.balance<0?'advance':'clear';
+        tr.append(make('td',balText,'col-num ag-bal '+balCls));
 
         const menuTd=make('td',undefined,'col-menu');
         const menuBtn=make('button','⋮','ag-menu-trigger');
         menuBtn.type='button';
-        menuBtn.setAttribute('aria-label','Row actions');
-        menuBtn.onclick=e=>{e.stopPropagation();openAgRowMenu(menuBtn,activeParty,entry,idx);};
+        menuBtn.setAttribute('aria-label','Supplier actions');
+        menuBtn.onclick=e=>{
+          e.stopPropagation();
+          openFloatingMenu(menuBtn,[
+            {label:'Open ledger',onClick:()=>{activePartyId=p.id;gridSort.partyDetail={col:'idx',dir:'asc'};renderParties();}},
+            {label:'Add row',onClick:()=>{activePartyId=p.id;openPartyRowEditor(p);}},
+            {label:'Statement / PDF',onClick:()=>partyStatement(p)},
+            {label:'Edit supplier',onClick:()=>openPartyEditor(p)},
+            {label:'Delete party',danger:true,onClick:()=>deletePartyConfirm(p)}
+          ]);
+        };
         menuTd.append(menuBtn);
         tr.append(menuTd);
-      });
+      }
+
+      const tfoot=tbl.createTFoot().insertRow();
+      const visDr=visibleParties.reduce((s,p)=>s+totalsMap.get(p.id).debit,0);
+      const visCr=visibleParties.reduce((s,p)=>s+totalsMap.get(p.id).credit,0);
+      const visBal=visDr-visCr;
+      tfoot.append(
+        make('td','TOTAL · '+visibleParties.length+' supplier'+(visibleParties.length===1?'':'s'),'col-cust'),
+        make('td','','col-phone'),
+        make('td','','col-pan'),
+        make('td',String(visibleParties.reduce((s,p)=>s+(p.entries?.length||0),0)),'col-idx'),
+        make('td',currencyFormat.format(visDr/100),'col-num ag-dr'),
+        make('td',currencyFormat.format(visCr/100),'col-num ag-cr'),
+        make('td',visBal>0?'To pay '+currencyFormat.format(visBal/100):visBal<0?'Adv '+currencyFormat.format(Math.abs(visBal)/100):'Settled','col-num ag-bal '+(visBal>0?'due':visBal<0?'advance':'clear')),
+        make('td','','col-menu')
+      );
+
+      wrap.append(tbl);
+      panel.append(wrap);
     }
-
-    const tfoot=table.createTFoot();
-    const frow=tfoot.insertRow();
-    frow.append(
-      make('td','','col-idx'),
-      make('td','TOTAL','col-date'),
-      make('td',entries.length+' row'+(entries.length===1?'':'s'),'col-part'),
-      make('td',currencyFormat.format(totals.debit/100),'col-num ag-dr'),
-      make('td',currencyFormat.format(totals.credit/100),'col-num ag-cr'),
-      make('td',currency(totals.balance),'col-num ag-bal '+(totals.balance>0?'due':'clear')),
-      make('td','','col-menu')
-    );
-
-    gridWrap.append(table);
-    gridPanel.append(gridWrap);
-
-    const footerBar=make('div',undefined,'party-grid-foot');
-    footerBar.append(make('span','Use ⋮ on the right of any row to edit, insert, or delete.','sub'),action('Add row',()=>openPartyRowEditor(activeParty),false,plus));
-    gridPanel.append(footerBar);
+    root.append(panel);
+    return;
   }
-  layout.append(gridPanel);
-  root.append(layout);
+
+  const gridPanel=make('div',undefined,'party-grid-panel');
+  const totals=partyTotals(activeParty);
+  const hdr=make('div',undefined,'party-grid-header');
+  const titleBox=make('div',undefined,'party-title-box');
+  const backBtn=action('← All suppliers',()=>{activePartyId='';renderParties();});
+  backBtn.classList.add('party-back-btn');
+  const nameRow=make('div',undefined,'party-name-row');
+  nameRow.append(backBtn,make('h2',activeParty.name),penButton('Edit supplier',()=>openPartyEditor(activeParty)));
+  titleBox.append(nameRow);
+  if(activeParty.phone||activeParty.pan){
+    const metaRow=make('div',undefined,'party-meta-row');
+    if(activeParty.phone){
+      const tel=make('a',activeParty.phone,'party-phone');
+      tel.href='tel:'+activeParty.phone.replace(/\s+/g,'');
+      metaRow.append(tel);
+    }
+    if(activeParty.pan){
+      metaRow.append(make('span',(activeParty.phone?' · ':'')+'PAN: '+activeParty.pan,'sub'));
+    }
+    titleBox.append(metaRow);
+  }
+  const hdrActions=make('div',undefined,'actions');
+  const addRowBtn=action('Add row',()=>openPartyRowEditor(activeParty),true,plus);
+  const delPartyBtn=action('Delete party',()=>deletePartyConfirm(activeParty));
+  delPartyBtn.classList.add('danger-outline');
+  hdrActions.append(addRowBtn,action('Statement / PDF',()=>partyStatement(activeParty),false,downloadIcon),delPartyBtn);
+  hdr.append(titleBox,hdrActions);
+  gridPanel.append(hdr);
+
+  const gridWrap=make('div',undefined,'ag-grid-wrap');
+  const table=make('table',undefined,'ag-grid');
+  const hrow=table.createTHead().insertRow();
+  for(const [text,cls,sortCol,defDir] of [
+    ['#','col-idx','idx','asc'],
+    ['Date (BS)','col-date','date','desc'],
+    ['Particulars','col-part','particulars','asc'],
+    ['Debit (Dr)','col-num','debit','desc'],
+    ['Credit (Cr)','col-num','credit','desc'],
+    ['Balance','col-num','balance','desc']
+  ]){
+    hrow.append(sortableTh(text,cls,'partyDetail',sortCol,renderParties,defDir));
+  }
+  hrow.append(make('th','','col-menu'));
+
+  const tbody=table.createTBody();
+  const entries=activeParty.entries||[];
+  let running=0;
+  const rowsWithBal=entries.map((entry,idx)=>{
+    running+=(entry.debit||0)-(entry.credit||0);
+    return {entry,idx,running};
+  });
+  const {col:dCol,dir:dDir}=gridSort.partyDetail;
+  const dMul=dDir==='asc'?1:-1;
+  rowsWithBal.sort((a,b)=>{
+    let d=0;
+    if(dCol==='date')d=(a.entry.date||'').localeCompare(b.entry.date||'');
+    else if(dCol==='particulars')d=(a.entry.particulars||'').localeCompare(b.entry.particulars||'');
+    else if(dCol==='debit')d=(a.entry.debit||0)-(b.entry.debit||0);
+    else if(dCol==='credit')d=(a.entry.credit||0)-(b.entry.credit||0);
+    else if(dCol==='balance')d=a.running-b.running;
+    else d=a.idx-b.idx;
+    return d!==0?d*dMul:(a.idx-b.idx);
+  });
+
+  if(!rowsWithBal.length){
+    const tr=tbody.insertRow();
+    const td=make('td','No entries yet. Click "+ Add row" to record a bill or payment.','ag-empty');
+    td.colSpan=7;
+    tr.append(td);
+  }else{
+    for(const {entry,idx,running:rowBal} of rowsWithBal){
+      const tr=tbody.insertRow();
+      tr.append(make('td',String(idx+1),'col-idx'));
+      tr.append(make('td',entry.date?display(entry.date,7):'—','col-date'));
+      tr.append(make('td',entry.particulars||'','col-part'));
+      tr.append(make('td',entry.debit?currencyFormat.format(entry.debit/100):'—','col-num ag-dr'));
+      tr.append(make('td',entry.credit?currencyFormat.format(entry.credit/100):'—','col-num ag-cr'));
+      tr.append(make('td',currencyFormat.format(rowBal/100),'col-num ag-bal '+(rowBal>0?'due':rowBal<0?'advance':'clear')));
+
+      const menuTd=make('td',undefined,'col-menu');
+      const menuBtn=make('button','⋮','ag-menu-trigger');
+      menuBtn.type='button';
+      menuBtn.setAttribute('aria-label','Row actions');
+      menuBtn.onclick=e=>{e.stopPropagation();openAgRowMenu(menuBtn,activeParty,entry,idx);};
+      menuTd.append(menuBtn);
+      tr.append(menuTd);
+    }
+  }
+
+  const tfoot=table.createTFoot();
+  const frow=tfoot.insertRow();
+  frow.append(
+    make('td','','col-idx'),
+    make('td','TOTAL','col-date'),
+    make('td',entries.length+' row'+(entries.length===1?'':'s'),'col-part'),
+    make('td',currencyFormat.format(totals.debit/100),'col-num ag-dr'),
+    make('td',currencyFormat.format(totals.credit/100),'col-num ag-cr'),
+    make('td',currency(totals.balance),'col-num ag-bal '+(totals.balance>0?'due':totals.balance<0?'advance':'clear')),
+    make('td','','col-menu')
+  );
+
+  gridWrap.append(table);
+  gridPanel.append(gridWrap);
+
+  const footerBar=make('div',undefined,'party-grid-foot');
+  footerBar.append(make('span','Use ⋮ on the right of any row to edit, insert, or delete.','sub'),action('Add row',()=>openPartyRowEditor(activeParty),false,plus));
+  gridPanel.append(footerBar);
+  root.append(gridPanel);
 }
 
 function openFromNotification(target){
