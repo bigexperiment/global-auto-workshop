@@ -231,7 +231,16 @@
       if(!response.ok)throw new Error('Could not download backup.');
       const header=response.headers.get('Content-Disposition')||'';
       const match=header.match(/filename="([^"]+)"/);
-      const filename=match?match[1]:'global-auto-ledger.csv';
+      const filename=match?match[1]:'global-auto-backup.xlsx';
+      const blob=await response.blob();
+      return {blob,filename};
+    },
+    async downloadAllExcel(){
+      const response=await request('GET',undefined,{},'?export=xlsx');
+      if(!response.ok)throw new Error('Could not export Excel.');
+      const header=response.headers.get('Content-Disposition')||'';
+      const match=header.match(/filename="([^"]+)"/);
+      const filename=match?match[1]:'global-auto-all-data.xlsx';
       const blob=await response.blob();
       return {blob,filename};
     }

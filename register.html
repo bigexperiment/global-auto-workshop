@@ -1595,7 +1595,30 @@ function invoice(row){
   content.append(toolbar,feedback,paper);
   showDrawer('Invoices','Invoice preview',content);
 }
-heroActions.append(action('Add customer',()=>customerEditor(),false,plus),action('Add work',()=>workEditor(),true,plus));
+async function exportAllExcel(btn){
+  const cloud=window.workshopCloud;
+  if(!cloud?.downloadAllExcel){showToast('Connect to cloud to export Excel',true);return;}
+  if(btn)setButtonLoading(btn,true);
+  try{
+    const {blob,filename}=await cloud.downloadAllExcel();
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=filename;
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    showToast('Excel downloaded');
+  }catch(err){
+    showToast(err?.message||'Could not export Excel',true);
+  }finally{
+    if(btn){
+      btn.disabled=false;
+      btn.classList.remove('is-loading');
+      btn.innerHTML='<span><svg viewBox="0 0 24 24" aria-hidden="true">'+downloadIcon+'</svg></span>Export Excel';
+    }
+  }
+}
+const exportExcelBtn=action('Export Excel',()=>exportAllExcel(exportExcelBtn),false,downloadIcon);
+heroActions.append(exportExcelBtn,action('Add customer',()=>customerEditor(),false,plus),action('Add work',()=>workEditor(),true,plus));
 function record(row){
   window.workshopCloud?.track('Opened work order',recordTarget(row));
   const content=document.createDocumentFragment();
@@ -2555,7 +2578,8 @@ function renderParties(){
     searchInp.value=partySearch;
     searchInp.oninput=()=>{partySearch=searchInp.value;renderParties();};
     const addPartyBtn=action('Add party',()=>openPartyEditor(),true,plus);
-    bar.append(searchInp,addPartyBtn);
+    const partyExportBtn=action('Export Excel',()=>exportAllExcel(partyExportBtn),false,downloadIcon);
+    bar.append(searchInp,partyExportBtn,addPartyBtn);
     panel.append(bar);
 
     const q=partySearch.trim().toLowerCase();

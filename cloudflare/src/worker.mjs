@@ -430,6 +430,22 @@ async function handleApi(request, env, ctx, url) {
     const backupMode = url.searchParams.get('backup');
     if (backupMode) return await handleBackup(request, env, backupMode);
 
+    if (url.searchParams.get('export') === 'xlsx') {
+      if (request.method !== 'GET') return result('Method not allowed', 405);
+      const state = await readState(env);
+      if (!state) return result('No workshop data to export', 404);
+      const bytes = buildLedgerXlsx(state.data);
+      const filename = `global-auto-all-data-${nepalDateStamp()}.xlsx`;
+      return new Response(bytes, {
+        status: 200,
+        headers: {
+          ...headers,
+          'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          'Content-Disposition': `attachment; filename="${filename}"`
+        }
+      });
+    }
+
     if (url.searchParams.has('activity')) {
       if (request.method === 'GET') return Response.json({ items: [], cursor: null }, { headers });
       if (request.method === 'POST') return new Response(null, { status: 204, headers });
